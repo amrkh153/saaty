@@ -7,59 +7,1065 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css" />
+  <style>
+:root {
+  --bg: #f4f6f9;
+  --surface: #ffffff;
+  --surface-soft: #f8fafc;
+  --text: #0f172a;
+  --muted: #64748b;
+  --border: #e2e8f0;
+  --primary: #059669;
+  --primary-dark: #047857;
+  --primary-soft: #ecfdf5;
+  --dark: #0b1320;
+  --dark-2: #1e293b;
+  --danger: #dc2626;
+  --danger-soft: #fef2f2;
+  --amber: #d97706;
+  --amber-soft: #fffbeb;
+  --blue: #2563eb;
+  --blue-soft: #eff6ff;
+  --radius: 14px;
+  --shadow: 0 6px 22px rgba(15, 23, 42, 0.05);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "Cairo", "Segoe UI", Tahoma, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+  min-height: 100vh;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.container {
+  width: min(1160px, 92%);
+  margin: 0 auto;
+}
+
+/* ---------- Loading & Auth Screen ---------- */
+.auth-screen {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 24px 16px;
+  background:
+    radial-gradient(circle at 18% 18%, rgba(16, 185, 129, 0.16), transparent 42%),
+    radial-gradient(circle at 82% 82%, rgba(5, 150, 105, 0.14), transparent 45%),
+    linear-gradient(150deg, #0b1320 0%, #0f1f2e 55%, #06372a 100%);
+}
+
+.loading-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  color: #fff;
+  font-weight: 700;
+}
+
+.spinner {
+  width: 38px;
+  height: 38px;
+  border: 3px solid rgba(255, 255, 255, 0.2);
+  border-top-color: #10b981;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.auth-wrapper {
+  width: min(440px, 100%);
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.auth-brand {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  color: #fff;
+}
+
+.logo-mark {
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #10b981, #047857);
+  color: #fff;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 10px 24px rgba(16, 185, 129, 0.3);
+}
+
+.logo-mark svg {
+  width: 26px;
+  height: 26px;
+}
+
+.logo-mark.sm {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  box-shadow: none;
+}
+
+.logo-mark.sm svg {
+  width: 20px;
+  height: 20px;
+}
+
+.auth-title {
+  font-size: 1.7rem;
+  font-weight: 800;
+  line-height: 1.15;
+}
+
+.auth-subtitle {
+  font-size: 0.86rem;
+  color: #94a3b8;
+}
+
+.auth-card {
+  background: var(--surface);
+  border-radius: 18px;
+  padding: 26px;
+  box-shadow: 0 24px 48px rgba(0, 0, 0, 0.3);
+}
+
+.setup-heading {
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: var(--dark);
+  margin-bottom: 6px;
+}
+
+.setting-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px;
+  border-radius: 12px;
+  background: var(--surface-soft);
+  border: 1px solid var(--border);
+}
+
+.setting-item strong {
+  display: block;
+  font-size: 0.92rem;
+}
+
+.switch {
+  position: relative;
+  display: inline-block;
+  width: 48px;
+  height: 26px;
+  flex-shrink: 0;
+}
+
+.switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.slider {
+  position: absolute;
+  cursor: pointer;
+  inset: 0;
+  background: #cbd5e1;
+  border-radius: 999px;
+  transition: 0.2s;
+}
+
+.slider::before {
+  content: "";
+  position: absolute;
+  height: 20px;
+  width: 20px;
+  left: 3px;
+  bottom: 3px;
+  background: #fff;
+  border-radius: 50%;
+  transition: 0.2s;
+}
+
+.switch input:checked + .slider {
+  background: var(--primary);
+}
+
+.switch input:checked + .slider::before {
+  transform: translateX(22px);
+}
+
+.tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  background: var(--surface-soft);
+  padding: 4px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  margin-bottom: 18px;
+}
+
+.tab-btn {
+  border: none;
+  background: transparent;
+  padding: 9px 12px;
+  border-radius: 8px;
+  font-family: inherit;
+  font-weight: 700;
+  font-size: 0.92rem;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.tab-btn.active {
+  background: var(--surface);
+  color: var(--primary-dark);
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.07);
+}
+
+.link-btn {
+  border: none;
+  background: transparent;
+  color: var(--primary-dark);
+  font-family: inherit;
+  font-size: 0.85rem;
+  font-weight: 700;
+  cursor: pointer;
+  padding: 4px;
+  align-self: center;
+}
+
+.link-btn:hover {
+  text-decoration: underline;
+}
+
+/* ---------- App Shell ---------- */
+.app-shell {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.topbar {
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 25;
+}
+
+.topbar-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 68px;
+  flex-wrap: wrap;
+  padding: 8px 0;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.brand-name {
+  display: block;
+  font-size: 1.15rem;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.brand-role {
+  display: block;
+  font-size: 0.76rem;
+  color: var(--muted);
+}
+
+.top-nav {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.nav-item {
+  border: none;
+  background: transparent;
+  padding: 8px 14px;
+  border-radius: 10px;
+  font-family: inherit;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--muted);
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+}
+
+.nav-item:hover {
+  background: var(--surface-soft);
+  color: var(--text);
+}
+
+.nav-item.active {
+  background: var(--primary-soft);
+  color: var(--primary-dark);
+}
+
+.topbar-user {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.user-pill {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--surface-soft);
+  border: 1px solid var(--border);
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 0.86rem;
+  font-weight: 700;
+}
+
+.user-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--primary);
+}
+
+/* ---------- Main Content ---------- */
+.main-content {
+  padding: 24px 0 44px;
+  flex: 1;
+}
+
+.info-strip {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.info-item {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 12px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.info-label {
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+
+.info-item strong {
+  font-size: 0.95rem;
+  color: var(--dark);
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 22px;
+  box-shadow: var(--shadow);
+}
+
+.card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin-bottom: 18px;
+}
+
+.card-head.wrap {
+  flex-wrap: wrap;
+}
+
+.card-head h2,
+.card h3 {
+  font-size: 1.15rem;
+  font-weight: 800;
+}
+
+.muted {
+  color: var(--muted);
+  font-size: 0.87rem;
+}
+
+/* ---------- Forms & Inputs ---------- */
+.form-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.field-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.field label {
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--dark-2);
+}
+
+input[type="text"],
+input[type="email"],
+input[type="password"],
+input[type="tel"],
+input[type="date"],
+input[type="search"] {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  font-family: inherit;
+  font-size: 0.93rem;
+  background: var(--surface-soft);
+  color: var(--text);
+  transition: border-color 0.15s, background 0.15s;
+}
+
+input:focus {
+  outline: none;
+  border-color: var(--primary);
+  background: #fff;
+}
+
+.date-input {
+  width: auto !important;
+  min-width: 160px;
+}
+
+.search-input {
+  width: 260px !important;
+}
+
+/* ---------- Buttons ---------- */
+.btn {
+  border: none;
+  border-radius: 10px;
+  padding: 10px 16px;
+  font-family: inherit;
+  font-size: 0.9rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.08s, background 0.15s, opacity 0.15s;
+}
+
+.btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.btn:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+.btn-full {
+  width: 100%;
+}
+
+.btn-primary {
+  background: var(--primary);
+  color: #fff;
+}
+
+.btn-primary:hover:not(:disabled) {
+  background: var(--primary-dark);
+}
+
+.btn-ghost {
+  background: var(--surface-soft);
+  color: var(--text);
+  border: 1px solid var(--border);
+}
+
+.btn-logout {
+  background: var(--danger-soft);
+  color: var(--danger);
+  padding: 7px 14px;
+  font-size: 0.84rem;
+}
+
+.btn-danger {
+  background: var(--danger);
+  color: #fff;
+}
+
+.btn-sm {
+  padding: 6px 11px;
+  font-size: 0.8rem;
+  border-radius: 8px;
+}
+
+.btn-verify {
+  background: var(--primary-soft);
+  color: var(--primary-dark);
+  border: 1px solid #a7f3d0;
+}
+
+.btn-unblock {
+  background: var(--primary-soft);
+  color: var(--primary-dark);
+  border: 1px solid #a7f3d0;
+}
+
+.btn-danger-outline {
+  background: var(--danger-soft);
+  color: var(--danger);
+  border: 1px solid #fecaca;
+}
+
+.btn-chip {
+  background: var(--surface-soft);
+  border: 1px solid var(--border);
+  padding: 7px 13px;
+  font-size: 0.84rem;
+  color: var(--text);
+}
+
+.btn-chip.active {
+  background: var(--primary-soft);
+  border-color: var(--primary);
+  color: var(--primary-dark);
+}
+
+.btn-icon-close {
+  border: none;
+  background: var(--surface-soft);
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  font-size: 1.3rem;
+  line-height: 1;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.date-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+/* ---------- Slots Grid ---------- */
+.slots-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 12px;
+}
+
+.slot-card {
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 15px;
+  background: var(--surface-soft);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  transition: border-color 0.15s, transform 0.12s, box-shadow 0.15s;
+}
+
+.slot-card.available {
+  background: #fff;
+  border-color: #a7f3d0;
+}
+
+.slot-card.available.clickable:hover {
+  border-color: var(--primary);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 18px rgba(5, 150, 105, 0.12);
+  cursor: pointer;
+}
+
+.slot-card.booked {
+  background: #f8fafc;
+  border-color: #e2e8f0;
+}
+
+.slot-card.mine {
+  background: var(--blue-soft);
+  border-color: #93c5fd;
+}
+
+.slot-card.pending-slot {
+  background: var(--amber-soft);
+  border-color: #fcd34d;
+}
+
+.slot-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.slot-hour {
+  font-weight: 800;
+  font-size: 0.98rem;
+  direction: ltr;
+}
+
+.slot-meta {
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+
+.slot-action-text {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--primary-dark);
+}
+
+/* ---------- Badges ---------- */
+.badge {
+  display: inline-block;
+  font-size: 0.74rem;
+  font-weight: 700;
+  padding: 3px 9px;
+  border-radius: 999px;
+}
+
+.badge-free {
+  background: var(--primary-soft);
+  color: var(--primary-dark);
+}
+
+.badge-booked {
+  background: #e2e8f0;
+  color: #475569;
+}
+
+.badge-paid {
+  background: var(--primary-soft);
+  color: var(--primary-dark);
+}
+
+.badge-deposit {
+  background: var(--blue-soft);
+  color: var(--blue);
+}
+
+.badge-pending {
+  background: var(--amber-soft);
+  color: var(--amber);
+}
+
+.badge-blocked {
+  background: var(--danger-soft);
+  color: var(--danger);
+}
+
+/* ---------- KPI & Settings ---------- */
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+  margin-bottom: 18px;
+}
+
+.kpi-grid.three {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.kpi-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px 18px;
+  box-shadow: var(--shadow);
+}
+
+.kpi-label {
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+
+.kpi-value {
+  font-size: 1.45rem;
+  font-weight: 800;
+  color: var(--dark);
+  margin-top: 4px;
+}
+
+.kpi-sub {
+  font-size: 0.78rem;
+  color: var(--muted);
+  margin-top: 2px;
+}
+
+.text-emerald { color: var(--primary-dark); }
+.text-amber { color: var(--amber); }
+
+.settings-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 18px;
+  align-items: start;
+}
+
+.settings-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.profile-list {
+  margin-top: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.profile-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: var(--surface-soft);
+  border: 1px solid var(--border);
+  font-size: 0.9rem;
+}
+
+/* ---------- Filters & Tables ---------- */
+.filter-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.filter-pills {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.filter-pill {
+  border: 1px solid var(--border);
+  background: var(--surface-soft);
+  color: var(--muted);
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-family: inherit;
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.filter-pill.active {
+  background: var(--dark);
+  color: #fff;
+  border-color: var(--dark);
+}
+
+.table-wrap {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+th, td {
+  text-align: right;
+  padding: 12px 10px;
+  border-bottom: 1px solid var(--border);
+  white-space: nowrap;
+}
+
+th {
+  color: var(--muted);
+  font-size: 0.8rem;
+  font-weight: 700;
+  background: var(--surface-soft);
+}
+
+.actions-cell {
+  display: flex;
+  gap: 6px;
+}
+
+/* ---------- Alerts & Toast ---------- */
+.toast {
+  padding: 12px 16px;
+  border-radius: 12px;
+  margin-bottom: 18px;
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+
+.toast.success {
+  background: var(--primary-soft);
+  color: var(--primary-dark);
+  border: 1px solid #a7f3d0;
+}
+
+.toast.error {
+  background: var(--danger-soft);
+  color: var(--danger);
+  border: 1px solid #fecaca;
+}
+
+.inline-alert {
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: var(--danger-soft);
+  color: var(--danger);
+  border: 1px solid #fecaca;
+  font-size: 0.85rem;
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+
+.inline-alert.success {
+  background: var(--primary-soft);
+  color: var(--primary-dark);
+  border-color: #a7f3d0;
+}
+
+/* ---------- Modals & Checkout ---------- */
+.modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(11, 19, 32, 0.62);
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  z-index: 50;
+}
+
+.modal-card {
+  background: var(--surface);
+  border-radius: 16px;
+  padding: 22px;
+  width: min(440px, 100%);
+  box-shadow: 0 24px 48px rgba(15, 23, 42, 0.28);
+  max-height: 90vh;
+  overflow-y: auto;
+}
+
+.modal-card.modal-md {
+  width: min(540px, 100%);
+}
+
+.modal-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.receipt-box {
+  background: var(--surface-soft);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 12px 14px;
+  margin-bottom: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.receipt-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.9rem;
+}
+
+.pay-plan-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.radio-card {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 10px 12px;
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  cursor: pointer;
+  background: var(--surface-soft);
+}
+
+.radio-card:has(input:checked) {
+  border-color: var(--primary);
+  background: var(--primary-soft);
+}
+
+.radio-card strong {
+  display: block;
+  font-size: 0.86rem;
+}
+
+.radio-card span {
+  display: block;
+  font-size: 0.76rem;
+  color: var(--muted);
+}
+
+.method-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.method-tab {
+  border: 1px solid var(--border);
+  background: var(--surface-soft);
+  padding: 9px 8px;
+  border-radius: 10px;
+  font-family: inherit;
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.method-tab.active {
+  border-color: var(--primary);
+  background: var(--primary-soft);
+  color: var(--primary-dark);
+}
+
+.transfer-box {
+  background: var(--blue-soft);
+  border: 1px solid #bfdbfe;
+  border-radius: 10px;
+  padding: 10px 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.86rem;
+  color: #1e3a8a;
+  flex-wrap: wrap;
+}
+
+.policy-note {
+  font-size: 0.8rem;
+  color: var(--primary-dark);
+}
+
+.policy-warning {
+  font-size: 0.78rem;
+  color: var(--amber);
+  background: var(--amber-soft);
+  border: 1px solid #fde68a;
+  padding: 8px 10px;
+  border-radius: 8px;
+}
+
+.modal-actions {
+  display: flex;
+  gap: 10px;
+  justify-content: flex-end;
+  margin-top: 14px;
+}
+
+.empty-state {
+  text-align: center;
+  padding: 28px 12px;
+  color: var(--muted);
+}
+
+.footer {
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+  padding: 14px 0;
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+
+.footer-inner {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+@media (max-width: 900px) {
+  .kpi-grid,
+  .kpi-grid.three,
+  .info-strip,
+  .settings-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .kpi-grid,
+  .kpi-grid.three,
+  .info-strip,
+  .settings-grid,
+  .field-row,
+  .pay-plan-grid {
+    grid-template-columns: 1fr;
+  }
+  .search-input {
+    width: 100% !important;
+  }
+  .topbar-inner {
+    justify-content: center;
+  }
+}
+  </style>
 </head>
 <body>
-  <!-- شاشة الإعداد الأولي (تظهر مرة واحدة فقط عند عدم وجود حساب أدمن) -->
-  <section id="setupScreen" class="auth-screen hidden">
-    <div class="auth-wrapper">
-      <div class="auth-brand">
-        <div class="logo-mark" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <circle cx="12" cy="12" r="9"></circle>
-            <path d="M12 7v5l3 2"></path>
-          </svg>
-        </div>
-        <div>
-          <h1 class="auth-title">ساعتي</h1>
-          <p class="auth-subtitle">الإعداد الأولي لحساب صاحب الملعب</p>
-        </div>
-      </div>
-
-      <div class="auth-card">
-        <h2 class="setup-heading">إنشاء حساب الإدارة الرئيسي</h2>
-        <p class="muted" style="margin-bottom: 16px;">
-          أنشئ اسم المستخدم وكلمة المرور الخاصة بصاحب الملعب. لن يظهر هذا الإعداد مرة أخرى بعد الحفظ.
-        </p>
-
-        <div id="setupAlert" class="inline-alert hidden" role="alert"></div>
-
-        <form id="setupForm" class="form-stack">
-          <div class="field">
-            <label for="setupAdminName">اسم مستخدم الإدارة (3 أحرف على الأقل)</label>
-            <input id="setupAdminName" type="text" placeholder="مثال: manager" autocomplete="username" required />
-          </div>
-          <div class="field">
-            <label for="setupAdminPhone">رقم موبايل الإدارة (11 رقم)</label>
-            <input id="setupAdminPhone" type="tel" placeholder="01012345678" maxlength="11" required />
-          </div>
-          <div class="field-row">
-            <div class="field">
-              <label for="setupAdminPass">كلمة المرور (6+ أحرف)</label>
-              <input id="setupAdminPass" type="password" placeholder="••••••" autocomplete="new-password" required />
-            </div>
-            <div class="field">
-              <label for="setupAdminPass2">تأكيد كلمة المرور</label>
-              <input id="setupAdminPass2" type="password" placeholder="••••••" autocomplete="new-password" required />
-            </div>
-          </div>
-          <button class="btn btn-primary btn-full" type="submit">حفظ وإنشاء حساب الإدارة</button>
-        </form>
-      </div>
+  <!-- شاشة التحميل المبدئية -->
+  <section id="loadingScreen" class="auth-screen">
+    <div class="loading-box">
+      <div class="spinner" aria-hidden="true"></div>
+      <span>جاري تشغيل نظام ساعتي...</span>
     </div>
   </section>
 
-  <!-- شاشة تسجيل الدخول -->
+  <!-- شاشة تسجيل الدخول وإنشاء حساب لاعب فقط -->
   <section id="authScreen" class="auth-screen hidden">
     <div class="auth-wrapper">
       <div class="auth-brand">
@@ -76,55 +1082,60 @@
       </div>
 
       <div class="auth-card">
-        <div id="authTabs" class="tabs hidden">
+        <div id="authTabs" class="tabs">
           <button id="tabLogin" class="tab-btn active" type="button">تسجيل الدخول</button>
-          <button id="tabSignup" class="tab-btn" type="button">إنشاء حساب</button>
+          <button id="tabSignup" class="tab-btn" type="button">حساب لاعب جديد</button>
         </div>
 
-        <h2 id="loginOnlyHeading" class="setup-heading" style="margin-bottom: 14px;">تسجيل الدخول</h2>
+        <h2 id="loginOnlyHeading" class="setup-heading hidden" style="margin-bottom: 14px;">تسجيل الدخول</h2>
 
         <div id="authAlert" class="inline-alert hidden" role="alert"></div>
 
         <!-- تسجيل الدخول -->
         <form id="loginForm" class="form-stack">
           <div class="field">
-            <label for="loginName">اسم المستخدم</label>
-            <input id="loginName" type="text" placeholder="أدخل اسم المستخدم" autocomplete="username" required />
+            <label for="loginEmail">البريد الإلكتروني</label>
+            <input id="loginEmail" type="email" dir="ltr" placeholder="name@example.com" autocomplete="email" required />
           </div>
           <div class="field">
             <label for="loginPass">كلمة المرور</label>
             <input id="loginPass" type="password" placeholder="أدخل كلمة المرور" autocomplete="current-password" required />
           </div>
-          <button class="btn btn-primary btn-full" type="submit">دخول</button>
+          <button id="btnLoginSubmit" class="btn btn-primary btn-full" type="submit">دخول</button>
+          <button id="btnForgotPass" class="link-btn" type="button">نسيت كلمة المرور؟</button>
         </form>
 
-        <!-- إنشاء حساب (يظهر فقط إذا فعّل الأدمن التسجيل الذاتي) -->
+        <!-- إنشاء حساب لاعب فقط -->
         <form id="signupForm" class="form-stack hidden">
           <div class="field">
-            <label for="signupName">اسم المستخدم (3 أحرف على الأقل، بدون مسافات)</label>
-            <input id="signupName" type="text" placeholder="مثال: kareem" required />
+            <label for="signupName">الاسم (3 أحرف على الأقل)</label>
+            <input id="signupName" type="text" placeholder="مثال: كريم محمد" autocomplete="name" required />
           </div>
           <div class="field">
             <label for="signupPhone">رقم الموبايل (11 رقم)</label>
-            <input id="signupPhone" type="tel" placeholder="01012345678" maxlength="11" required />
+            <input id="signupPhone" type="tel" dir="ltr" placeholder="01012345678" maxlength="11" required />
+          </div>
+          <div class="field">
+            <label for="signupEmail">البريد الإلكتروني</label>
+            <input id="signupEmail" type="email" dir="ltr" placeholder="name@example.com" autocomplete="email" required />
           </div>
           <div class="field-row">
             <div class="field">
-              <label for="signupPass">كلمة المرور (4+)</label>
-              <input id="signupPass" type="password" placeholder="••••" required />
+              <label for="signupPass">كلمة المرور (6+ أحرف)</label>
+              <input id="signupPass" type="password" placeholder="••••••" autocomplete="new-password" required />
             </div>
             <div class="field">
               <label for="signupPass2">تأكيد كلمة المرور</label>
-              <input id="signupPass2" type="password" placeholder="••••" required />
+              <input id="signupPass2" type="password" placeholder="••••••" autocomplete="new-password" required />
             </div>
           </div>
-          <button class="btn btn-primary btn-full" type="submit">تسجيل الحساب</button>
+          <button id="btnSignupSubmit" class="btn btn-primary btn-full" type="submit">إنشاء حساب لاعب</button>
         </form>
       </div>
     </div>
   </section>
 
-  <!-- واجهة التطبيق الرئيسية (تظهر فقط بعد تسجيل الدخول) -->
+  <!-- واجهة التطبيق الرئيسية -->
   <div id="appShell" class="app-shell hidden">
     <header class="topbar">
       <div class="container topbar-inner">
@@ -171,7 +1182,6 @@
 
       <!-- واجهة اللاعب -->
       <section id="userSection" class="hidden">
-        <!-- جدول الساعات والحجز -->
         <div id="userTabSchedule">
           <div class="info-strip">
             <div class="info-item">
@@ -205,7 +1215,6 @@
           </div>
         </div>
 
-        <!-- حجوزاتي والمدفوعات -->
         <div id="userTabMyBookings" class="hidden">
           <div class="kpi-grid three">
             <div class="kpi-card">
@@ -213,7 +1222,7 @@
               <div class="kpi-value" id="userStatCount">0</div>
             </div>
             <div class="kpi-card">
-              <div class="kpi-label">إجمالي المدفوع مقدماً</div>
+              <div class="kpi-label">إجمالي المدفوع المؤكد</div>
               <div class="kpi-value text-emerald" id="userStatPaid">0 جنيه</div>
             </div>
             <div class="kpi-card">
@@ -226,14 +1235,13 @@
             <div class="card-head">
               <div>
                 <h2>سجل حجوزاتي</h2>
-                <p class="muted">الحجوزات المؤكدة والمدفوعة مرتبة حسب التاريخ</p>
+                <p class="muted">الحجوزات المؤكدة والتي بانتظار المراجعة مرتبة حسب التاريخ</p>
               </div>
             </div>
             <div id="myBookingsList" class="table-wrap"></div>
           </div>
         </div>
 
-        <!-- حسابي وتغيير كلمة المرور -->
         <div id="userTabSecurity" class="hidden">
           <div class="settings-grid">
             <div class="card">
@@ -242,13 +1250,13 @@
             </div>
             <div class="card">
               <h3>تغيير كلمة المرور</h3>
-              <form id="changePassForm" class="form-stack">
+              <form id="changePassForm" class="form-stack" style="margin-top: 12px;">
                 <div class="field">
                   <label for="oldPassInput">كلمة المرور الحالية</label>
                   <input id="oldPassInput" type="password" required />
                 </div>
                 <div class="field">
-                  <label for="newPassInput">كلمة المرور الجديدة (4 أحرف على الأقل)</label>
+                  <label for="newPassInput">كلمة المرور الجديدة (6 أحرف على الأقل)</label>
                   <input id="newPassInput" type="password" required />
                 </div>
                 <div class="field">
@@ -266,7 +1274,6 @@
       <section id="adminSection" class="hidden">
         <div class="kpi-grid" id="adminKpis"></div>
 
-        <!-- الحجوزات والمدفوعات -->
         <div id="adminTabAllBookings" class="card">
           <div class="card-head wrap">
             <div>
@@ -286,7 +1293,6 @@
           <div id="adminBookingsTable" class="table-wrap"></div>
         </div>
 
-        <!-- جدول اليوم -->
         <div id="adminTabDayReport" class="card hidden">
           <div class="card-head wrap">
             <div>
@@ -298,7 +1304,6 @@
           <div id="adminScheduleGrid" class="slots-grid"></div>
         </div>
 
-        <!-- العملاء وإنشاء الحسابات والحظر -->
         <div id="adminTabUsers" class="hidden">
           <div class="card" style="margin-bottom: 18px;">
             <div class="card-head wrap">
@@ -312,31 +1317,48 @@
           </div>
         </div>
 
-        <!-- إعدادات النظام للأدمن -->
         <div id="adminTabSettings" class="hidden">
           <div class="settings-grid">
-            <div class="card">
-              <h3>صلاحيات التسجيل وإعدادات الملعب</h3>
-              <div class="setting-item">
-                <div>
-                  <strong>السماح للعملاء بإنشاء حساب بأنفسهم</strong>
-                  <p class="muted">عند إيقافه، الأدمن فقط هو من ينشئ الحسابات من لوحة التحكم</p>
+            <div class="settings-stack">
+              <div class="card">
+                <h3>صلاحيات التسجيل وإعدادات الملعب</h3>
+                <div class="setting-item" style="margin-top: 12px;">
+                  <div>
+                    <strong>السماح للعملاء بإنشاء حساب بأنفسهم</strong>
+                    <p class="muted">عند إيقافه، الأدمن فقط هو من ينشئ الحسابات من لوحة التحكم</p>
+                  </div>
+                  <label class="switch">
+                    <input id="toggleSelfSignup" type="checkbox" checked />
+                    <span class="slider"></span>
+                  </label>
                 </div>
-                <label class="switch">
-                  <input id="toggleSelfSignup" type="checkbox" checked />
-                  <span class="slider"></span>
-                </label>
+
+                <div class="setting-item" style="margin-top: 14px;">
+                  <div>
+                    <strong>حظر تلقائي عند تكرار الإلغاء</strong>
+                    <p class="muted">حظر الحساب تلقائياً إذا ألغى العميل 3 حجوزات أو أكثر</p>
+                  </div>
+                  <label class="switch">
+                    <input id="toggleAutoBlock" type="checkbox" checked />
+                    <span class="slider"></span>
+                  </label>
+                </div>
               </div>
 
-              <div class="setting-item" style="margin-top: 14px;">
-                <div>
-                  <strong>حظر تلقائي عند تكرار الإلغاء</strong>
-                  <p class="muted">حظر الحساب تلقائياً إذا ألغى العميل 3 حجوزات أو أكثر</p>
-                </div>
-                <label class="switch">
-                  <input id="toggleAutoBlock" type="checkbox" checked />
-                  <span class="slider"></span>
-                </label>
+              <div class="card">
+                <h3>بيانات الدفع والتحويل</h3>
+                <p class="muted" style="margin-top: 4px;">بتثبت على كل الأجهزة وتظهر للاعبين المسجلين عند التحويل</p>
+                <form id="paymentSettingsForm" class="form-stack" style="margin-top: 12px;">
+                  <div class="field">
+                    <label for="settingWalletNumber">رقم فودافون كاش الخاص بالملعب</label>
+                    <input id="settingWalletNumber" type="tel" dir="ltr" placeholder="01012345678" />
+                  </div>
+                  <div class="field">
+                    <label for="settingInstapayHandle">حساب إنستاباي الخاص بالملعب</label>
+                    <input id="settingInstapayHandle" type="text" dir="ltr" placeholder="saaty@instapay" />
+                  </div>
+                  <button class="btn btn-primary" type="submit">حفظ بيانات التحويل</button>
+                </form>
               </div>
             </div>
 
@@ -377,7 +1399,7 @@
       <div class="modal-head">
         <div>
           <h3>إنشاء حساب عميل جديد</h3>
-          <p class="muted">أنشئ بيانات الدخول وسلمها للعميل</p>
+          <p class="muted">أنشئ بيانات الدخول وسلمها للعميل (يُفضل إيميل حقيقي لاسترجاع الباسورد)</p>
         </div>
         <button id="btnCloseCreateUser" class="btn-icon-close" type="button" aria-label="إغلاق">×</button>
       </div>
@@ -386,55 +1408,36 @@
 
       <form id="createUserForm" class="form-stack">
         <div class="field">
-          <label for="adminNewUserName">اسم المستخدم (3+ أحرف، بدون مسافات)</label>
-          <input id="adminNewUserName" type="text" placeholder="مثال: mostafa" required />
+          <label for="adminNewUserName">اسم العميل (3+ أحرف)</label>
+          <input id="adminNewUserName" type="text" placeholder="مثال: مصطفى أحمد" required />
         </div>
         <div class="field">
           <label for="adminNewUserPhone">رقم الموبايل (11 رقم)</label>
-          <input id="adminNewUserPhone" type="tel" placeholder="01012345678" maxlength="11" required />
+          <input id="adminNewUserPhone" type="tel" dir="ltr" placeholder="01012345678" maxlength="11" required />
         </div>
         <div class="field">
-          <label for="adminNewUserPass">كلمة المرور (4+ أحرف)</label>
-          <input id="adminNewUserPass" type="text" placeholder="كلمة مرور للعميل" required />
+          <label for="adminNewUserEmail">البريد الإلكتروني</label>
+          <input id="adminNewUserEmail" type="email" dir="ltr" placeholder="player@example.com" required />
+        </div>
+        <div class="field">
+          <label for="adminNewUserPass">كلمة المرور (6+ أحرف)</label>
+          <input id="adminNewUserPass" type="text" placeholder="كلمة مرور مؤقتة للعميل" required />
         </div>
         <div class="modal-actions">
-          <button class="btn btn-primary" type="submit">إنشاء الحساب</button>
+          <button id="btnCreateUserSubmit" class="btn btn-primary" type="submit">إنشاء الحساب</button>
           <button id="btnCancelCreateUser" class="btn btn-ghost" type="button">إلغاء</button>
         </div>
       </form>
     </div>
   </div>
 
-  <!-- نافذة تغيير كلمة مرور عميل (من لوحة الإدارة) -->
-  <div id="resetPassModal" class="modal hidden" role="dialog" aria-modal="true">
-    <div class="modal-card">
-      <div class="modal-head">
-        <div>
-          <h3>تعيين كلمة مرور جديدة</h3>
-          <p id="resetPassSubtitle" class="muted"></p>
-        </div>
-        <button id="btnCloseResetPass" class="btn-icon-close" type="button" aria-label="إغلاق">×</button>
-      </div>
-      <form id="resetPassForm" class="form-stack">
-        <div class="field">
-          <label for="resetPassInput">كلمة المرور الجديدة (4+ أحرف)</label>
-          <input id="resetPassInput" type="text" required />
-        </div>
-        <div class="modal-actions">
-          <button class="btn btn-primary" type="submit">حفظ</button>
-          <button id="btnCancelResetPass" class="btn btn-ghost" type="button">إلغاء</button>
-        </div>
-      </form>
-    </div>
-  </div>
-
-  <!-- نافذة الحجز والدفع الإلكتروني -->
+  <!-- نافذة الحجز والدفع -->
   <div id="bookingModal" class="modal hidden" role="dialog" aria-modal="true">
     <div class="modal-card modal-md">
       <div class="modal-head">
         <div>
-          <h3>إتمام الحجز والدفع</h3>
-          <p class="muted">لا يتم تأكيد الساعة إلا بعد سداد المبلغ أو العربون</p>
+          <h3>إتمام الحجز وتأكيد التحويل</h3>
+          <p class="muted">لا يُثبَّت الحجز نهائياً إلا بعد مراجعة صاحب الملعب وتأكيد استلام المبلغ</p>
         </div>
         <button id="btnCancelModal" class="btn-icon-close" type="button" aria-label="إغلاق">×</button>
       </div>
@@ -449,7 +1452,7 @@
               <input type="radio" name="payPlan" value="full" checked />
               <div>
                 <strong>دفع كامل (200 جنيه)</strong>
-                <span>تأكيد نهائي بدون مستحقات بالملعب</span>
+                <span>بدون مستحقات بالملعب بعد التأكيد</span>
               </div>
             </label>
             <label class="radio-card">
@@ -465,33 +1468,14 @@
         <div class="field">
           <label>وسيلة الدفع</label>
           <div class="method-tabs" id="payMethodTabs">
-            <button type="button" class="method-tab active" data-method="card">بطاقة بنكية</button>
-            <button type="button" class="method-tab" data-method="wallet">فودافون كاش</button>
+            <button type="button" class="method-tab active" data-method="wallet">فودافون كاش</button>
             <button type="button" class="method-tab" data-method="instapay">إنستاباي</button>
+            <button type="button" class="method-tab" data-method="card">بطاقة (تجريبي)</button>
           </div>
-        </div>
-
-        <!-- حقول البطاقة -->
-        <div id="payFieldsCard" class="form-stack">
-          <div class="field">
-            <label for="cardNumber">رقم البطاقة (16 رقم)</label>
-            <input id="cardNumber" type="text" dir="ltr" placeholder="4111 2222 3333 4444" maxlength="19" />
-          </div>
-          <div class="field-row">
-            <div class="field">
-              <label for="cardExpiry">تاريخ الانتهاء</label>
-              <input id="cardExpiry" type="text" dir="ltr" placeholder="08/28" maxlength="5" />
-            </div>
-            <div class="field">
-              <label for="cardCvv">رمز الأمان (CVV)</label>
-              <input id="cardCvv" type="password" dir="ltr" placeholder="123" maxlength="4" />
-            </div>
-          </div>
-          <p class="policy-note">يتم خصم المبلغ وتأكيد الساعة فوراً.</p>
         </div>
 
         <!-- حقول المحفظة / إنستاباي -->
-        <div id="payFieldsTransfer" class="form-stack hidden">
+        <div id="payFieldsTransfer" class="form-stack">
           <div class="transfer-box">
             <span id="transferDestinationLabel"></span>
             <strong dir="ltr" id="transferDestinationValue"></strong>
@@ -507,6 +1491,27 @@
           <p class="policy-note">يُحفظ الحجز قيد المراجعة حتى يؤكد صاحب الملعب استلام التحويل.</p>
         </div>
 
+        <!-- حقول البطاقة (محاكاة تجريبية) -->
+        <div id="payFieldsCard" class="form-stack hidden">
+          <p class="policy-warning">
+            تنبيه: خيار البطاقة هنا محاكاة تجريبية فقط بدون خصم فعلي — لا تدخل بيانات بطاقة بنكية حقيقية. يُسجل الحجز بانتظار تأكيد الإدارة.
+          </p>
+          <div class="field">
+            <label for="cardNumber">رقم بطاقة تجريبي (16 رقم)</label>
+            <input id="cardNumber" type="text" dir="ltr" placeholder="4111 2222 3333 4444" maxlength="19" />
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label for="cardExpiry">تاريخ الانتهاء</label>
+              <input id="cardExpiry" type="text" dir="ltr" placeholder="08/28" maxlength="5" />
+            </div>
+            <div class="field">
+              <label for="cardCvv">رمز الأمان (CVV)</label>
+              <input id="cardCvv" type="password" dir="ltr" placeholder="123" maxlength="4" />
+            </div>
+          </div>
+        </div>
+
         <p class="policy-warning">
           سياسة ضمان الحضور: في حالة عدم الحضور أو الإلغاء المتأخر، لا يُسترد العربون وتُتاح الساعة لحجز آخر.
         </p>
@@ -514,7 +1519,7 @@
         <div id="paymentError" class="inline-alert hidden"></div>
 
         <div class="modal-actions">
-          <button id="btnConfirmBooking" class="btn btn-primary" type="submit">دفع 200 جنيه وتأكيد الحجز</button>
+          <button id="btnConfirmBooking" class="btn btn-primary" type="submit">إرسال بيانات التحويل (200 جنيه)</button>
           <button id="btnCancelModal2" class="btn btn-ghost" type="button">إلغاء</button>
         </div>
       </form>
@@ -533,6 +1538,1491 @@
     </div>
   </div>
 
-  <script src="app.js"></script>
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-app.js";
+    import {
+      getAuth,
+      initializeAuth,
+      inMemoryPersistence,
+      onAuthStateChanged,
+      signInWithEmailAndPassword,
+      createUserWithEmailAndPassword,
+      signOut,
+      updatePassword,
+      reauthenticateWithCredential,
+      EmailAuthProvider,
+      sendPasswordResetEmail,
+      deleteUser
+    } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-auth.js";
+    import {
+      getFirestore,
+      doc,
+      getDoc,
+      setDoc,
+      updateDoc,
+      collection,
+      query,
+      where,
+      onSnapshot,
+      runTransaction,
+      writeBatch
+    } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyANggMBgJtkiAH03GH9hbn9zHZEJkijoAI",
+      authDomain: "saaty-3e23c.firebaseapp.com",
+      projectId: "saaty-3e23c",
+      storageBucket: "saaty-3e23c.firebasestorage.app",
+      messagingSenderId: "139590698353",
+      appId: "1:139590698353:web:36e1e73b38203653a7a2d0"
+    };
+
+    const OWNER_UID = "OYfmilRWKmfXbwYa24TiHAJj9jz2";
+    const OPEN_HOUR = 16;
+    const CLOSE_HOUR = 24;
+    const PRICE = 200;
+    const DEPOSIT_AMOUNT = 100;
+    const AUTO_BLOCK_THRESHOLD = 3;
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+    let secondaryAuth = null;
+
+    function getSecondaryAuth() {
+      if (!secondaryAuth) {
+        const secondaryApp = initializeApp(firebaseConfig, "saaty-secondary");
+        secondaryAuth = initializeAuth(secondaryApp, { persistence: inMemoryPersistence });
+      }
+      return secondaryAuth;
+    }
+
+    const appState = {
+      settings: { allowSelfSignup: true, autoBlockOnCancels: true },
+      payment: { walletNumber: "", instapayHandle: "" },
+      currentUser: null,
+      userDateSlots: [],
+      myBookings: [],
+      adminBookings: [],
+      adminUsers: []
+    };
+
+    let unsubSettings = null;
+    let unsubPayment = null;
+    let unsubUserDoc = null;
+    let unsubUserSlots = null;
+    let unsubMyBookings = null;
+    let unsubAdminBookings = null;
+    let unsubAdminUsers = null;
+
+    let isSigningUp = false;
+    let isSubmittingBooking = false;
+    let pendingAuthNotice = null;
+    let pendingSlot = null;
+    let selectedMethod = "wallet";
+    let adminFilter = "all";
+    let confirmCallback = null;
+
+    const el = (id) => document.getElementById(id);
+
+    // ---------- أدوات مساعدة ----------
+    function escapeHtml(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function todayDateInt(offsetDays = 0) {
+      const d = new Date();
+      d.setDate(d.getDate() + offsetDays);
+      return d.getFullYear() * 10000 + (d.getMonth() + 1) * 100 + d.getDate();
+    }
+
+    function dateIntToInput(dateInt) {
+      const y = Math.floor(dateInt / 10000);
+      const m = String(Math.floor((dateInt / 100) % 100)).padStart(2, "0");
+      const d = String(dateInt % 100).padStart(2, "0");
+      return `${y}-${m}-${d}`;
+    }
+
+    function isLeapYear(year) {
+      return (year % 4 === 0 && year % 100 !== 0) || year % 400 === 0;
+    }
+
+    function daysInMonth(month, year) {
+      if ([1, 3, 5, 7, 8, 10, 12].includes(month)) return 31;
+      if ([4, 6, 9, 11].includes(month)) return 30;
+      if (month === 2) return isLeapYear(year) ? 29 : 28;
+      return 0;
+    }
+
+    function inputToDateInt(str) {
+      if (!str) return -1;
+      const parts = str.split("-");
+      if (parts.length !== 3) return -1;
+      const y = Number(parts[0]);
+      const m = Number(parts[1]);
+      const d = Number(parts[2]);
+      if (y < 2026 || y > 2030 || m < 1 || m > 12 || d < 1 || d > daysInMonth(m, y)) return -1;
+      return y * 10000 + m * 100 + d;
+    }
+
+    function formatDate(dateInt) {
+      const y = Math.floor(dateInt / 10000);
+      const m = String(Math.floor((dateInt / 100) % 100)).padStart(2, "0");
+      const d = String(dateInt % 100).padStart(2, "0");
+      return `${d}/${m}/${y}`;
+    }
+
+    function formatHour(h) {
+      const next = (h + 1) % 24;
+      return `${String(h).padStart(2, "0")}:00 - ${String(next).padStart(2, "0")}:00`;
+    }
+
+    function isValidPhone(phone) {
+      return /^01[0125][0-9]{8}$/.test(phone);
+    }
+
+    function friendlyError(err) {
+      const code = err?.code || "";
+      if (code === "auth/invalid-credential" || code === "auth/wrong-password" || code === "auth/user-not-found") {
+        return "البريد الإلكتروني أو كلمة المرور غير صحيحة.";
+      }
+      if (code === "auth/email-already-in-use") {
+        return "هذا البريد الإلكتروني مسجل بالفعل.";
+      }
+      if (code === "auth/weak-password") {
+        return "كلمة المرور ضعيفة، يجب أن تكون 6 أحرف على الأقل.";
+      }
+      if (code === "auth/invalid-email") {
+        return "يرجى إدخال بريد إلكتروني صحيح.";
+      }
+      if (code === "auth/too-many-requests") {
+        return "تم إيقاف المحاولات مؤقتاً لكثرتها. حاول بعد قليل.";
+      }
+      if (code === "auth/network-request-failed") {
+        return "تعذر الاتصال بالإنترنت. تأكد من الشبكة وحاول مرة أخرى.";
+      }
+      if (code === "auth/requires-recent-login") {
+        return "لتنفيذ هذا الإجراء، يرجى تسجيل الخروج والدخول مرة أخرى.";
+      }
+      if (code === "permission-denied") {
+        return "غير مصرح لك بهذا الإجراء أو قد يكون الحساب محظوراً.";
+      }
+      return err?.message || "حدث خطأ غير متوقع.";
+    }
+
+    let toastTimer = null;
+    function showToast(msg, type = "success") {
+      const t = el("toast");
+      t.textContent = msg;
+      t.className = `toast ${type}`;
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => t.classList.add("hidden"), 4500);
+    }
+
+    function showInlineAlert(id, msg, isSuccess = false) {
+      const box = el(id);
+      box.textContent = msg;
+      box.className = isSuccess ? "inline-alert success" : "inline-alert";
+    }
+
+    function hideInlineAlert(id) {
+      el(id).classList.add("hidden");
+    }
+
+    function methodLabel(m) {
+      if (m === "card") return "بطاقة (تجريبي)";
+      if (m === "wallet") return "فودافون كاش";
+      if (m === "instapay") return "إنستاباي";
+      return m;
+    }
+
+    function statusBadgeHtml(status) {
+      if (status === "paid") return `<span class="badge badge-paid">مدفوع بالكامل</span>`;
+      if (status === "deposit") return `<span class="badge badge-deposit">عربون مدفوع</span>`;
+      return `<span class="badge badge-pending">بانتظار التأكيد</span>`;
+    }
+
+    function cleanupPrivateListeners() {
+      [unsubPayment, unsubUserDoc, unsubUserSlots, unsubMyBookings, unsubAdminBookings, unsubAdminUsers].forEach((fn) => {
+        if (fn) { try { fn(); } catch {} }
+      });
+      unsubPayment = null;
+      unsubUserDoc = null;
+      unsubUserSlots = null;
+      unsubMyBookings = null;
+      unsubAdminBookings = null;
+      unsubAdminUsers = null;
+    }
+
+    // ---------- الإعدادات العامة ----------
+    function startSettingsListener() {
+      if (unsubSettings) return;
+      unsubSettings = onSnapshot(
+        doc(db, "config", "settings"),
+        (snap) => {
+          if (snap.exists()) {
+            const d = snap.data();
+            appState.settings = {
+              allowSelfSignup: d.allowSelfSignup !== undefined ? Boolean(d.allowSelfSignup) : true,
+              autoBlockOnCancels: d.autoBlockOnCancels !== undefined ? Boolean(d.autoBlockOnCancels) : true
+            };
+          } else {
+            appState.settings = { allowSelfSignup: true, autoBlockOnCancels: true };
+          }
+          if (!appState.currentUser && !el("authScreen").classList.contains("hidden")) {
+            updateAuthSignupVisibility();
+          }
+          if (appState.currentUser?.role === "admin") {
+            renderAdminSettings();
+          }
+        },
+        () => {}
+      );
+    }
+
+    function startPaymentListener() {
+      if (unsubPayment) unsubPayment();
+      unsubPayment = onSnapshot(
+        doc(db, "config", "payment"),
+        (snap) => {
+          if (snap.exists()) {
+            const d = snap.data();
+            appState.payment = {
+              walletNumber: String(d.walletNumber || ""),
+              instapayHandle: String(d.instapayHandle || "")
+            };
+          } else {
+            appState.payment = { walletNumber: "", instapayHandle: "" };
+          }
+          if (appState.currentUser?.role === "admin") {
+            if (document.activeElement !== el("settingWalletNumber")) {
+              el("settingWalletNumber").value = appState.payment.walletNumber;
+            }
+            if (document.activeElement !== el("settingInstapayHandle")) {
+              el("settingInstapayHandle").value = appState.payment.instapayHandle;
+            }
+          }
+          if (!el("bookingModal").classList.contains("hidden")) {
+            updateTransferDestinationBox();
+          }
+        },
+        () => {}
+      );
+    }
+
+    // ---------- شاشات المصادقة ----------
+    function updateAuthSignupVisibility() {
+      const allowSignup = Boolean(appState.settings.allowSelfSignup);
+      el("authTabs").classList.toggle("hidden", !allowSignup);
+      el("loginOnlyHeading").classList.toggle("hidden", allowSignup);
+      if (!allowSignup) switchAuthTab("login", false);
+    }
+
+    function switchAuthTab(tab, clearAlert = true) {
+      if (clearAlert) hideInlineAlert("authAlert");
+      const isLogin = tab === "login";
+      el("tabLogin").classList.toggle("active", isLogin);
+      el("tabSignup").classList.toggle("active", !isLogin);
+      el("loginForm").classList.toggle("hidden", !isLogin);
+      el("signupForm").classList.toggle("hidden", isLogin);
+    }
+
+    async function handleLogin(e) {
+      e.preventDefault();
+      hideInlineAlert("authAlert");
+      const email = el("loginEmail").value.trim();
+      const pass = el("loginPass").value;
+      const btn = el("btnLoginSubmit");
+      btn.disabled = true;
+      try {
+        await signInWithEmailAndPassword(auth, email, pass);
+        el("loginForm").reset();
+      } catch (err) {
+        showInlineAlert("authAlert", friendlyError(err));
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    async function handleForgotPassword() {
+      hideInlineAlert("authAlert");
+      const email = el("loginEmail").value.trim();
+      if (!email) {
+        showInlineAlert("authAlert", "اكتب بريدك الإلكتروني في الخانة بالأعلى أولاً ثم اضغط «نسيت كلمة المرور؟».");
+        return;
+      }
+      try {
+        await sendPasswordResetEmail(auth, email);
+        showInlineAlert("authAlert", "تم إرسال رابط إعادة تعيين كلمة المرور إلى بريدك الإلكتروني (تفقد البريد الوارد أو الرسائل غير المرغوب فيها).", true);
+      } catch (err) {
+        showInlineAlert("authAlert", friendlyError(err));
+      }
+    }
+
+    async function handleSelfSignup(e) {
+      e.preventDefault();
+      hideInlineAlert("authAlert");
+
+      if (!appState.settings.allowSelfSignup) {
+        showInlineAlert("authAlert", "التسجيل الذاتي مغلق حالياً من قبل الإدارة.");
+        return;
+      }
+
+      const name = el("signupName").value.trim();
+      const phone = el("signupPhone").value.trim();
+      const email = el("signupEmail").value.trim();
+      const pass = el("signupPass").value;
+      const pass2 = el("signupPass2").value;
+
+      if (name.length < 3) {
+        showInlineAlert("authAlert", "الاسم يجب أن يكون 3 أحرف على الأقل.");
+        return;
+      }
+      if (!isValidPhone(phone)) {
+        showInlineAlert("authAlert", "يرجى إدخال رقم موبايل مصري صحيح (11 رقم يبدأ بـ 01).");
+        return;
+      }
+      if (pass.length < 6) {
+        showInlineAlert("authAlert", "كلمة المرور يجب أن تكون 6 أحرف على الأقل.");
+        return;
+      }
+      if (pass !== pass2) {
+        showInlineAlert("authAlert", "كلمتا المرور غير متطابقتين.");
+        return;
+      }
+
+      const btn = el("btnSignupSubmit");
+      btn.disabled = true;
+      isSigningUp = true;
+      let createdUser = null;
+
+      try {
+        const cred = await createUserWithEmailAndPassword(auth, email, pass);
+        createdUser = cred.user;
+        await setDoc(doc(db, "users", cred.user.uid), {
+          uid: cred.user.uid,
+          name,
+          email: email.toLowerCase(),
+          phone,
+          cancelCount: 0,
+          blocked: false,
+          createdAt: Date.now()
+        });
+        isSigningUp = false;
+        el("signupForm").reset();
+        await loadSignedInUser(cred.user);
+        showToast(`أهلاً بك يا ${name}! تم إنشاء حسابك بنجاح.`);
+      } catch (err) {
+        if (createdUser) {
+          try { await deleteUser(createdUser); } catch { try { await signOut(auth); } catch {} }
+        }
+        isSigningUp = false;
+        showInlineAlert("authAlert", friendlyError(err));
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    async function loadSignedInUser(fbUser) {
+      cleanupPrivateListeners();
+
+      if (fbUser.uid === OWNER_UID) {
+        appState.currentUser = {
+          role: "admin",
+          uid: fbUser.uid,
+          email: fbUser.email || "",
+          name: "صاحب الملعب"
+        };
+        renderApp();
+        startPaymentListener();
+        attachAdminListeners();
+        return;
+      }
+
+      const userRef = doc(db, "users", fbUser.uid);
+      let snap;
+      try {
+        snap = await getDoc(userRef);
+      } catch (err) {
+        pendingAuthNotice = { msg: friendlyError(err), isSuccess: false };
+        await signOut(auth);
+        return;
+      }
+
+      if (!snap.exists()) {
+        pendingAuthNotice = { msg: "لم يتم العثور على ملف هذا الحساب. يرجى التواصل مع صاحب الملعب.", isSuccess: false };
+        await signOut(auth);
+        return;
+      }
+
+      const data = snap.data();
+      if (data.blocked) {
+        pendingAuthNotice = { msg: "هذا الحساب محظور بواسطة إدارة الملعب. يرجى التواصل مع صاحب الملعب.", isSuccess: false };
+        await signOut(auth);
+        return;
+      }
+
+      appState.currentUser = {
+        role: "user",
+        uid: fbUser.uid,
+        email: data.email || fbUser.email || "",
+        name: data.name || "لاعب",
+        phone: data.phone || "-",
+        cancelCount: Number(data.cancelCount) || 0,
+        blocked: false
+      };
+
+      renderApp();
+      startPaymentListener();
+      attachUserListeners(fbUser.uid);
+    }
+
+    // ---------- مستمعات اللاعب الحية ----------
+    function attachUserListeners(uid) {
+      unsubUserDoc = onSnapshot(
+        doc(db, "users", uid),
+        async (snap) => {
+          if (!snap.exists()) return;
+          const d = snap.data();
+          if (d.blocked) {
+            pendingAuthNotice = { msg: "تم حظر حسابك بواسطة إدارة الملعب.", isSuccess: false };
+            cleanupPrivateListeners();
+            await signOut(auth);
+            return;
+          }
+          appState.currentUser = {
+            ...appState.currentUser,
+            name: d.name || appState.currentUser.name,
+            phone: d.phone || appState.currentUser.phone,
+            cancelCount: Number(d.cancelCount) || 0,
+            blocked: Boolean(d.blocked)
+          };
+          el("userBadgeName").textContent = appState.currentUser.name;
+          renderUserProfile();
+        },
+        () => {}
+      );
+
+      unsubMyBookings = onSnapshot(
+        query(collection(db, "bookings"), where("userId", "==", uid)),
+        (snap) => {
+          const list = [];
+          snap.forEach((d) => list.push(d.data()));
+          list.sort((a, b) => (a.date !== b.date ? a.date - b.date : a.hour - b.hour));
+          appState.myBookings = list;
+          renderMyBookings();
+          renderUserSchedule();
+        },
+        (err) => showToast(friendlyError(err), "error")
+      );
+
+      subscribeUserDateSlots();
+    }
+
+    function subscribeUserDateSlots() {
+      if (unsubUserSlots) {
+        unsubUserSlots();
+        unsubUserSlots = null;
+      }
+      const dateInt = inputToDateInt(el("userDateInput").value);
+      if (dateInt === -1) {
+        el("userScheduleSummary").textContent = "يرجى اختيار تاريخ صحيح (2026–2030).";
+        el("userScheduleGrid").innerHTML = "";
+        return;
+      }
+      unsubUserSlots = onSnapshot(
+        query(collection(db, "slots"), where("date", "==", dateInt)),
+        (snap) => {
+          const slots = [];
+          snap.forEach((d) => slots.push(d.data()));
+          appState.userDateSlots = slots;
+          renderUserSchedule();
+        },
+        (err) => showToast(friendlyError(err), "error")
+      );
+    }
+
+    function renderUserSchedule() {
+      if (!appState.currentUser || appState.currentUser.role !== "user") return;
+      const dateInt = inputToDateInt(el("userDateInput").value);
+      if (dateInt === -1) return;
+
+      const slotMap = new Map();
+      appState.userDateSlots.forEach((s) => {
+        if (Number(s.date) === dateInt) slotMap.set(Number(s.hour), s);
+      });
+      const myMap = new Map();
+      appState.myBookings.forEach((b) => {
+        if (Number(b.date) === dateInt) myMap.set(Number(b.hour), b);
+      });
+
+      const container = el("userScheduleGrid");
+      container.innerHTML = "";
+      let freeCount = 0;
+
+      for (let h = OPEN_HOUR; h < CLOSE_HOUR; h++) {
+        const s = slotMap.get(h);
+        const card = document.createElement("div");
+
+        if (!s) {
+          freeCount++;
+          card.className = "slot-card available clickable";
+          card.innerHTML = `
+            <div class="slot-top">
+              <span class="slot-hour">${formatHour(h)}</span>
+              <span class="badge badge-free">متاحة</span>
+            </div>
+            <div class="slot-meta">سعر الساعة: ${PRICE} جنيه</div>
+            <div class="slot-action-text">احجز الآن ←</div>
+          `;
+          card.addEventListener("click", () => openBookingModal(dateInt, h));
+        } else if (s.userId === appState.currentUser.uid) {
+          const bk = myMap.get(h);
+          const status = bk ? bk.status : s.status;
+          const paid = bk ? bk.paidAmount : 0;
+          const rem = bk ? bk.remainingAmount : 0;
+          card.className = "slot-card mine";
+          const metaText = bk
+            ? (status === "pending"
+                ? `حجزك · بانتظار تأكيد تحويل ${paid} ج`
+                : rem > 0
+                  ? `حجزك · مدفوع ${paid} ج (متبقي ${rem} ج)`
+                  : `حجزك · مدفوع بالكامل (${paid} ج)`)
+            : "حجزك مسجل";
+          card.innerHTML = `
+            <div class="slot-top">
+              <span class="slot-hour">${formatHour(h)}</span>
+              ${statusBadgeHtml(status)}
+            </div>
+            <div class="slot-meta">${metaText}</div>
+          `;
+        } else {
+          const isPending = s.status === "pending";
+          card.className = `slot-card ${isPending ? "pending-slot" : "booked"}`;
+          card.innerHTML = `
+            <div class="slot-top">
+              <span class="slot-hour">${formatHour(h)}</span>
+              <span class="badge badge-booked">محجوزة</span>
+            </div>
+            <div class="slot-meta">${isPending ? "محجوزة مؤقتاً (بانتظار تأكيد السداد)" : "غير متاحة للحجز"}</div>
+          `;
+        }
+        container.appendChild(card);
+      }
+
+      const bookedCount = CLOSE_HOUR - OPEN_HOUR - freeCount;
+      el("userScheduleSummary").textContent =
+        `يوم ${formatDate(dateInt)} — المتاح: ${freeCount} ساعات | المحجوز: ${bookedCount} ساعات`;
+    }
+
+    function getSelectedPayPlan() {
+      const checked = document.querySelector('input[name="payPlan"]:checked');
+      return checked ? checked.value : "full";
+    }
+
+    function updateTransferDestinationBox() {
+      if (selectedMethod === "wallet") {
+        el("transferDestinationLabel").textContent = "رقم فودافون كاش الخاص بالملعب:";
+        el("transferDestinationValue").textContent = appState.payment.walletNumber || "لم يُضف بعد (تواصل مع صاحب الملعب)";
+      } else if (selectedMethod === "instapay") {
+        el("transferDestinationLabel").textContent = "حساب إنستاباي الخاص بالملعب:";
+        el("transferDestinationValue").textContent = appState.payment.instapayHandle || "لم يُضف بعد (تواصل مع صاحب الملعب)";
+      }
+    }
+
+    function updateCheckoutButton() {
+      const amount = getSelectedPayPlan() === "full" ? PRICE : DEPOSIT_AMOUNT;
+      el("btnConfirmBooking").textContent =
+        selectedMethod === "card"
+          ? `إرسال طلب حجز تجريبي (${amount} جنيه)`
+          : `إرسال بيانات التحويل (${amount} جنيه)`;
+    }
+
+    function setPaymentMethod(method) {
+      selectedMethod = method;
+      document.querySelectorAll(".method-tab").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.method === method);
+      });
+      const isCard = method === "card";
+      el("payFieldsCard").classList.toggle("hidden", !isCard);
+      el("payFieldsTransfer").classList.toggle("hidden", isCard);
+      if (!isCard) updateTransferDestinationBox();
+      updateCheckoutButton();
+    }
+
+    function openBookingModal(dateInt, hour) {
+      pendingSlot = { dateInt, hour };
+      el("paymentForm").reset();
+      hideInlineAlert("paymentError");
+      setPaymentMethod("wallet");
+
+      el("bookingModalSummary").innerHTML = `
+        <div class="receipt-row"><span>اسم اللاعب</span><strong>${escapeHtml(appState.currentUser.name)}</strong></div>
+        <div class="receipt-row"><span>التاريخ</span><strong>${formatDate(dateInt)}</strong></div>
+        <div class="receipt-row"><span>الميعاد</span><strong dir="ltr">${formatHour(hour)}</strong></div>
+        <div class="receipt-row"><span>سعر الساعة</span><strong>${PRICE} جنيه</strong></div>
+      `;
+      el("bookingModal").classList.remove("hidden");
+    }
+
+    async function handlePaymentSubmit(e) {
+      e.preventDefault();
+      if (!pendingSlot || !appState.currentUser || appState.currentUser.role !== "user" || isSubmittingBooking) return;
+
+      hideInlineAlert("paymentError");
+      const { dateInt, hour } = pendingSlot;
+      const plan = getSelectedPayPlan();
+      const paidAmount = plan === "full" ? PRICE : DEPOSIT_AMOUNT;
+      const remainingAmount = PRICE - paidAmount;
+
+      let ref = "";
+      let sender = "";
+
+      if (selectedMethod === "card") {
+        const num = el("cardNumber").value.replace(/\s+/g, "");
+        const exp = el("cardExpiry").value.trim();
+        const cvv = el("cardCvv").value.trim();
+        if (!/^[0-9]{16}$/.test(num)) {
+          showInlineAlert("paymentError", "يرجى إدخال 16 رقم (بطاقة تجريبية فقط).");
+          return;
+        }
+        if (!/^(0[1-9]|1[0-2])\/[0-9]{2}$/.test(exp)) {
+          showInlineAlert("paymentError", "يرجى إدخال تاريخ انتهاء صحيح (مثال: 08/28).");
+          return;
+        }
+        if (!/^[0-9]{3,4}$/.test(cvv)) {
+          showInlineAlert("paymentError", "يرجى إدخال رمز أمان صحيح.");
+          return;
+        }
+        ref = `DEMO-${num.slice(-4)}`;
+        sender = "";
+      } else {
+        sender = el("transferSender").value.trim();
+        ref = el("transferRef").value.trim();
+        if (sender.length < 6) {
+          showInlineAlert("paymentError", "يرجى إدخال رقم المحفظة أو حساب المرسل.");
+          return;
+        }
+        if (ref.length < 4) {
+          showInlineAlert("paymentError", "يرجى إدخال رقم العملية المرجعي للتحويل.");
+          return;
+        }
+      }
+
+      const slotId = `${dateInt}_${hour}`;
+      const btn = el("btnConfirmBooking");
+      btn.disabled = true;
+      isSubmittingBooking = true;
+
+      try {
+        await runTransaction(db, async (tx) => {
+          const slotRef = doc(db, "slots", slotId);
+          const bkRef = doc(db, "bookings", slotId);
+          const slotSnap = await tx.get(slotRef);
+          if (slotSnap.exists()) {
+            throw new Error("عذراً، تم حجز هذه الساعة للتو.");
+          }
+          tx.set(slotRef, {
+            date: dateInt,
+            hour,
+            userId: appState.currentUser.uid,
+            status: "pending"
+          });
+          tx.set(bkRef, {
+            id: slotId,
+            date: dateInt,
+            hour,
+            userId: appState.currentUser.uid,
+            userName: appState.currentUser.name,
+            userPhone: appState.currentUser.phone,
+            userEmail: appState.currentUser.email,
+            payPlan: plan,
+            method: selectedMethod,
+            paidAmount,
+            remainingAmount,
+            status: "pending",
+            ref,
+            sender,
+            createdAt: Date.now()
+          });
+        });
+
+        el("bookingModal").classList.add("hidden");
+        pendingSlot = null;
+        showToast(`تم تسجيل الحجز (${formatDate(dateInt)} | ${formatHour(hour)}) بانتظار تأكيد صاحب الملعب.`);
+      } catch (err) {
+        showInlineAlert("paymentError", friendlyError(err));
+      } finally {
+        btn.disabled = false;
+        isSubmittingBooking = false;
+      }
+    }
+
+    function renderMyBookings() {
+      const mine = appState.myBookings;
+      const totalPaid = mine.reduce((sum, b) => sum + (b.status === "pending" ? 0 : b.paidAmount), 0);
+      const totalRem = mine.reduce((sum, b) => sum + b.remainingAmount, 0);
+
+      el("userStatCount").textContent = mine.length;
+      el("userStatPaid").textContent = `${totalPaid} جنيه`;
+      el("userStatRemaining").textContent = `${totalRem} جنيه`;
+
+      if (mine.length === 0) {
+        el("myBookingsList").innerHTML = `<div class="empty-state">لا توجد حجوزات مسجلة باسمك حالياً.</div>`;
+        return;
+      }
+
+      const rows = mine
+        .map(
+          (b, i) => `
+          <tr>
+            <td>${i + 1}</td>
+            <td>${formatDate(b.date)}</td>
+            <td dir="ltr">${formatHour(b.hour)}</td>
+            <td>${methodLabel(b.method)} <span class="muted">(${escapeHtml(b.ref)})</span></td>
+            <td>${b.paidAmount} ج</td>
+            <td>${b.remainingAmount} ج</td>
+            <td>${statusBadgeHtml(b.status)}</td>
+            <td>
+              <button class="btn btn-sm btn-danger-outline" type="button" onclick="askCancelUserBooking('${escapeHtml(b.id)}')">
+                إلغاء الحجز
+              </button>
+            </td>
+          </tr>`
+        )
+        .join("");
+
+      el("myBookingsList").innerHTML = `
+        <table>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>التاريخ</th>
+              <th>الساعة</th>
+              <th>وسيلة الدفع</th>
+              <th>المدفوع</th>
+              <th>المتبقي بالملعب</th>
+              <th>الحالة</th>
+              <th>إجراء</th>
+            </tr>
+          </thead>
+          <tbody>${rows}</tbody>
+        </table>
+      `;
+    }
+
+    function openConfirmModal(title, message, onConfirm) {
+      el("confirmTitle").textContent = title;
+      el("confirmMessage").textContent = message;
+      confirmCallback = onConfirm;
+      el("confirmModal").classList.remove("hidden");
+    }
+
+    window.askCancelUserBooking = function (bookingId) {
+      const bk = appState.myBookings.find((b) => b.id === bookingId);
+      if (!bk || !appState.currentUser) return;
+      const cancels = appState.currentUser.cancelCount || 0;
+      const msg =
+        `هل أنت متأكد من إلغاء حجز ${formatDate(bk.date)} (${formatHour(bk.hour)})؟ ` +
+        `عدد مرات الإلغاء المسجلة عليك حتى الآن: ${cancels}. تكرار الإلغاء قد يؤدي لحظر الحساب.`;
+
+      openConfirmModal("إلغاء الحجز", msg, async () => {
+        let wasAutoBlocked = false;
+        try {
+          await runTransaction(db, async (tx) => {
+            const slotRef = doc(db, "slots", bookingId);
+            const bkRef = doc(db, "bookings", bookingId);
+            const userRef = doc(db, "users", appState.currentUser.uid);
+            const settingsRef = doc(db, "config", "settings");
+
+            const bkSnap = await tx.get(bkRef);
+            const userSnap = await tx.get(userRef);
+            const settingsSnap = await tx.get(settingsRef);
+
+            if (!bkSnap.exists()) throw new Error("الحجز غير موجود.");
+            if (!userSnap.exists()) throw new Error("تعذر قراءة بيانات الحساب.");
+
+            const autoBlock = settingsSnap.exists() && settingsSnap.data().autoBlockOnCancels !== undefined
+              ? Boolean(settingsSnap.data().autoBlockOnCancels)
+              : true;
+            const newCancels = (Number(userSnap.data().cancelCount) || 0) + 1;
+            const shouldBlock = autoBlock && newCancels >= AUTO_BLOCK_THRESHOLD;
+            wasAutoBlocked = shouldBlock;
+
+            tx.delete(slotRef);
+            tx.delete(bkRef);
+            tx.update(userRef, { cancelCount: newCancels, blocked: shouldBlock });
+          });
+
+          if (wasAutoBlocked) {
+            pendingAuthNotice = {
+              msg: "تم إلغاء الحجز، وتم حظر حسابك تلقائياً لتكرار الإلغاء 3 مرات.",
+              isSuccess: false
+            };
+            cleanupPrivateListeners();
+            await signOut(auth);
+            return;
+          }
+          showToast("تم إلغاء الحجز وإتاحة الساعة.");
+        } catch (err) {
+          showToast(friendlyError(err), "error");
+        }
+      });
+    };
+
+    function renderUserProfile() {
+      const u = appState.currentUser;
+      if (!u || u.role !== "user") return;
+      el("userProfileInfo").innerHTML = `
+        <div class="profile-row"><span>الاسم</span><strong>${escapeHtml(u.name)}</strong></div>
+        <div class="profile-row"><span>البريد الإلكتروني</span><strong dir="ltr">${escapeHtml(u.email)}</strong></div>
+        <div class="profile-row"><span>رقم الموبايل</span><strong dir="ltr">${escapeHtml(u.phone)}</strong></div>
+        <div class="profile-row"><span>مرات إلغاء الحجز</span><strong>${u.cancelCount || 0}</strong></div>
+        <div class="profile-row"><span>حالة الحساب</span><strong class="text-emerald">نشط</strong></div>
+      `;
+    }
+
+    async function handleOwnPasswordChange(oldPass, newPass, confPass, formEl) {
+      if (newPass.length < 6) {
+        showToast("كلمة المرور الجديدة يجب أن تكون 6 أحرف على الأقل.", "error");
+        return;
+      }
+      if (newPass !== confPass) {
+        showToast("كلمتا المرور غير متطابقتين.", "error");
+        return;
+      }
+      const user = auth.currentUser;
+      if (!user || !user.email) return;
+      try {
+        const cred = EmailAuthProvider.credential(user.email, oldPass);
+        await reauthenticateWithCredential(user, cred);
+        await updatePassword(user, newPass);
+        formEl.reset();
+        showToast("تم تحديث كلمة المرور بنجاح.");
+      } catch (err) {
+        showToast(friendlyError(err), "error");
+      }
+    }
+
+    // ---------- لوحة صاحب الملعب (Admin) ----------
+    function attachAdminListeners() {
+      unsubAdminBookings = onSnapshot(
+        collection(db, "bookings"),
+        (snap) => {
+          const list = [];
+          snap.forEach((d) => list.push(d.data()));
+          list.sort((a, b) => (a.date !== b.date ? a.date - b.date : a.hour - b.hour));
+          appState.adminBookings = list;
+          renderAdminKpis();
+          renderAdminBookingsTable();
+          renderAdminDayReport();
+          renderAdminUsersTable();
+        },
+        (err) => showToast(friendlyError(err), "error")
+      );
+
+      unsubAdminUsers = onSnapshot(
+        collection(db, "users"),
+        (snap) => {
+          const list = [];
+          snap.forEach((d) => list.push(d.data()));
+          list.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+          appState.adminUsers = list;
+          renderAdminKpis();
+          renderAdminUsersTable();
+        },
+        (err) => showToast(friendlyError(err), "error")
+      );
+
+      renderAdminSettings();
+    }
+
+    function renderAdminKpis() {
+      const bookings = appState.adminBookings;
+      const users = appState.adminUsers;
+      const collected = bookings.reduce((s, b) => s + (b.status === "pending" ? 0 : b.paidAmount), 0);
+      const remaining = bookings.reduce((s, b) => s + b.remainingAmount, 0);
+      const pendingCount = bookings.filter((b) => b.status === "pending").length;
+      const blockedCount = users.filter((u) => u.blocked).length;
+
+      el("adminKpis").innerHTML = `
+        <div class="kpi-card">
+          <div class="kpi-label">المحصّل فعلياً (مضمون)</div>
+          <div class="kpi-value text-emerald">${collected} ج</div>
+          <div class="kpi-sub">مدفوع ومؤكد</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">متبقي عند الحضور</div>
+          <div class="kpi-value text-amber">${remaining} ج</div>
+          <div class="kpi-sub">باقي حجوزات العربون</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">تحويلات بانتظار التأكيد</div>
+          <div class="kpi-value">${pendingCount}</div>
+          <div class="kpi-sub">تحتاج مراجعة التحويل</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">العملاء / المحظورين</div>
+          <div class="kpi-value">${users.length} <span class="muted" style="font-size:0.9rem">/ ${blockedCount} محظور</span></div>
+          <div class="kpi-sub">إجمالي الحجوزات: ${bookings.length}</div>
+        </div>
+      `;
+    }
+
+    function renderAdminBookingsTable() {
+      const q = el("adminSearchInput").value.trim().toLowerCase();
+      const list = appState.adminBookings.filter((b) => {
+        if (adminFilter !== "all" && b.status !== adminFilter) return false;
+        if (!q) return true;
+        return (
+          String(b.userName || "").toLowerCase().includes(q) ||
+          String(b.userPhone || "").includes(q) ||
+          String(b.ref || "").toLowerCase().includes(q) ||
+          String(b.sender || "").toLowerCase().includes(q) ||
+          formatDate(b.date).includes(q)
+        );
+      });
+
+      if (list.length === 0) {
+        el("adminBookingsTable").innerHTML = `<div class="empty-state">لا توجد حجوزات مطابقة.</div>`;
+        return;
+      }
+
+      const rows = list
+        .map((b, i) => {
+          const canConfirm = b.status === "pending" || b.status === "deposit";
+          const confirmBtnLabel = b.status === "pending" ? "تأكيد استلام التحويل" : "تحصيل المتبقي";
+          const senderHtml = b.sender ? `<br/><span class="muted" dir="ltr">من: ${escapeHtml(b.sender)}</span>` : "";
+
+          return `
+            <tr>
+              <td>${i + 1}</td>
+              <td>${formatDate(b.date)}</td>
+              <td dir="ltr">${formatHour(b.hour)}</td>
+              <td><strong>${escapeHtml(b.userName)}</strong><br/><span class="muted" dir="ltr">${escapeHtml(b.userPhone)}</span></td>
+              <td>${methodLabel(b.method)}<br/><span class="muted" dir="ltr">${escapeHtml(b.ref)}</span>${senderHtml}</td>
+              <td><strong>${b.paidAmount} ج</strong></td>
+              <td>${b.remainingAmount > 0 ? `<span class="text-amber">${b.remainingAmount} ج</span>` : "0 ج"}</td>
+              <td>${statusBadgeHtml(b.status)}</td>
+              <td>
+                <div class="actions-cell">
+                  ${
+                    canConfirm
+                      ? `<button class="btn btn-sm btn-verify" type="button" onclick="adminMarkPaid('${escapeHtml(b.id)}')">${confirmBtnLabel}</button>`
+                      : ""
+                  }
+                  <button class="btn btn-sm btn-danger-outline" type="button" onclick="askAdminCancel('${escapeHtml(b.id)}')">
+                    تحرير الساعة
+                  </button>
+                </div>
+              </td>
+            </tr>`;
+        })
+        .join("");
+
+      el("adminBookingsTable").innerHTML = `
+        <table>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>التاريخ</th>
+              <th>الساعة</th>
+              <th>العميل</th>
+              <th>الوسيلة والمرجع</th>
+              <th>المدفوع</th>
+              <th>المتبقي</th>
+              <th>الحالة</th>
+              <th>إدارة</th>
+            </tr>
+          </thead>
+          <tbody>${rows}</tbody>
+        </table>
+      `;
+    }
+
+    window.adminMarkPaid = async function (bookingId) {
+      try {
+        await runTransaction(db, async (tx) => {
+          const bkRef = doc(db, "bookings", bookingId);
+          const slotRef = doc(db, "slots", bookingId);
+          const bkSnap = await tx.get(bkRef);
+          if (!bkSnap.exists()) throw new Error("الحجز غير موجود.");
+          const b = bkSnap.data();
+
+          if (b.status === "pending") {
+            const nextStatus = b.payPlan === "full" ? "paid" : "deposit";
+            tx.update(bkRef, { status: nextStatus });
+            tx.update(slotRef, { status: nextStatus });
+          } else if (b.status === "deposit") {
+            tx.update(bkRef, { paidAmount: PRICE, remainingAmount: 0, status: "paid" });
+            tx.update(slotRef, { status: "paid" });
+          }
+        });
+        showToast("تم تحديث حالة الدفع بنجاح.");
+      } catch (err) {
+        showToast(friendlyError(err), "error");
+      }
+    };
+
+    window.askAdminCancel = function (bookingId) {
+      const b = appState.adminBookings.find((x) => x.id === bookingId);
+      if (!b) return;
+      openConfirmModal(
+        "إلغاء الحجز وتحرير الساعة",
+        `هل تريد إلغاء حجز ${b.userName} يوم ${formatDate(b.date)} (${formatHour(b.hour)}) وإتاحة الساعة فوراً للآخرين؟`,
+        async () => {
+          try {
+            const batch = writeBatch(db);
+            batch.delete(doc(db, "bookings", bookingId));
+            batch.delete(doc(db, "slots", bookingId));
+            await batch.commit();
+            showToast("تم إلغاء الحجز وتحرير الساعة.");
+          } catch (err) {
+            showToast(friendlyError(err), "error");
+          }
+        }
+      );
+    };
+
+    function renderAdminDayReport() {
+      const dateInt = inputToDateInt(el("adminDateInput").value);
+      if (dateInt === -1) return;
+
+      const dayBookings = appState.adminBookings.filter((b) => Number(b.date) === dateInt);
+      const map = new Map();
+      dayBookings.forEach((b) => map.set(Number(b.hour), b));
+
+      const container = el("adminScheduleGrid");
+      container.innerHTML = "";
+      let freeCount = 0;
+
+      for (let h = OPEN_HOUR; h < CLOSE_HOUR; h++) {
+        const b = map.get(h);
+        const card = document.createElement("div");
+        if (!b) {
+          freeCount++;
+          card.className = "slot-card available";
+          card.innerHTML = `
+            <div class="slot-top">
+              <span class="slot-hour">${formatHour(h)}</span>
+              <span class="badge badge-free">متاحة</span>
+            </div>
+            <div class="slot-meta">سعر الساعة: ${PRICE} جنيه</div>
+          `;
+        } else {
+          card.className = `slot-card ${b.status === "pending" ? "pending-slot" : "booked"}`;
+          card.innerHTML = `
+            <div class="slot-top">
+              <span class="slot-hour">${formatHour(h)}</span>
+              ${statusBadgeHtml(b.status)}
+            </div>
+            <div class="slot-meta">${escapeHtml(b.userName)} (${escapeHtml(b.userPhone)}) — ${methodLabel(b.method)}</div>
+          `;
+        }
+        container.appendChild(card);
+      }
+
+      const collected = dayBookings.reduce((s, b) => s + (b.status === "pending" ? 0 : b.paidAmount), 0);
+      const rem = dayBookings.reduce((s, b) => s + b.remainingAmount, 0);
+      el("adminDayRevenueText").textContent =
+        `يوم ${formatDate(dateInt)} — المحجوز: ${dayBookings.length} ساعات | المتاح: ${freeCount} | المحصّل: ${collected} ج (متبقي: ${rem} ج)`;
+    }
+
+    function renderAdminUsersTable() {
+      const users = appState.adminUsers;
+      if (users.length === 0) {
+        el("adminUsersTable").innerHTML = `<div class="empty-state">لا يوجد عملاء بعد. اضغط على "+ إنشاء حساب عميل جديد" أو اسمح بالتسجيل الذاتي.</div>`;
+        return;
+      }
+
+      const rows = users
+        .map((u, idx) => {
+          const uBookings = appState.adminBookings.filter((b) => b.userId === u.uid);
+          const uPaid = uBookings.reduce((s, b) => s + (b.status === "pending" ? 0 : b.paidAmount), 0);
+          const cancels = u.cancelCount || 0;
+          const cancelBadge = cancels >= 2 ? `<span class="badge badge-pending">${cancels} مرات</span>` : `<span>${cancels}</span>`;
+          const statusBadge = u.blocked ? `<span class="badge badge-blocked">محظور</span>` : `<span class="badge badge-paid">نشط</span>`;
+
+          return `
+            <tr>
+              <td>${idx + 1}</td>
+              <td><strong>${escapeHtml(u.name)}</strong><br/><span class="muted" dir="ltr">${escapeHtml(u.email)}</span></td>
+              <td dir="ltr">${escapeHtml(u.phone)}</td>
+              <td>${uBookings.length}</td>
+              <td class="text-emerald">${uPaid} ج</td>
+              <td>${cancelBadge}</td>
+              <td>${statusBadge}</td>
+              <td>
+                <div class="actions-cell">
+                  <button class="btn btn-sm ${u.blocked ? "btn-unblock" : "btn-danger-outline"}" type="button" onclick="toggleBlockUser('${escapeHtml(u.uid)}')">
+                    ${u.blocked ? "فك الحظر" : "حظر العميل"}
+                  </button>
+                  <button class="btn btn-sm btn-ghost" type="button" onclick="sendUserResetEmail('${escapeHtml(u.uid)}')">
+                    إرسال رابط باسورد
+                  </button>
+                </div>
+              </td>
+            </tr>`;
+        })
+        .join("");
+
+      el("adminUsersTable").innerHTML = `
+        <table>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>العميل</th>
+              <th>الموبايل</th>
+              <th>الحجوزات</th>
+              <th>المدفوع</th>
+              <th>مرات الإلغاء</th>
+              <th>الحالة</th>
+              <th>إدارة الحساب</th>
+            </tr>
+          </thead>
+          <tbody>${rows}</tbody>
+        </table>
+      `;
+    }
+
+    async function handleAdminCreateUser(e) {
+      e.preventDefault();
+      hideInlineAlert("createUserAlert");
+
+      const name = el("adminNewUserName").value.trim();
+      const phone = el("adminNewUserPhone").value.trim();
+      const email = el("adminNewUserEmail").value.trim();
+      const pass = el("adminNewUserPass").value;
+
+      if (name.length < 3) {
+        showInlineAlert("createUserAlert", "الاسم يجب أن يكون 3 أحرف على الأقل.");
+        return;
+      }
+      if (!isValidPhone(phone)) {
+        showInlineAlert("createUserAlert", "يرجى إدخال رقم موبايل صحيح (11 رقم يبدأ بـ 01).");
+        return;
+      }
+      if (pass.length < 6) {
+        showInlineAlert("createUserAlert", "كلمة المرور يجب أن تكون 6 أحرف على الأقل.");
+        return;
+      }
+
+      const btn = el("btnCreateUserSubmit");
+      btn.disabled = true;
+      let sAuth = null;
+
+      try {
+        sAuth = getSecondaryAuth();
+        const cred = await createUserWithEmailAndPassword(sAuth, email, pass);
+        await setDoc(doc(db, "users", cred.user.uid), {
+          uid: cred.user.uid,
+          name,
+          email: email.toLowerCase(),
+          phone,
+          cancelCount: 0,
+          blocked: false,
+          createdAt: Date.now()
+        });
+        await signOut(sAuth);
+        el("createUserForm").reset();
+        el("createUserModal").classList.add("hidden");
+        showToast(`تم إنشاء حساب العميل "${name}" بنجاح.`);
+      } catch (err) {
+        if (sAuth?.currentUser) {
+          try { await signOut(sAuth); } catch {}
+        }
+        showInlineAlert("createUserAlert", friendlyError(err));
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    window.toggleBlockUser = function (uid) {
+      const u = appState.adminUsers.find((x) => x.uid === uid);
+      if (!u) return;
+
+      if (!u.blocked) {
+        openConfirmModal(
+          "حظر العميل",
+          `هل تريد حظر حساب "${u.name}" (عدد مرات الإلغاء: ${u.cancelCount || 0}) ومنعه من الحجز؟`,
+          async () => {
+            try {
+              await updateDoc(doc(db, "users", uid), { blocked: true });
+              showToast(`تم حظر العميل "${u.name}".`);
+            } catch (err) {
+              showToast(friendlyError(err), "error");
+            }
+          }
+        );
+      } else {
+        (async () => {
+          try {
+            await updateDoc(doc(db, "users", uid), { blocked: false, cancelCount: 0 });
+            showToast(`تم فك الحظر عن "${u.name}" وتصفير عداد الإلغاء.`);
+          } catch (err) {
+            showToast(friendlyError(err), "error");
+          }
+        })();
+      }
+    };
+
+    window.sendUserResetEmail = async function (uid) {
+      const u = appState.adminUsers.find((x) => x.uid === uid);
+      if (!u || !u.email) return;
+      try {
+        await sendPasswordResetEmail(auth, u.email);
+        showToast(`تم إرسال رابط تغيير كلمة المرور إلى ${u.email}.`);
+      } catch (err) {
+        showToast(friendlyError(err), "error");
+      }
+    };
+
+    function renderAdminSettings() {
+      el("toggleSelfSignup").checked = Boolean(appState.settings.allowSelfSignup);
+      el("toggleAutoBlock").checked = Boolean(appState.settings.autoBlockOnCancels);
+      el("settingWalletNumber").value = appState.payment.walletNumber || "";
+      el("settingInstapayHandle").value = appState.payment.instapayHandle || "";
+    }
+
+    async function handleSavePaymentSettings(e) {
+      e.preventDefault();
+      const walletNumber = el("settingWalletNumber").value.trim();
+      const instapayHandle = el("settingInstapayHandle").value.trim();
+
+      if (walletNumber && !isValidPhone(walletNumber)) {
+        showToast("يرجى إدخال رقم فودافون كاش صحيح (11 رقم يبدأ بـ 01) أو اتركه فارغاً.", "error");
+        return;
+      }
+
+      try {
+        await setDoc(doc(db, "config", "payment"), { walletNumber, instapayHandle }, { merge: true });
+        showToast("تم حفظ بيانات الدفع والتحويل وتثبيتها على كل الأجهزة.");
+      } catch (err) {
+        showToast(friendlyError(err), "error");
+      }
+    }
+
+    // ---------- تبديل الواجهات ----------
+    function switchUserTab(tab) {
+      document.querySelectorAll("[data-user-tab]").forEach((b) => {
+        b.classList.toggle("active", b.dataset.userTab === tab);
+      });
+      el("userTabSchedule").classList.toggle("hidden", tab !== "schedule");
+      el("userTabMyBookings").classList.toggle("hidden", tab !== "myBookings");
+      el("userTabSecurity").classList.toggle("hidden", tab !== "security");
+      if (tab === "myBookings") renderMyBookings();
+      if (tab === "security") renderUserProfile();
+    }
+
+    function switchAdminTab(tab) {
+      document.querySelectorAll("[data-admin-tab]").forEach((b) => {
+        b.classList.toggle("active", b.dataset.adminTab === tab);
+      });
+      el("adminTabAllBookings").classList.toggle("hidden", tab !== "allBookings");
+      el("adminTabDayReport").classList.toggle("hidden", tab !== "dayReport");
+      el("adminTabUsers").classList.toggle("hidden", tab !== "users");
+      el("adminTabSettings").classList.toggle("hidden", tab !== "settings");
+      if (tab === "settings") renderAdminSettings();
+    }
+
+    function renderApp() {
+      el("loadingScreen").classList.add("hidden");
+      const isLoggedOut = !appState.currentUser;
+      const isUser = appState.currentUser?.role === "user";
+      const isAdmin = appState.currentUser?.role === "admin";
+
+      el("authScreen").classList.toggle("hidden", !isLoggedOut);
+      el("appShell").classList.toggle("hidden", isLoggedOut);
+
+      if (isLoggedOut) {
+        updateAuthSignupVisibility();
+        if (pendingAuthNotice) {
+          showInlineAlert("authAlert", pendingAuthNotice.msg, pendingAuthNotice.isSuccess);
+          pendingAuthNotice = null;
+        } else {
+          hideInlineAlert("authAlert");
+        }
+        return;
+      }
+
+      el("userSection").classList.toggle("hidden", !isUser);
+      el("userNav").classList.toggle("hidden", !isUser);
+      el("adminSection").classList.toggle("hidden", !isAdmin);
+      el("adminNav").classList.toggle("hidden", !isAdmin);
+
+      if (isUser) {
+        el("brandRoleLabel").textContent = "حجز اللاعبين";
+        el("userBadgeName").textContent = appState.currentUser.name;
+        switchUserTab("schedule");
+        renderUserProfile();
+      } else if (isAdmin) {
+        el("brandRoleLabel").textContent = "لوحة صاحب الملعب";
+        el("userBadgeName").textContent = appState.currentUser.name;
+        switchAdminTab("allBookings");
+      }
+    }
+
+    // ---------- ربط الأحداث ----------
+    function init() {
+      const tomorrow = dateIntToInput(todayDateInt(1));
+      el("userDateInput").value = tomorrow;
+      el("adminDateInput").value = tomorrow;
+
+      el("tabLogin").addEventListener("click", () => switchAuthTab("login"));
+      el("tabSignup").addEventListener("click", () => switchAuthTab("signup"));
+      el("loginForm").addEventListener("submit", handleLogin);
+      el("btnForgotPass").addEventListener("click", handleForgotPassword);
+      el("signupForm").addEventListener("submit", handleSelfSignup);
+
+      el("btnLogout").addEventListener("click", async () => {
+        cleanupPrivateListeners();
+        try { await signOut(auth); } catch {}
+      });
+
+      document.querySelectorAll("[data-user-tab]").forEach((btn) => {
+        btn.addEventListener("click", () => switchUserTab(btn.dataset.userTab));
+      });
+      document.querySelectorAll("[data-admin-tab]").forEach((btn) => {
+        btn.addEventListener("click", () => switchAdminTab(btn.dataset.adminTab));
+      });
+
+      el("userDateInput").addEventListener("change", () => {
+        document.querySelectorAll("[data-offset]").forEach((b) => b.classList.remove("active"));
+        subscribeUserDateSlots();
+      });
+
+      document.querySelectorAll("[data-offset]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll("[data-offset]").forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          el("userDateInput").value = dateIntToInput(todayDateInt(Number(btn.dataset.offset)));
+          subscribeUserDateSlots();
+        });
+      });
+
+      document.querySelectorAll('input[name="payPlan"]').forEach((r) => {
+        r.addEventListener("change", updateCheckoutButton);
+      });
+      document.querySelectorAll(".method-tab").forEach((btn) => {
+        btn.addEventListener("click", () => setPaymentMethod(btn.dataset.method));
+      });
+      el("paymentForm").addEventListener("submit", handlePaymentSubmit);
+      el("btnCancelModal").addEventListener("click", () => el("bookingModal").classList.add("hidden"));
+      el("btnCancelModal2").addEventListener("click", () => el("bookingModal").classList.add("hidden"));
+
+      el("cardNumber").addEventListener("input", (e) => {
+        const digits = e.target.value.replace(/\D/g, "").slice(0, 16);
+        e.target.value = digits.replace(/(.{4})/g, "$1 ").trim();
+      });
+      el("cardExpiry").addEventListener("input", (e) => {
+        const digits = e.target.value.replace(/\D/g, "").slice(0, 4);
+        e.target.value = digits.length > 2 ? `${digits.slice(0, 2)}/${digits.slice(2)}` : digits;
+      });
+
+      document.querySelectorAll("[data-filter]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll("[data-filter]").forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          adminFilter = btn.dataset.filter;
+          renderAdminBookingsTable();
+        });
+      });
+
+      el("adminSearchInput").addEventListener("input", renderAdminBookingsTable);
+      el("adminDateInput").addEventListener("change", renderAdminDayReport);
+
+      el("changePassForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        handleOwnPasswordChange(
+          el("oldPassInput").value,
+          el("newPassInput").value,
+          el("confirmNewPassInput").value,
+          el("changePassForm")
+        );
+      });
+
+      el("btnOpenCreateUser").addEventListener("click", () => {
+        hideInlineAlert("createUserAlert");
+        el("createUserForm").reset();
+        el("createUserModal").classList.remove("hidden");
+      });
+      el("btnCloseCreateUser").addEventListener("click", () => el("createUserModal").classList.add("hidden"));
+      el("btnCancelCreateUser").addEventListener("click", () => el("createUserModal").classList.add("hidden"));
+      el("createUserForm").addEventListener("submit", handleAdminCreateUser);
+
+      el("toggleSelfSignup").addEventListener("change", async (e) => {
+        try {
+          await setDoc(doc(db, "config", "settings"), {
+            allowSelfSignup: e.target.checked,
+            autoBlockOnCancels: el("toggleAutoBlock").checked
+          }, { merge: true });
+          showToast(e.target.checked ? "تم تفعيل التسجيل الذاتي للعملاء." : "تم قصر إنشاء الحسابات على الإدارة فقط.");
+        } catch (err) {
+          e.target.checked = !e.target.checked;
+          showToast(friendlyError(err), "error");
+        }
+      });
+
+      el("toggleAutoBlock").addEventListener("change", async (e) => {
+        try {
+          await setDoc(doc(db, "config", "settings"), {
+            allowSelfSignup: el("toggleSelfSignup").checked,
+            autoBlockOnCancels: e.target.checked
+          }, { merge: true });
+          showToast(e.target.checked ? "تم تفعيل الحظر التلقائي عند تكرار الإلغاء." : "تم إيقاف الحظر التلقائي.");
+        } catch (err) {
+          e.target.checked = !e.target.checked;
+          showToast(friendlyError(err), "error");
+        }
+      });
+
+      el("paymentSettingsForm").addEventListener("submit", handleSavePaymentSettings);
+
+      el("adminChangePassForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        handleOwnPasswordChange(
+          el("adminOldPass").value,
+          el("adminNewPass").value,
+          el("adminNewPass2").value,
+          el("adminChangePassForm")
+        );
+      });
+
+      el("btnCancelConfirm").addEventListener("click", () => {
+        el("confirmModal").classList.add("hidden");
+        confirmCallback = null;
+      });
+      el("btnConfirmAction").addEventListener("click", () => {
+        const cb = confirmCallback;
+        el("confirmModal").classList.add("hidden");
+        confirmCallback = null;
+        if (cb) cb();
+      });
+
+      startSettingsListener();
+
+      onAuthStateChanged(auth, async (fbUser) => {
+        if (isSigningUp) return;
+        if (!fbUser) {
+          cleanupPrivateListeners();
+          appState.currentUser = null;
+          appState.userDateSlots = [];
+          appState.myBookings = [];
+          appState.adminBookings = [];
+          appState.adminUsers = [];
+          renderApp();
+          return;
+        }
+        await loadSignedInUser(fbUser);
+      });
+    }
+
+    init();
+  </script>
 </body>
 </html>
