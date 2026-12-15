@@ -311,12 +311,78 @@ body {
   transform: translateY(0);
 }
 
-.gate-contact-slot {
-  margin-top: 14px;
+/* ---------- تمييز تنبيه التواصل وتنبيه الإشعارات في الصفحة الرئيسية ---------- */
+.gate-special-alerts {
+  margin-top: 16px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(220px, 1fr));
+  gap: 12px;
+}
+
+.special-alert-card {
   display: flex;
   align-items: center;
-  gap: 10px;
-  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 13px 16px;
+  border-radius: 16px;
+  text-align: right;
+  font-family: inherit;
+  cursor: pointer;
+  transition: transform 180ms var(--ease-motion), box-shadow 200ms, border-color 200ms, background-color 200ms;
+}
+
+.special-alert-card:hover {
+  transform: translateY(-2px);
+}
+
+.contact-alert-distinct {
+  background: linear-gradient(135deg, rgba(43, 108, 176, 0.28), rgba(16, 36, 56, 0.85));
+  border: 1.5px solid rgba(125, 211, 252, 0.65);
+  color: #e0f2fe;
+  box-shadow: 0 10px 24px rgba(14, 116, 144, 0.24);
+}
+
+.contact-alert-distinct:hover {
+  border-color: #bae6fd;
+  box-shadow: 0 14px 28px rgba(14, 116, 144, 0.36);
+}
+
+.notify-alert-distinct {
+  background: linear-gradient(135deg, rgba(217, 119, 6, 0.28), rgba(54, 31, 10, 0.86));
+  border: 1.5px solid rgba(251, 191, 36, 0.72);
+  color: #fef3c7;
+  box-shadow: 0 10px 24px rgba(217, 119, 6, 0.22);
+}
+
+.notify-alert-distinct:hover {
+  border-color: #fde68a;
+  box-shadow: 0 14px 28px rgba(217, 119, 6, 0.34);
+}
+
+.special-alert-label {
+  display: block;
+  font-size: 0.76rem;
+  font-weight: 800;
+  letter-spacing: 0.01em;
+  opacity: 0.92;
+}
+
+.special-alert-value {
+  display: block;
+  font-size: 0.95rem;
+  font-weight: 800;
+  margin-top: 2px;
+}
+
+.special-alert-tag {
+  font-size: 0.74rem;
+  font-weight: 800;
+  padding: 4px 10px;
+  border-radius: 999px;
+  white-space: nowrap;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.2);
 }
 
 /* أزرار موحدة بالكامل في الصفحة الخارجية */
@@ -783,7 +849,7 @@ input[type="search"] {
 .slot-card.pending-slot { background: var(--amber-soft); border-color: var(--amber); }
 
 .slot-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-.slot-hour { font-weight: 800; font-size: 0.98rem; direction: ltr; }
+.slot-hour { font-weight: 800; font-size: 0.98rem; }
 .slot-meta { font-size: 0.82rem; color: var(--muted); }
 .slot-action-text { font-size: 0.82rem; font-weight: 700; color: var(--primary); }
 
@@ -856,6 +922,7 @@ th { color: var(--muted); font-size: 0.8rem; font-weight: 700; background: var(-
 }
 
 @media (max-width: 600px) {
+  .gate-special-alerts { grid-template-columns: 1fr; }
   .kpi-grid, .kpi-grid.three, .info-strip, .settings-grid, .field-row, .pay-plan-grid { grid-template-columns: 1fr; }
   .search-input { width: 100% !important; }
   .topbar-inner { justify-content: center; }
@@ -895,7 +962,7 @@ th { color: var(--muted); font-size: 0.8rem; font-weight: 700; background: var(-
 
     <div class="gate-grid">
       <div class="gate-copy">
-        <div class="gate-welcome-badge">أهلاً بك في ساعتي • احجز ملعبك بسهولة</div>
+        <div class="gate-welcome-badge">أهلاً بك في ساعتي • من 2:00 م إلى 3:00 ص</div>
 
         <h1 class="gate-welcome-title">
           أهلاً بك في ساعتي،<br />
@@ -903,7 +970,7 @@ th { color: var(--muted); font-size: 0.8rem; font-weight: 700; background: var(-
         </h1>
 
         <p class="gate-welcome-sub">
-          منصة بسيطة وسريعة لحجز وإدارة ساعات ملاعب كرة القدم، اختار ميعادك، أكد حجزك، وابدأ الماتش في وقتك بدون أي تعقيد.
+          منصة بسيطة وسريعة لحجز وإدارة ساعات ملاعب كرة القدم من 2:00 مساءً حتى 3:00 صباحاً، اختار ميعادك بنظام 12 ساعة، أكد حجزك، وابدأ الماتش في وقتك بدون أي تعقيد.
         </p>
 
         <div class="aboutrika-spotlight">
@@ -924,12 +991,24 @@ th { color: var(--muted); font-size: 0.8rem; font-weight: 700; background: var(-
           <button id="btnEnterAdminPill" type="button" class="pill-outline">دخول صاحب الملعب</button>
         </div>
 
-        <div class="gate-contact-slot">
-          <button id="btnCopyOwnerPhone" type="button" class="pill-outline">
-            <span id="copyPhoneLabel">تواصل معنا: <strong dir="ltr" id="welcomeOwnerPhoneText">لم يُضف بعد</strong></span>
+        <!-- تنبيها التواصل والإشعارات بشكل مميز ومختلف عن باقي العناصر -->
+        <div class="gate-special-alerts">
+          <button id="btnCopyOwnerPhone" type="button" class="special-alert-card contact-alert-distinct">
+            <div>
+              <span class="special-alert-label">تنبيه تواصل معنا</span>
+              <span class="special-alert-value" id="copyPhoneLabel">
+                <strong dir="ltr" id="welcomeOwnerPhoneText">لم يُضف بعد</strong>
+              </span>
+            </div>
+            <span class="special-alert-tag">نسخ الرقم</span>
           </button>
-          <button id="btnGateNotifyAlert" type="button" class="pill-outline">
-            <span>تنبيه الإشعارات: فعّلها ليصلك كل جديد</span>
+
+          <button id="btnGateNotifyAlert" type="button" class="special-alert-card notify-alert-distinct">
+            <div>
+              <span class="special-alert-label">تنبيه الإشعارات المباشرة</span>
+              <span class="special-alert-value" id="gateNotifyStatusText">فعّل التنبيه ليصلك كل جديد</span>
+            </div>
+            <span class="special-alert-tag">مجاناً</span>
           </button>
         </div>
       </div>
@@ -946,7 +1025,7 @@ th { color: var(--muted); font-size: 0.8rem; font-weight: 700; background: var(-
     </div>
 
     <div style="position: relative; z-index: 5; font-size: 0.85rem; color: #cbe2d7; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px;">
-      <span>ساعتي — حجز وإدارة ملاعب كرة القدم</span>
+      <span>ساعتي — حجز وإدارة ملاعب كرة القدم (2:00 م – 3:00 ص)</span>
       <span>حرك الماوس يمين وشمال لتحريك الشخصية والمشهد</span>
     </div>
   </section>
@@ -1081,9 +1160,9 @@ th { color: var(--muted); font-size: 0.8rem; font-weight: 700; background: var(-
     </header>
 
     <main class="container main-content">
-      <!-- تنبيه السماح بقبول الإشعارات للتنبيه بكل جديد -->
+      <!-- تنبيه السماح بقبول الإشعارات للتنبيه بكل جديد (مجاناً داخل المتصفح) -->
       <div id="pushPermissionBanner" class="inline-alert success hidden" style="margin-bottom: 14px; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;">
-        <span>اسمح بقبول إشعارات <strong>ساعتي</strong> ليصلك تنبيه بكل جديد فوراً — عند تأكيد أو إلغاء ساعتك، أو عند وصول حجز جديد — حتى لو الموقع مقفول.</span>
+        <span>اسمح بقبول إشعارات <strong>ساعتي</strong> ليصلك تنبيه بكل جديد فوراً — عند وصول حجز جديد أو تحديث الحالة — طول ما الصفحة أو المتصفح مفتوح (مجاناً).</span>
         <div style="display: flex; gap: 8px;">
           <button id="btnAllowPush" class="btn btn-sm btn-primary" type="button">السماح بالإشعارات</button>
           <button id="btnDismissPushBanner" class="btn btn-sm btn-ghost" type="button">لاحقاً</button>
@@ -1102,7 +1181,7 @@ th { color: var(--muted); font-size: 0.8rem; font-weight: 700; background: var(-
           <div class="info-strip">
             <div class="info-item">
               <span class="info-label">مواعيد الملعب</span>
-              <strong>04:00 م — 12:00 ص</strong>
+              <strong>2:00 م — 3:00 ص</strong>
             </div>
             <div class="info-item">
               <span class="info-label">سعر الساعة</span>
@@ -1304,7 +1383,7 @@ th { color: var(--muted); font-size: 0.8rem; font-weight: 700; background: var(-
     <footer class="footer">
       <div class="container footer-inner">
         <span>© 2026 ساعتي — نظام إدارة وحجز ملاعب كرة القدم</span>
-        <span>ساعات العمل: 04:00 م – 12:00 ص</span>
+        <span>ساعات العمل: 2:00 م – 3:00 ص</span>
       </div>
     </footer>
   </div>
@@ -1559,7 +1638,7 @@ th { color: var(--muted); font-size: 0.8rem; font-weight: 700; background: var(-
     animate();
   </script>
 
-  <!-- كود نظام ساعتي الكامل -->
+  <!-- كود نظام ساعتي الكامل (مجاني 100% عبر المستمعات المباشرة وإشعارات المتصفح) -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-app.js";
     import {
@@ -1587,14 +1666,8 @@ th { color: var(--muted); font-size: 0.8rem; font-weight: 700; background: var(-
       where,
       onSnapshot,
       runTransaction,
-      writeBatch,
-      arrayUnion
+      writeBatch
     } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-firestore.js";
-    import {
-      getMessaging,
-      getToken,
-      onMessage
-    } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-messaging.js";
 
     const firebaseConfig = {
       apiKey: "AIzaSyANggMBgJtkiAH03GH9hbn9zHZEJkijoAI",
@@ -1605,10 +1678,10 @@ th { color: var(--muted); font-size: 0.8rem; font-weight: 700; background: var(-
       appId: "1:139590698353:web:36e1e73b38203653a7a2d0"
     };
 
-    const VAPID_KEY = "BGbxhzSUF-FCjOsMLkwoxoTqOAYn6u4EEr-dLj6KzqI2VLFrhta4RQaVL31cm_MSrZL-8vJbGBDIE62zyHm8BQpbc";
     const OWNER_UID = "OYfmilRWKmfXbwYa24TiHAJj9jz2";
-    const OPEN_HOUR = 16;
-    const CLOSE_HOUR = 24;
+    // من 2:00 مساءً (14) إلى 3:00 صباحاً (27 = 3 صباحاً لليوم التالي)
+    const OPEN_HOUR = 14;
+    const CLOSE_HOUR = 27;
     const PRICE = 200;
     const DEPOSIT_AMOUNT = 100;
     const AUTO_BLOCK_THRESHOLD = 3;
@@ -1620,8 +1693,6 @@ th { color: var(--muted); font-size: 0.8rem; font-weight: 700; background: var(-
     const auth = getAuth(app);
     const db = getFirestore(app);
     let secondaryAuth = null;
-    let messagingInstance = null;
-    let foregroundUnsub = null;
 
     function getSecondaryAuth() {
       if (!secondaryAuth) {
@@ -1663,54 +1734,6 @@ th { color: var(--muted); font-size: 0.8rem; font-weight: 700; background: var(-
 
     const el = (id) => document.getElementById(id);
 
-    function getMessagingSafe() {
-      if (!("Notification" in window) || !("serviceWorker" in navigator)) return null;
-      if (!messagingInstance) {
-        try {
-          messagingInstance = getMessaging(app);
-        } catch (_) {
-          return null;
-        }
-      }
-      return messagingInstance;
-    }
-
-    async function setupPushNotificationsForCurrentUser() {
-      const messaging = getMessagingSafe();
-      if (!messaging || Notification.permission !== "granted") return;
-
-      try {
-        const swReg = await navigator.serviceWorker.register("./firebase-messaging-sw.js");
-        const token = await getToken(messaging, {
-          vapidKey: VAPID_KEY,
-          serviceWorkerRegistration: swReg
-        });
-        if (!token) return;
-
-        if (appState.currentUser?.role === "admin") {
-          await setDoc(doc(db, "config", "ownerPush"), {
-            ownerUid: OWNER_UID,
-            tokens: arrayUnion(token),
-            updatedAt: Date.now()
-          }, { merge: true });
-        } else if (appState.currentUser?.uid) {
-          await updateDoc(doc(db, "users", appState.currentUser.uid), {
-            fcmTokens: arrayUnion(token),
-            updatedAt: Date.now()
-          });
-        }
-
-        if (!foregroundUnsub) {
-          foregroundUnsub = onMessage(messaging, (payload) => {
-            const title = payload?.notification?.title || "ساعتي";
-            const body = payload?.notification?.body || "";
-            showToast(`${title}${body ? `: ${body}` : ""}`);
-            playNewBookingChime();
-          });
-        }
-      } catch (_) {}
-    }
-
     function showPushPermissionPromptIfNeeded() {
       const banner = el("pushPermissionBanner");
       if (!banner || !("Notification" in window)) return;
@@ -1718,9 +1741,6 @@ th { color: var(--muted); font-size: 0.8rem; font-weight: 700; background: var(-
         banner.classList.remove("hidden");
       } else {
         banner.classList.add("hidden");
-        if (Notification.permission === "granted") {
-          setupPushNotificationsForCurrentUser();
-        }
       }
     }
 
@@ -1763,27 +1783,36 @@ th { color: var(--muted); font-size: 0.8rem; font-weight: 700; background: var(-
     function updateNotificationButtonUI() {
       const label = el("notifyPermLabel");
       const gateNotifyBtn = el("btnGateNotifyAlert");
+      const gateNotifyStatus = el("gateNotifyStatusText");
+
       if (!("Notification" in window)) {
         if (label) label.textContent = "Notifications: Unsupported";
         if (gateNotifyBtn) gateNotifyBtn.classList.add("hidden");
         return;
       }
+
       if (Notification.permission === "granted") {
         if (label) label.textContent = "Notifications: On";
-        if (gateNotifyBtn) gateNotifyBtn.classList.add("hidden");
+        if (gateNotifyStatus) gateNotifyStatus.textContent = "الإشعارات مفعّلة ومجانية";
+        if (gateNotifyBtn) {
+          const tag = gateNotifyBtn.querySelector(".special-alert-tag");
+          if (tag) tag.textContent = "مفعّل";
+        }
       } else if (Notification.permission === "denied") {
         if (label) label.textContent = "Notifications: Blocked";
-        if (gateNotifyBtn) gateNotifyBtn.classList.add("hidden");
+        if (gateNotifyStatus) gateNotifyStatus.textContent = "موقوفة من إعدادات المتصفح";
+        if (gateNotifyBtn) {
+          const tag = gateNotifyBtn.querySelector(".special-alert-tag");
+          if (tag) tag.textContent = "محظورة";
+        }
       } else {
         if (label) label.textContent = "Notifications: Off";
-        if (gateNotifyBtn) gateNotifyBtn.classList.remove("hidden");
+        if (gateNotifyStatus) gateNotifyStatus.textContent = "فعّل التنبيه ليصلك كل جديد";
+        if (gateNotifyBtn) {
+          const tag = gateNotifyBtn.querySelector(".special-alert-tag");
+          if (tag) tag.textContent = "تفعيل";
+        }
       }
-    }
-
-    async function registerServiceWorkerSafe() {
-      if (!("serviceWorker" in navigator)) return;
-      try { await navigator.serviceWorker.register("./firebase-messaging-sw.js"); } catch (_) {}
-      try { await navigator.serviceWorker.register("./sw.js"); } catch (_) {}
     }
 
     async function requestBrowserNotificationPermission() {
@@ -1796,8 +1825,7 @@ th { color: var(--muted); font-size: 0.8rem; font-weight: 700; background: var(-
         el("pushPermissionBanner")?.classList.add("hidden");
         updateNotificationButtonUI();
         if (perm === "granted") {
-          showToast("تم تفعيل إشعارات «ساعتي» ليصلك كل جديد فوراً.");
-          await setupPushNotificationsForCurrentUser();
+          showToast("تم تفعيل إشعارات «ساعتي» المجانية ليصلك كل جديد فوراً.");
         } else if (perm === "denied") {
           showToast("تم رفض الإشعارات من المتصفح.", "error");
         }
@@ -1807,13 +1835,7 @@ th { color: var(--muted); font-size: 0.8rem; font-weight: 700; background: var(-
     function sendBrowserNotification(title, body) {
       if (!("Notification" in window) || Notification.permission !== "granted") return;
       try {
-        if ("serviceWorker" in navigator && navigator.serviceWorker.controller) {
-          navigator.serviceWorker.ready.then((reg) => {
-            reg.showNotification(title, { body, tag: "saaty-new-booking", renotify: true });
-          }).catch(() => new Notification(title, { body }));
-        } else {
-          new Notification(title, { body });
-        }
+        new Notification(title, { body, tag: "saaty-free-alert", renotify: true });
       } catch (_) {}
     }
 
@@ -1902,9 +1924,16 @@ th { color: var(--muted); font-size: 0.8rem; font-weight: 700; background: var(-
       return `${d}/${m}/${y}`;
     }
 
+    // تنسيق الساعة بنظام 12 ساعة (مثال: 2:00 م - 3:00 م أو 2:00 ص - 3:00 ص)
+    function formatSingle12Hour(h24) {
+      const mod = ((h24 % 24) + 24) % 24;
+      const period = mod >= 12 ? "م" : "ص";
+      const hour12 = mod % 12 === 0 ? 12 : mod % 12;
+      return `${hour12}:00 ${period}`;
+    }
+
     function formatHour(h) {
-      const next = (h + 1) % 24;
-      return `${String(h).padStart(2, "0")}:00 - ${String(next).padStart(2, "0")}:00`;
+      return `${formatSingle12Hour(h)} - ${formatSingle12Hour(h + 1)}`;
     }
 
     function isValidPhone(phone) {
@@ -2294,7 +2323,7 @@ th { color: var(--muted); font-size: 0.8rem; font-weight: 700; background: var(-
       el("bookingModalSummary").innerHTML = `
         <div class="receipt-row"><span>اسم اللاعب</span><strong>${escapeHtml(appState.currentUser.name)}</strong></div>
         <div class="receipt-row"><span>التاريخ</span><strong>${formatDate(dateInt)}</strong></div>
-        <div class="receipt-row"><span>الميعاد</span><strong dir="ltr">${formatHour(hour)}</strong></div>
+        <div class="receipt-row"><span>الميعاد</span><strong>${formatHour(hour)}</strong></div>
         <div class="receipt-row"><span>سعر الساعة</span><strong>${PRICE} جنيه</strong></div>
       `;
       el("bookingModal").classList.remove("hidden");
@@ -2387,7 +2416,7 @@ th { color: var(--muted); font-size: 0.8rem; font-weight: 700; background: var(-
         <tr>
           <td>${i + 1}</td>
           <td>${formatDate(b.date)}</td>
-          <td dir="ltr">${formatHour(b.hour)}</td>
+          <td>${formatHour(b.hour)}</td>
           <td>${methodLabel(b.method)}</td>
           <td>${b.paidAmount} ج</td>
           <td>${b.remainingAmount} ج</td>
@@ -2557,7 +2586,7 @@ th { color: var(--muted); font-size: 0.8rem; font-weight: 700; background: var(-
         <tr>
           <td>${i + 1}</td>
           <td>${formatDate(b.date)}</td>
-          <td dir="ltr">${formatHour(b.hour)}</td>
+          <td>${formatHour(b.hour)}</td>
           <td><strong>${escapeHtml(b.userName)}</strong><br/><span class="muted" dir="ltr">${escapeHtml(b.userPhone)}</span></td>
           <td>${methodLabel(b.method)}${b.sender ? `<br/><span class="muted" dir="ltr">من: ${escapeHtml(b.sender)}</span>` : ""}</td>
           <td><strong>${b.paidAmount} ج</strong></td>
@@ -2852,7 +2881,6 @@ th { color: var(--muted); font-size: 0.8rem; font-weight: 700; background: var(-
       applySaatyTheme(localStorage.getItem(THEME_KEY) || "dark");
       updateSoundButtonUI();
       updateNotificationButtonUI();
-      registerServiceWorkerSafe();
       renderWelcomeOwnerPhone();
 
       el("btnAllowPush")?.addEventListener("click", requestBrowserNotificationPermission);
@@ -2879,7 +2907,7 @@ th { color: var(--muted); font-size: 0.8rem; font-weight: 700; background: var(-
           await navigator.clipboard.writeText(phone);
           el("copyPhoneLabel").innerHTML = `تم النسخ: <strong dir="ltr">${escapeHtml(phone)}</strong>`;
           setTimeout(() => {
-            el("copyPhoneLabel").innerHTML = `تواصل معنا: <strong dir="ltr" id="welcomeOwnerPhoneText">${escapeHtml(phone)}</strong>`;
+            el("copyPhoneLabel").innerHTML = `<strong dir="ltr" id="welcomeOwnerPhoneText">${escapeHtml(phone)}</strong>`;
           }, 1800);
         } catch (_) {}
       });
