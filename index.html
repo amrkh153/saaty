@@ -134,18 +134,36 @@ body {
   filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.4));
 }
 
-/* ---------- شاشة الترحيب 3D (أبو تريكة + لاعب 3D) قبل الدخول ---------- */
+/* ---------- شاشة الترحيب (أسلوب Mainframe + فيديو الماوس + أبو تريكة + 3D) ---------- */
 .welcome-3d-gate {
   position: relative;
   min-height: 100vh;
   width: 100%;
   overflow: hidden;
-  background: radial-gradient(circle at 75% 35%, #163729 0%, #09110d 55%, #050807 100%);
+  background: #000000;
   color: #ffffff;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   padding: 24px clamp(20px, 5vw, 56px);
+}
+
+.mf-bg-video {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  object-fit: cover;
+  object-position: 70% center;
+}
+
+.mf-video-scrim {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  background: linear-gradient(90deg, rgba(0, 0, 0, 0.72) 0%, rgba(0, 0, 0, 0.35) 55%, rgba(0, 0, 0, 0.55) 100%);
+  pointer-events: none;
 }
 
 #threeBgCanvas {
@@ -159,21 +177,51 @@ body {
 
 .gate-topbar {
   position: relative;
-  z-index: 5;
+  z-index: 10;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
+  gap: 14px;
+  flex-wrap: wrap;
 }
 
 .gate-brand {
   display: flex;
+  flex-direction: row;
   align-items: center;
-  gap: 10px;
+  gap: 12px;
   font-family: var(--font-heading);
-  font-size: clamp(22px, 3vw, 28px);
-  font-weight: 800;
-  letter-spacing: -0.02em;
+  font-size: clamp(21px, 3vw, 26px);
+  letter-spacing: -0.025em;
+  color: #ffffff;
+}
+
+.gate-nav-center {
+  display: none;
+  color: #ffffff;
+  font-size: 20px;
+}
+
+@media (min-width: 768px) {
+  .gate-nav-center {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+  }
+}
+
+.gate-nav-link {
+  color: #ffffff;
+  background: none;
+  border: none;
+  font-family: inherit;
+  font-size: 20px;
+  cursor: pointer;
+  transition: opacity 200ms;
+}
+
+.gate-nav-link:hover {
+  opacity: 0.6;
 }
 
 .gate-grid {
@@ -192,13 +240,14 @@ body {
 }
 
 .gate-intro-blur {
-  font-size: clamp(18px, 3.2vw, 26px);
-  line-height: 1.35;
-  color: #fff;
-  filter: blur(2.5px);
-  opacity: 0.92;
-  margin-bottom: 14px;
+  pointer-events: none;
   user-select: none;
+  margin-bottom: 16px;
+  font-size: clamp(18px, 4vw, 26px);
+  line-height: 1.3;
+  font-weight: 400;
+  color: #fff;
+  filter: blur(4px);
 }
 
 .gate-welcome-badge {
@@ -207,20 +256,21 @@ body {
   gap: 8px;
   padding: 6px 14px;
   border-radius: 999px;
-  background: rgba(52, 168, 122, 0.18);
-  border: 1px solid rgba(52, 168, 122, 0.5);
-  color: #7ef0bf;
-  font-weight: 800;
-  font-size: 0.9rem;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 0.88rem;
   margin-bottom: 12px;
 }
 
 .gate-typewriter {
-  font-size: clamp(20px, 3.6vw, 30px);
+  color: #ffffff;
+  margin-bottom: 20px;
+  font-size: clamp(18px, 4vw, 26px);
   line-height: 1.35;
-  font-weight: 700;
-  min-height: 76px;
-  margin-bottom: 18px;
+  font-weight: 400;
+  min-height: 54px;
 }
 
 .cursor-bar {
@@ -229,7 +279,8 @@ body {
   height: 1.1em;
   background: #ffffff;
   vertical-align: middle;
-  margin-right: 4px;
+  margin-left: 2px;
+  margin-right: 2px;
   animation: blink 1s step-end infinite;
 }
 
@@ -239,41 +290,40 @@ body {
   gap: 16px;
   padding: 14px 18px;
   border-radius: 18px;
-  background: rgba(12, 22, 18, 0.72);
-  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(0, 0, 0, 0.62);
+  border: 1px solid rgba(255, 255, 255, 0.2);
   backdrop-filter: blur(10px);
   margin-bottom: 22px;
   animation: floatAboutrika 4.2s ease-in-out infinite;
 }
 
-.aboutrika-avatar {
-  width: 70px;
-  height: 70px;
+.aboutrika-photo {
+  width: 72px;
+  height: 72px;
   border-radius: 50%;
+  object-fit: cover;
+  object-position: top center;
   flex-shrink: 0;
-  background: linear-gradient(145deg, #219668, #0f4b34);
-  border: 2px solid #7ef0bf;
-  display: grid;
-  place-items: center;
-  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45);
+  border: 2px solid #ffffff;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.55);
 }
 
 .aboutrika-name {
-  font-size: 1.12rem;
+  font-size: 1.1rem;
   font-weight: 800;
   color: #ffffff;
 }
 
 .aboutrika-quote {
-  font-size: 0.94rem;
-  color: #d7ebe2;
+  font-size: 0.92rem;
+  color: #e4eee9;
   margin-top: 2px;
 }
 
 .gate-pills {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  row-gap: 4px;
   opacity: 0;
   transform: translateY(8px);
   transition: opacity 0.4s ease, transform 0.4s ease;
@@ -285,38 +335,60 @@ body {
 }
 
 .pill-light {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   background: #ffffff;
   color: #000000;
-  border: 1px solid rgba(0, 0, 0, 0.12);
-  border-radius: 999px;
-  padding: 8px 18px;
-  font-size: 14px;
-  font-weight: 700;
-  cursor: pointer;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  border-radius: 9999px;
+  font-size: 13px;
+  padding: 0.3em 16px;
+  margin: 0 3.2px 6px;
   white-space: nowrap;
+  cursor: pointer;
+  font-family: inherit;
+  font-weight: 700;
   transition: background-color 200ms, color 200ms, transform 180ms;
+}
+
+@media (min-width: 640px) {
+  .pill-light {
+    font-size: 15px;
+    padding: 0.3em 20px;
+  }
 }
 
 .pill-light:hover {
   background: #000000;
   color: #ffffff;
-  transform: translateY(-2px);
+  transform: translateY(-1px);
 }
 
 .pill-outline {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
-  background: transparent;
+  justify-content: center;
   color: #ffffff;
+  background: transparent;
   border: 1px solid #ffffff;
-  border-radius: 999px;
-  padding: 8px 18px;
-  font-size: 14px;
-  font-weight: 700;
-  cursor: pointer;
+  border-radius: 9999px;
+  font-size: 13px;
+  padding: 0.3em 16px;
+  margin: 0 3.2px 6px;
   white-space: nowrap;
+  gap: 8px;
+  cursor: pointer;
+  font-family: inherit;
   transition: background-color 200ms, color 200ms;
+}
+
+@media (min-width: 640px) {
+  .pill-outline {
+    font-size: 15px;
+    padding: 0.3em 20px;
+    gap: 12px;
+  }
 }
 
 .pill-outline:hover {
@@ -329,8 +401,8 @@ body {
   width: min(360px, 100%);
   padding: 18px;
   border-radius: 22px;
-  background: rgba(12, 20, 16, 0.68);
-  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(0, 0, 0, 0.62);
+  border: 1px solid rgba(255, 255, 255, 0.18);
   backdrop-filter: blur(12px);
   text-align: center;
 }
@@ -355,10 +427,10 @@ body {
 
 .player-3d-sub {
   font-size: 0.84rem;
-  color: #9cb8ab;
+  color: #b4c7be;
 }
 
-/* ---------- بانر الترحيب الداخلي (بالاسم + أبو تريكة + 3D من جوا) ---------- */
+/* ---------- بانر الترحيب الداخلي (بالاسم + أبو تريكة + مشهد 3D من جوا) ---------- */
 .inside-welcome-banner {
   display: grid;
   grid-template-columns: 1.35fr 0.65fr;
@@ -861,18 +933,37 @@ th { color: var(--muted); font-size: 0.8rem; font-weight: 700; background: var(-
   </style>
 </head>
 <body>
-  <!-- شاشة الترحيب 3D (أبو تريكة + لاعب 3D) قبل الدخول -->
+  <!-- شاشة الترحيب (أسلوب Mainframe + فيديو الماوس + أبو تريكة + لاعب 3D) قبل الدخول -->
   <section id="welcome3dScreen" class="welcome-3d-gate">
+    <video
+      id="mfScrubVideo"
+      class="mf-bg-video"
+      src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260826_041744_63efcd78-bf7d-4039-99e2-2461e8a61903.mp4"
+      muted
+      playsInline
+      preload="auto"
+    ></video>
+    <div class="mf-video-scrim"></div>
     <canvas id="threeBgCanvas"></canvas>
 
-    <header class="gate-topbar">
+    <header class="gate-topbar" dir="ltr">
       <div class="gate-brand">
-        <span>Mainframe®</span>
-        <span aria-hidden="true">✳︎</span>
-        <span style="font-size: 0.95rem; opacity: 0.8;">ساعتي</span>
+        <span>ساعتي®</span>
+        <span aria-hidden="true" style="font-size: 28px; letter-spacing: -0.02em;">✳︎</span>
       </div>
+
+      <nav class="gate-nav-center" aria-label="ساعتي">
+        <button type="button" class="gate-nav-link" data-gate-open="login">الملاعب</button>
+        <span>,&nbsp;</span>
+        <button type="button" class="gate-nav-link" data-gate-open="login">الحجز</button>
+        <span>,&nbsp;</span>
+        <button type="button" class="gate-nav-link" data-gate-open="signup">حساب جديد</button>
+        <span>,&nbsp;</span>
+        <button type="button" class="gate-nav-link" data-gate-open="login">الإدارة</button>
+      </nav>
+
       <div style="display: flex; gap: 10px; align-items: center;">
-        <button id="btnGoToAuthTop" class="pill-light" type="button">تسجيل الدخول / إنشاء حساب</button>
+        <button id="btnGoToAuthTop" class="pill-light" type="button" style="text-decoration: underline; text-underline-offset: 2px;">دخول / حجز</button>
       </div>
     </header>
 
@@ -881,20 +972,18 @@ th { color: var(--muted); font-size: 0.8rem; font-weight: 700; background: var(-
         <div class="gate-welcome-badge">Welcome • أهلاً بك في ساعتي</div>
 
         <div class="gate-intro-blur">
-          Hey there, meet A.R.I.A,<br />
-          Mainframe&apos;s Adaptive Response Interface Agent
+          أهلاً بك في ساعتي،<br />
+          منصة حجز وإدارة ملاعب كرة القدم في وقتك
         </div>
 
         <p id="gateTypewriterText" class="gate-typewriter"></p>
 
         <div class="aboutrika-spotlight">
-          <div class="aboutrika-avatar" aria-hidden="true">
-            <svg viewBox="0 0 64 64" width="44" height="44" fill="none">
-              <circle cx="32" cy="21" r="10" fill="#ffffff" />
-              <path d="M14 53c0-10 8-17 18-17s18 7 18 17" fill="#ffffff" />
-              <text x="32" y="49" text-anchor="middle" fill="#0f4b34" font-size="11" font-weight="900">22</text>
-            </svg>
-          </div>
+          <img
+            class="aboutrika-photo"
+            src="https://publish.eastleighvoice.co.ke/mugera_lock/uploads/2023/12/gettyimages-158021277-612x612-1.jpg"
+            alt="محمد أبو تريكة في الملعب"
+          />
           <div>
             <div class="aboutrika-name">محمد أبو تريكة — مرحباً بك في ساعتي</div>
             <div class="aboutrika-quote">«Welcome! اختار ساعتك بدري وانزل العب كورة في وقتك على مزاجك.»</div>
@@ -922,9 +1011,9 @@ th { color: var(--muted); font-size: 0.8rem; font-weight: 700; background: var(-
       </aside>
     </div>
 
-    <div style="position: relative; z-index: 5; font-size: 0.85rem; opacity: 0.75; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px;">
+    <div style="position: relative; z-index: 5; font-size: 0.85rem; opacity: 0.8; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px;">
       <span>ساعتي — حجز وإدارة ملاعب كرة القدم</span>
-      <span>حرك الماوس لمشاهدة الدوران ثلاثي الأبعاد</span>
+      <span>حرك الماوس يمين وشمال لتحريك الفيديو والمشهد 3D</span>
     </div>
   </section>
 
@@ -1063,13 +1152,11 @@ th { color: var(--muted); font-size: 0.8rem; font-weight: 700; background: var(-
       <!-- بانر الترحيب بالاسم + أبو تريكة + مشهد 3D من جوا -->
       <section class="inside-welcome-banner" aria-label="ترحيب داخل ساعتي">
         <div class="inside-welcome-top">
-          <div class="aboutrika-avatar" aria-hidden="true">
-            <svg viewBox="0 0 64 64" width="44" height="44" fill="none">
-              <circle cx="32" cy="21" r="10" fill="#ffffff" />
-              <path d="M14 53c0-10 8-17 18-17s18 7 18 17" fill="#ffffff" />
-              <text x="32" y="49" text-anchor="middle" fill="#0f4b34" font-size="11" font-weight="900">22</text>
-            </svg>
-          </div>
+          <img
+            class="aboutrika-photo"
+            src="https://publish.eastleighvoice.co.ke/mugera_lock/uploads/2023/12/gettyimages-158021277-612x612-1.jpg"
+            alt="محمد أبو تريكة في الملعب"
+          />
           <div>
             <h2 id="insideWelcomeHeading" class="inside-welcome-title">Welcome!</h2>
             <p class="inside-welcome-sub">أبو تريكة معاك في ساعتي: «نورت الملعب! اختار ساعتك واستمتع بالماتش.»</p>
@@ -1427,9 +1514,44 @@ th { color: var(--muted); font-size: 0.8rem; font-weight: 700; background: var(-
     </div>
   </div>
 
-  <!-- مشهد 3D للاعب والكورة في الترحيب وداخل التطبيق -->
+  <!-- تحريك فيديو الخلفية مع الماوس + مشهد 3D للاعب والكورة -->
   <script type="module">
     import * as THREE from "https://esm.sh/three@0.170.0";
+
+    // Mouse-scrub controlled background video (SENSITIVITY = 0.8 + onSeeked)
+    const scrubVideo = document.getElementById("mfScrubVideo");
+    if (scrubVideo) {
+      const SENSITIVITY = 0.8;
+      let prevX = null;
+      let targetTime = 0;
+      let isSeeking = false;
+
+      window.addEventListener("mousemove", (e) => {
+        if (!scrubVideo.duration || Number.isNaN(scrubVideo.duration)) return;
+        if (prevX === null) {
+          prevX = e.clientX;
+          return;
+        }
+        const delta = e.clientX - prevX;
+        prevX = e.clientX;
+
+        const offset = (delta / window.innerWidth) * SENSITIVITY * scrubVideo.duration;
+        targetTime = Math.max(0, Math.min(scrubVideo.duration, targetTime + offset));
+
+        if (!isSeeking) {
+          isSeeking = true;
+          scrubVideo.currentTime = targetTime;
+        }
+      }, { passive: true });
+
+      scrubVideo.addEventListener("seeked", () => {
+        if (Math.abs(scrubVideo.currentTime - targetTime) > 0.01) {
+          scrubVideo.currentTime = targetTime;
+        } else {
+          isSeeking = false;
+        }
+      });
+    }
 
     function createPlayerRig(withRing = true) {
       const group = new THREE.Group();
@@ -1561,7 +1683,7 @@ th { color: var(--muted); font-size: 0.8rem; font-weight: 700; background: var(-
       for (let i = 0; i < 6; i++) {
         const m = new THREE.Mesh(
           new THREE.IcosahedronGeometry(0.22 + (i % 3) * 0.08, 1),
-          new THREE.MeshStandardMaterial({ color: 0x34d399, wireframe: true, transparent: true, opacity: 0.28 })
+          new THREE.MeshStandardMaterial({ color: 0x34d399, wireframe: true, transparent: true, opacity: 0.24 })
         );
         m.position.set((i - 2.5) * 1.4, ((i % 2) - 0.5) * 1.6, -2 - (i % 3));
         bgScene.add(m);
@@ -2800,6 +2922,9 @@ th { color: var(--muted); font-size: 0.8rem; font-weight: 700; background: var(-
       registerServiceWorkerSafe();
       startWelcomeTypewriter();
 
+      document.querySelectorAll("[data-gate-open]").forEach((btn) => {
+        btn.addEventListener("click", () => enterAuthFromWelcome(btn.dataset.gateOpen));
+      });
       el("btnGoToAuthTop").addEventListener("click", () => enterAuthFromWelcome("login"));
       el("btnEnterLoginPill").addEventListener("click", () => enterAuthFromWelcome("login"));
       el("btnEnterSignupPill").addEventListener("click", () => enterAuthFromWelcome("signup"));
