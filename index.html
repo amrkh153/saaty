@@ -1176,7 +1176,7 @@ th { color: var(--muted); font-size: 0.8rem; font-weight: 700; background: var(-
             </div>
             <div class="info-item">
               <span class="info-label">سياسة الإلغاء</span>
-              <strong>إلغاء مباشر قبلها بيوم • طلب إلغاء في نفس اليوم</strong>
+              <strong>طلب إلغاء لصاحب الملعب (له حق القبول أو الرفض)</strong>
             </div>
           </div>
 
@@ -1217,7 +1217,7 @@ th { color: var(--muted); font-size: 0.8rem; font-weight: 700; background: var(-
             <div class="card-head">
               <div>
                 <h2>سجل حجوزاتي</h2>
-                <p class="muted">الحجوزات قبل الميعاد بيوم يمكن إلغاؤها مباشرة، وفي نفس اليوم يتم إرسال طلب إلغاء لصاحب الملعب</p>
+                <p class="muted">أي إلغاء لأي حجز يتم عبر إرسال طلب إلغاء لصاحب الملعب وله حق القبول أو الرفض</p>
               </div>
             </div>
             <div id="myBookingsList" class="table-wrap"></div>
@@ -1259,7 +1259,7 @@ th { color: var(--muted); font-size: 0.8rem; font-weight: 700; background: var(-
           <div class="card-head wrap">
             <div>
               <h2>الحجوزات وطلبات الإلغاء</h2>
-              <p class="muted">راجع المدفوعات وأكد التحويلات، وبت في طلبات إلغاء نفس اليوم أو حرر أي ساعة</p>
+              <p class="muted">راجع المدفوعات وأكد التحويلات، وبت في طلبات الإلغاء أو حرر أي ساعة</p>
             </div>
             <div class="filter-bar">
               <div class="filter-pills">
@@ -1454,7 +1454,7 @@ th { color: var(--muted); font-size: 0.8rem; font-weight: 700; background: var(-
         </div>
 
         <p class="policy-warning">
-          سياسة ضمان الحضور والإلغاء: يُسمح بالإلغاء المباشر قبل الحجز بيوم، أما في نفس اليوم فيتم إرسال طلب إلغاء لصاحب الملعب وله حق القبول أو الرفض.
+          سياسة ضمان الحضور والإلغاء: أي إلغاء لأي حجز يتم عبر إرسال طلب إلغاء لصاحب الملعب، وصاحب الملعب له كامل الحق في القبول أو الرفض.
         </p>
 
         <div id="paymentError" class="inline-alert hidden"></div>
@@ -2377,7 +2377,6 @@ th { color: var(--muted); font-size: 0.8rem; font-weight: 700; background: var(-
       const mine = appState.myBookings;
       const totalPaid = mine.reduce((sum, b) => sum + (b.status === "pending" ? 0 : b.paidAmount), 0);
       const totalRem = mine.reduce((sum, b) => sum + b.remainingAmount, 0);
-      const todayInt = todayDateInt(0);
 
       el("userStatCount").textContent = mine.length;
       el("userStatPaid").textContent = `${totalPaid} جنيه`;
@@ -2389,16 +2388,9 @@ th { color: var(--muted); font-size: 0.8rem; font-weight: 700; background: var(-
       }
 
       const rows = mine.map((b, i) => {
-        const canDirectCancel = Number(b.date) > todayInt;
-        let actionHtml = "";
-
-        if (canDirectCancel) {
-          actionHtml = `<button class="btn btn-sm btn-danger-outline" type="button" onclick="askCancelUserBooking('${escapeHtml(b.id)}')">إلغاء الحجز</button>`;
-        } else if (b.cancelRequested) {
-          actionHtml = `<span class="muted">طلب الإلغاء قيد المراجعة</span>`;
-        } else {
-          actionHtml = `<button class="btn btn-sm btn-amber-outline" type="button" onclick="askRequestSameDayCancel('${escapeHtml(b.id)}')">طلب إلغاء لصاحب الملعب</button>`;
-        }
+        const actionHtml = b.cancelRequested
+          ? `<span class="muted">طلب الإلغاء قيد المراجعة</span>`
+          : `<button class="btn btn-sm btn-amber-outline" type="button" onclick="askRequestCancel('${escapeHtml(b.id)}')">طلب إلغاء لصاحب الملعب</button>`;
 
         return `
           <tr>
@@ -2424,44 +2416,12 @@ th { color: var(--muted); font-size: 0.8rem; font-weight: 700; background: var(-
       el("confirmModal").classList.remove("hidden");
     }
 
-    window.askCancelUserBooking = function (bookingId) {
-      const bk = appState.myBookings.find((b) => b.id === bookingId);
-      if (!bk || !appState.currentUser) return;
-      if (Number(bk.date) <= todayDateInt(0)) {
-        showToast("إلغاء نفس اليوم يتطلب إرسال طلب إلغاء لصاحب الملعب.", "error");
-        return;
-      }
-      openConfirmModal("إلغاء الحجز", `هل أنت متأكد من إلغاء حجز ${formatDate(bk.date)} (${formatHour(bk.hour)})؟`, async () => {
-        try {
-          await runTransaction(db, async (tx) => {
-            const slotRef = doc(db, "slots", bookingId);
-            const bkRef = doc(db, "bookings", bookingId);
-            const userRef = doc(db, "users", appState.currentUser.uid);
-
-            const bkSnap = await tx.get(bkRef);
-            const userSnap = await tx.get(userRef);
-
-            if (!bkSnap.exists() || !userSnap.exists()) throw new Error("تعذر إتمام الإلغاء.");
-            const newCancels = (Number(userSnap.data().cancelCount) || 0) + 1;
-
-            tx.delete(slotRef);
-            tx.delete(bkRef);
-            tx.update(userRef, { cancelCount: newCancels });
-          });
-
-          showToast("تم إلغاء الحجز وإتاحة الساعة.");
-        } catch (err) {
-          showToast(friendlyError(err), "error");
-        }
-      });
-    };
-
-    window.askRequestSameDayCancel = function (bookingId) {
+    window.askRequestCancel = function (bookingId) {
       const bk = appState.myBookings.find((b) => b.id === bookingId);
       if (!bk || !appState.currentUser) return;
       openConfirmModal(
-        "طلب إلغاء حجز نفس اليوم",
-        `الحجز في نفس اليوم (${formatDate(bk.date)} | ${formatHour(bk.hour)}). سيتم إرسال طلب إلغاء لصاحب الملعب وله حق القبول أو الرفض. هل تريد المتابعة؟`,
+        "طلب إلغاء حجز",
+        `سيتم إرسال طلب إلغاء حجز يوم ${formatDate(bk.date)} (${formatHour(bk.hour)}) لصاحب الملعب، وله حق القبول أو الرفض. هل تريد المتابعة؟`,
         async () => {
           try {
             await updateDoc(doc(db, "bookings", bookingId), {
