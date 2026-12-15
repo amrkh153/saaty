@@ -311,6 +311,14 @@ body {
   transform: translateY(0);
 }
 
+.gate-contact-slot {
+  margin-top: 14px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
 .pill-light {
   display: inline-flex;
   align-items: center;
@@ -371,7 +379,7 @@ body {
   color: #ffffff;
 }
 
-/* شخصية أبو تريكة الكرتونية 3D كبيرة وواضحة في واجهة الموقع بدون خلفية أو إطار */
+/* شخصية أبو تريكة الكرتونية 3D كبيرة وواضحة في واجهة الموقع بدون إطار */
 .player-3d-stage-clean {
   width: min(440px, 94vw);
   min-height: 500px;
@@ -941,8 +949,11 @@ th { color: var(--muted); font-size: 0.8rem; font-weight: 700; background: var(-
           <button id="btnEnterLoginPill" type="button" class="pill-light">دخول اللاعبين</button>
           <button id="btnEnterSignupPill" type="button" class="pill-light">إنشاء حساب جديد</button>
           <button id="btnEnterAdminPill" type="button" class="pill-outline">دخول صاحب الملعب</button>
-          <button id="btnCopyMainframeEmail" type="button" class="pill-outline">
-            <span id="copyEmailLabel">تواصل معنا: <span style="text-decoration: underline;">hello@mainframe.co</span></span>
+        </div>
+
+        <div class="gate-contact-slot">
+          <button id="btnCopyOwnerPhone" type="button" class="pill-outline">
+            <span id="copyPhoneLabel">تواصل معنا: <strong dir="ltr" id="welcomeOwnerPhoneText">لم يُضف بعد</strong></span>
           </button>
         </div>
       </div>
@@ -1653,6 +1664,15 @@ th { color: var(--muted); font-size: 0.8rem; font-weight: 700; background: var(-
 
     const el = (id) => document.getElementById(id);
 
+    function getOwnerPhoneDisplay() {
+      return appState.payment.walletNumber || "لم يُضف بعد";
+    }
+
+    function renderWelcomeOwnerPhone() {
+      const textEl = el("welcomeOwnerPhoneText");
+      if (textEl) textEl.textContent = getOwnerPhoneDisplay();
+    }
+
     function enterAuthFromWelcome(preferredTab = "login") {
       welcomeDismissed = true;
       el("welcome3dScreen").classList.add("hidden");
@@ -1867,10 +1887,9 @@ th { color: var(--muted); font-size: 0.8rem; font-weight: 700; background: var(-
     }
 
     function cleanupPrivateListeners() {
-      [unsubPayment, unsubUserDoc, unsubUserSlots, unsubMyBookings, unsubAdminBookings, unsubAdminUsers].forEach((fn) => {
+      [unsubUserDoc, unsubUserSlots, unsubMyBookings, unsubAdminBookings, unsubAdminUsers].forEach((fn) => {
         if (fn) { try { fn(); } catch {} }
       });
-      unsubPayment = null;
       unsubUserDoc = null;
       unsubUserSlots = null;
       unsubMyBookings = null;
@@ -1903,7 +1922,7 @@ th { color: var(--muted); font-size: 0.8rem; font-weight: 700; background: var(-
     }
 
     function startPaymentListener() {
-      if (unsubPayment) unsubPayment();
+      if (unsubPayment) return;
       unsubPayment = onSnapshot(doc(db, "config", "payment"), (snap) => {
         if (snap.exists()) {
           const d = snap.data();
@@ -1912,6 +1931,7 @@ th { color: var(--muted); font-size: 0.8rem; font-weight: 700; background: var(-
             instapayHandle: String(d.instapayHandle || "")
           };
         }
+        renderWelcomeOwnerPhone();
         if (appState.currentUser?.role === "admin") {
           if (document.activeElement !== el("settingWalletNumber")) {
             el("settingWalletNumber").value = appState.payment.walletNumber;
@@ -2032,7 +2052,6 @@ th { color: var(--muted); font-size: 0.8rem; font-weight: 700; background: var(-
         appState.currentUser = { role: "admin", uid: fbUser.uid, email: fbUser.email || "", name: "صاحب الملعب" };
         renderApp();
         showToast(`أهلاً بك يا ${appState.currentUser.name} في ساعتي.`);
-        startPaymentListener();
         attachAdminListeners();
         return;
       }
@@ -2063,7 +2082,6 @@ th { color: var(--muted); font-size: 0.8rem; font-weight: 700; background: var(-
 
       renderApp();
       showToast(`أهلاً بك يا ${appState.currentUser.name} في ساعتي.`);
-      startPaymentListener();
       attachUserListeners(fbUser.uid);
     }
 
@@ -2683,6 +2701,7 @@ th { color: var(--muted); font-size: 0.8rem; font-weight: 700; background: var(-
         if (!welcomeDismissed) {
           el("welcome3dScreen").classList.remove("hidden");
           el("authScreen").classList.add("hidden");
+          renderWelcomeOwnerPhone();
         } else {
           el("welcome3dScreen").classList.add("hidden");
           el("authScreen").classList.remove("hidden");
@@ -2725,6 +2744,7 @@ th { color: var(--muted); font-size: 0.8rem; font-weight: 700; background: var(-
       updateSoundButtonUI();
       updateNotificationButtonUI();
       registerServiceWorkerSafe();
+      renderWelcomeOwnerPhone();
 
       document.querySelectorAll("[data-gate-open]").forEach((btn) => {
         btn.addEventListener("click", () => enterAuthFromWelcome(btn.dataset.gateOpen));
@@ -2737,12 +2757,14 @@ th { color: var(--muted); font-size: 0.8rem; font-weight: 700; background: var(-
         renderApp();
       });
 
-      el("btnCopyMainframeEmail").addEventListener("click", async () => {
+      el("btnCopyOwnerPhone").addEventListener("click", async () => {
+        const phone = appState.payment.walletNumber;
+        if (!phone) return;
         try {
-          await navigator.clipboard.writeText("hello@mainframe.co");
-          el("copyEmailLabel").innerHTML = "تم النسخ: <strong>hello@mainframe.co</strong>";
+          await navigator.clipboard.writeText(phone);
+          el("copyPhoneLabel").innerHTML = `تم النسخ: <strong dir="ltr">${escapeHtml(phone)}</strong>`;
           setTimeout(() => {
-            el("copyEmailLabel").innerHTML = `تواصل معنا: <span style="text-decoration: underline;">hello@mainframe.co</span>`;
+            el("copyPhoneLabel").innerHTML = `تواصل معنا: <strong dir="ltr" id="welcomeOwnerPhoneText">${escapeHtml(phone)}</strong>`;
           }, 1800);
         } catch (_) {}
       });
@@ -2867,6 +2889,7 @@ th { color: var(--muted); font-size: 0.8rem; font-weight: 700; background: var(-
       });
 
       startSettingsListener();
+      startPaymentListener();
 
       onAuthStateChanged(auth, async (fbUser) => {
         if (isSigningUp) return;
