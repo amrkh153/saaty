@@ -371,10 +371,10 @@ body {
   color: #ffffff;
 }
 
-/* صورة شخصية أبو تريكة الكرتونية المتحركة */
+/* شخصية أبو تريكة الكرتونية 3D كبيرة وواضحة في واجهة الموقع بدون خلفية أو إطار */
 .player-3d-stage-clean {
-  width: min(330px, 88vw);
-  min-height: 360px;
+  width: min(440px, 94vw);
+  min-height: 500px;
   justify-self: center;
   display: flex;
   align-items: center;
@@ -382,16 +382,22 @@ body {
   perspective: 950px;
   position: relative;
   pointer-events: none;
+  background: transparent;
+  border: none;
+  box-shadow: none;
 }
 
 .aboutrika-motion-img {
   width: 100%;
-  max-height: 390px;
+  max-height: 520px;
   height: auto;
   object-fit: contain;
   object-position: center;
-  border-radius: 22px;
-  box-shadow: 0 20px 44px rgba(0, 0, 0, 0.45);
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+  filter: drop-shadow(0 20px 28px rgba(0, 0, 0, 0.48));
   transform-style: preserve-3d;
   will-change: transform;
 }
@@ -876,7 +882,7 @@ th { color: var(--muted); font-size: 0.8rem; font-weight: 700; background: var(-
   </style>
 </head>
 <body>
-  <!-- شاشة الترحيب باللون الأخضر الموحد + صورة أبو تريكة الكرتونية -->
+  <!-- شاشة الترحيب باللون الأخضر الموحد + شخصية أبو تريكة الكرتونية 3D -->
   <section id="welcome3dScreen" class="welcome-3d-gate">
     <video
       id="mfScrubVideo"
@@ -922,7 +928,7 @@ th { color: var(--muted); font-size: 0.8rem; font-weight: 700; background: var(-
         <div class="aboutrika-spotlight">
           <img
             class="aboutrika-photo"
-            src="./Gemini_Generated_Image_72n2wm72n2wm72n2.jpeg"
+            src="./Gemini_Generated_Image_jm5a0im5a0im5a0im5a.png"
             alt="محمد أبو تريكة في الملعب"
           />
           <div>
@@ -941,13 +947,13 @@ th { color: var(--muted); font-size: 0.8rem; font-weight: 700; background: var(-
         </div>
       </div>
 
-      <!-- صورة شخصية أبو تريكة الكرتونية المتحركة مع الماوس -->
+      <!-- شخصية أبو تريكة الكرتونية 3D كبيرة وواضحة في واجهة الموقع بدون إطار -->
       <div id="player3dContainer" class="player-3d-stage-clean" aria-label="شخصية أبو تريكة الكرتونية">
         <img
           id="aboutrikaMotionImg"
           class="aboutrika-motion-img"
-          src="./Gemini_Generated_Image_72n2wm72n2wm72n2.jpeg"
-          alt="محمد أبو تريكة بقميص أخضر وشورت أبيض وكورة قدم"
+          src="./Gemini_Generated_Image_jm5a0im5a0im5a0im5a.png"
+          alt="محمد أبو تريكة بقميص أخضر رقم 22 وشورت أبيض وكورة قدم"
         />
       </div>
     </div>
@@ -1443,7 +1449,7 @@ th { color: var(--muted); font-size: 0.8rem; font-weight: 700; background: var(-
     </div>
   </div>
 
-  <!-- تحريك فيديو الخلفية مع الماوس + حركة صورة أبو تريكة الكرتونية -->
+  <!-- تحريك فيديو الخلفية مع الماوس + حركة شخصية أبو تريكة الكرتونية 3D -->
   <script type="module">
     import * as THREE from "https://esm.sh/three@0.170.0";
 
