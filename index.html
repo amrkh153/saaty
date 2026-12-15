@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="ar" dir="rtl" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -9,42 +9,42 @@
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
   <style>
 :root {
-  --bg: #f4f9f6;
+  --bg: #f4f7f5;
   --surface: #ffffff;
-  --surface-soft: #edf6f0;
-  --text: #0f2419;
-  --muted: #4b6959;
-  --border: rgba(15, 36, 25, 0.14);
-  --primary: #15803d;
-  --primary-dark: #166534;
-  --primary-soft: rgba(21, 128, 61, 0.12);
-  --dark: #0b1320;
-  --dark-2: #1e293b;
-  --danger: #dc2626;
-  --danger-soft: #fef2f2;
-  --amber: #d97706;
-  --amber-soft: #fffbeb;
-  --blue: #2563eb;
-  --blue-soft: #eff6ff;
+  --surface-soft: #eef4f0;
+  --text: #13221a;
+  --muted: #586e62;
+  --border: rgba(19, 34, 26, 0.13);
+  --primary: #1f7a5c;
+  --primary-dark: #165c44;
+  --primary-soft: rgba(31, 122, 92, 0.12);
+  --dark: #0f1915;
+  --dark-2: #1c2c25;
+  --danger: #c93b3b;
+  --danger-soft: rgba(201, 59, 59, 0.12);
+  --amber: #c2781d;
+  --amber-soft: rgba(194, 120, 29, 0.14);
+  --blue: #2b6cb0;
+  --blue-soft: rgba(43, 108, 176, 0.12);
   --radius: 16px;
-  --shadow: 0 8px 22px rgba(15, 36, 25, 0.08);
-  --ease-ui: cubic-bezier(0.22, 1, 0.36, 1);
+  --shadow: 0 8px 24px rgba(19, 34, 26, 0.06);
+  --ease-motion: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 :root[data-theme="dark"] {
-  --bg: #07110d;
-  --surface: #132820;
-  --surface-soft: #0e1e18;
-  --text: #f2fbf6;
-  --muted: #98b5a6;
-  --border: rgba(148, 184, 165, 0.18);
-  --primary: #22c55e;
-  --primary-dark: #16a34a;
-  --primary-soft: rgba(34, 197, 94, 0.16);
-  --danger-soft: rgba(220, 38, 38, 0.16);
-  --amber-soft: rgba(217, 119, 6, 0.16);
-  --blue-soft: rgba(37, 99, 235, 0.16);
-  --shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+  --bg: #0c1310;
+  --surface: #141f1a;
+  --surface-soft: #101915;
+  --text: #e9f1ed;
+  --muted: #8fa69b;
+  --border: rgba(233, 241, 237, 0.11);
+  --primary: #34a87a;
+  --primary-dark: #258760;
+  --primary-soft: rgba(52, 168, 122, 0.15);
+  --danger-soft: rgba(201, 59, 59, 0.18);
+  --amber-soft: rgba(194, 120, 29, 0.18);
+  --blue-soft: rgba(43, 108, 176, 0.18);
+  --shadow: 0 12px 30px rgba(0, 0, 0, 0.36);
 }
 
 *,
@@ -61,7 +61,7 @@ body {
   color: var(--text);
   line-height: 1.6;
   min-height: 100vh;
-  transition: background-color 240ms var(--ease-ui), color 240ms var(--ease-ui);
+  transition: background-color 260ms var(--ease-motion), color 260ms var(--ease-motion);
 }
 
 .hidden {
@@ -73,6 +73,62 @@ body {
   margin: 0 auto;
 }
 
+/* ---------- Light 3D & Motion Keyframes ---------- */
+@keyframes motionReveal {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes ballRoll3D {
+  0% {
+    transform: perspective(500px) translateY(0) rotate3d(0.35, 1, 0.15, 0deg);
+  }
+  40% {
+    transform: perspective(500px) translateY(-6px) rotate3d(0.35, 1, 0.15, 165deg) scale(1.08);
+  }
+  75% {
+    transform: perspective(500px) translateY(1px) rotate3d(0.35, 1, 0.15, 300deg) scale(0.98);
+  }
+  100% {
+    transform: perspective(500px) translateY(0) rotate3d(0.35, 1, 0.15, 360deg) scale(1);
+  }
+}
+
+@keyframes pendingSoftPulse {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(194, 120, 29, 0.25);
+  }
+  50% {
+    box-shadow: 0 0 0 6px rgba(194, 120, 29, 0);
+  }
+}
+
+.logo-mark,
+.brand {
+  perspective: 700px;
+}
+
+.ball-motion-svg {
+  transform-origin: center;
+  transform-style: preserve-3d;
+  transition: transform 280ms var(--ease-motion);
+}
+
+.ball-motion-svg.is-rolling {
+  animation: ballRoll3D 720ms var(--ease-motion);
+}
+
+.logo-mark:hover .ball-motion-svg,
+.brand:hover .ball-motion-svg {
+  transform: perspective(500px) rotate3d(0.25, 1, 0.1, 36deg) scale(1.08);
+}
+
 /* ---------- Loading & Auth Screen ---------- */
 .auth-screen {
   min-height: 100vh;
@@ -80,9 +136,9 @@ body {
   place-items: center;
   padding: 24px 16px;
   background:
-    radial-gradient(circle at 18% 18%, rgba(34, 197, 94, 0.18), transparent 42%),
-    radial-gradient(circle at 82% 82%, rgba(21, 128, 61, 0.16), transparent 45%),
-    linear-gradient(150deg, #07110d 0%, #0e1e18 55%, #06372a 100%);
+    radial-gradient(circle at 20% 20%, rgba(52, 168, 122, 0.14), transparent 42%),
+    radial-gradient(circle at 80% 80%, rgba(31, 122, 92, 0.12), transparent 45%),
+    linear-gradient(155deg, #0b120f 0%, #111c17 60%, #14261f 100%);
 }
 
 .loading-box {
@@ -90,17 +146,17 @@ body {
   flex-direction: column;
   align-items: center;
   gap: 14px;
-  color: #f2fbf6;
+  color: #e9f1ed;
   font-weight: 700;
 }
 
 .spinner {
   width: 38px;
   height: 38px;
-  border: 3px solid rgba(255, 255, 255, 0.2);
+  border: 3px solid rgba(233, 241, 237, 0.18);
   border-top-color: var(--primary);
   border-radius: 50%;
-  animation: spin 0.8s linear infinite;
+  animation: spin 0.85s linear infinite;
 }
 
 @keyframes spin {
@@ -119,18 +175,19 @@ body {
   align-items: center;
   justify-content: center;
   gap: 14px;
-  color: #fff;
+  color: #e9f1ed;
+  animation: motionReveal 340ms var(--ease-motion) both;
 }
 
 .logo-mark {
   width: 50px;
   height: 50px;
   border-radius: 14px;
-  background: linear-gradient(135deg, #22c55e, #15803d);
-  color: #fff;
+  background: linear-gradient(145deg, var(--primary), var(--primary-dark));
+  color: #ffffff;
   display: grid;
   place-items: center;
-  box-shadow: 0 10px 24px rgba(34, 197, 94, 0.3);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.28);
 }
 
 .logo-mark svg {
@@ -158,7 +215,7 @@ body {
 
 .auth-subtitle {
   font-size: 0.86rem;
-  color: #98b5a6;
+  color: #8fa69b;
 }
 
 .auth-card {
@@ -166,8 +223,8 @@ body {
   border: 1px solid var(--border);
   border-radius: 18px;
   padding: 26px;
-  box-shadow: 0 24px 48px rgba(0, 0, 0, 0.32);
-  animation: saatyPop 260ms var(--ease-ui);
+  box-shadow: 0 24px 48px rgba(0, 0, 0, 0.35);
+  animation: motionReveal 360ms var(--ease-motion) both;
 }
 
 .setup-heading {
@@ -211,9 +268,9 @@ body {
   position: absolute;
   cursor: pointer;
   inset: 0;
-  background: #94a3b8;
+  background: #64748b;
   border-radius: 999px;
-  transition: background-color 220ms var(--ease-ui);
+  transition: background-color 220ms var(--ease-motion);
 }
 
 .slider::before {
@@ -225,7 +282,7 @@ body {
   bottom: 3px;
   background: #fff;
   border-radius: 50%;
-  transition: transform 220ms var(--ease-ui);
+  transition: transform 220ms var(--ease-motion);
 }
 
 .switch input:checked + .slider {
@@ -256,13 +313,13 @@ body {
   font-size: 0.92rem;
   color: var(--muted);
   cursor: pointer;
-  transition: background-color 200ms var(--ease-ui), color 200ms var(--ease-ui);
+  transition: background-color 200ms var(--ease-motion), color 200ms var(--ease-motion);
 }
 
 .tab-btn.active {
   background: var(--surface);
-  color: var(--primary-dark);
-  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08);
+  color: var(--primary);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
 }
 
 .link-btn {
@@ -294,7 +351,8 @@ body {
   position: sticky;
   top: 0;
   z-index: 25;
-  transition: background-color 240ms var(--ease-ui), border-color 240ms var(--ease-ui);
+  backdrop-filter: blur(10px);
+  transition: background-color 240ms var(--ease-motion), border-color 240ms var(--ease-motion);
 }
 
 .topbar-inner {
@@ -311,6 +369,7 @@ body {
   display: flex;
   align-items: center;
   gap: 10px;
+  cursor: pointer;
 }
 
 .brand-name {
@@ -343,17 +402,18 @@ body {
   font-weight: 700;
   color: var(--muted);
   cursor: pointer;
-  transition: background-color 180ms var(--ease-ui), color 180ms var(--ease-ui);
+  transition: background-color 180ms var(--ease-motion), color 180ms var(--ease-motion), transform 160ms var(--ease-motion);
 }
 
 .nav-item:hover {
   background: var(--surface-soft);
   color: var(--text);
+  transform: translateY(-1px);
 }
 
 .nav-item.active {
   background: var(--primary-soft);
-  color: var(--primary-dark);
+  color: var(--primary);
 }
 
 .topbar-user {
@@ -388,14 +448,14 @@ body {
   gap: 6px;
   padding: 5px 12px;
   border-radius: 999px;
-  background: var(--primary-soft);
-  color: var(--primary);
-  border: 1px solid var(--primary);
+  background: var(--amber-soft);
+  color: var(--amber);
+  border: 1px solid var(--amber);
   font-family: inherit;
   font-weight: 800;
   font-size: 0.8rem;
   cursor: pointer;
-  animation: saatyPop 260ms var(--ease-ui), saatyPulse 2s infinite ease-in-out;
+  animation: motionReveal 260ms var(--ease-motion), pendingSoftPulse 2.2s infinite ease-in-out;
 }
 
 /* ---------- Main Content ---------- */
@@ -419,6 +479,7 @@ body {
   display: flex;
   flex-direction: column;
   gap: 2px;
+  animation: motionReveal 280ms var(--ease-motion) both;
 }
 
 .info-label {
@@ -437,7 +498,8 @@ body {
   border-radius: var(--radius);
   padding: 22px;
   box-shadow: var(--shadow);
-  transition: background-color 240ms var(--ease-ui), border-color 240ms var(--ease-ui);
+  animation: motionReveal 300ms var(--ease-motion) both;
+  transition: background-color 240ms var(--ease-motion), border-color 240ms var(--ease-motion);
 }
 
 .card-head {
@@ -502,7 +564,7 @@ input[type="search"] {
   font-size: 0.93rem;
   background: var(--surface-soft);
   color: var(--text);
-  transition: border-color 180ms var(--ease-ui), background-color 180ms var(--ease-ui);
+  transition: border-color 180ms var(--ease-motion), background-color 180ms var(--ease-motion);
 }
 
 input:focus {
@@ -533,12 +595,16 @@ input:focus {
   align-items: center;
   justify-content: center;
   gap: 6px;
-  transition: transform 140ms var(--ease-ui), background-color 180ms var(--ease-ui), opacity 150ms;
+  transition: transform 160ms var(--ease-motion), background-color 180ms var(--ease-motion), border-color 180ms var(--ease-motion), opacity 150ms;
 }
 
 .btn:disabled {
   opacity: 0.6;
   cursor: not-allowed;
+}
+
+.btn:hover:not(:disabled) {
+  transform: translateY(-1px);
 }
 
 .btn:active:not(:disabled) {
@@ -588,13 +654,13 @@ input:focus {
 
 .btn-verify {
   background: var(--primary-soft);
-  color: var(--primary-dark);
+  color: var(--primary);
   border: 1px solid var(--primary);
 }
 
 .btn-unblock {
   background: var(--primary-soft);
-  color: var(--primary-dark);
+  color: var(--primary);
   border: 1px solid var(--primary);
 }
 
@@ -615,7 +681,7 @@ input:focus {
 .btn-chip.active {
   background: var(--primary-soft);
   border-color: var(--primary);
-  color: var(--primary-dark);
+  color: var(--primary);
 }
 
 .btn-icon-close {
@@ -640,7 +706,7 @@ input:focus {
   flex-wrap: wrap;
 }
 
-/* ---------- Slots Grid ---------- */
+/* ---------- Slots Grid & Light 3D Tilt ---------- */
 .slots-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
@@ -655,19 +721,24 @@ input:focus {
   display: flex;
   flex-direction: column;
   gap: 10px;
-  animation: saatyPop 240ms var(--ease-ui);
-  transition: border-color 180ms var(--ease-ui), transform 180ms var(--ease-ui), box-shadow 180ms var(--ease-ui), background-color 200ms var(--ease-ui);
+  animation: motionReveal 280ms var(--ease-motion) both;
+  animation-delay: calc(var(--stagger, 0) * 35ms);
+  transition: border-color 180ms var(--ease-motion), transform 180ms var(--ease-motion), box-shadow 180ms var(--ease-motion), background-color 200ms var(--ease-motion);
 }
 
 .slot-card.available {
   background: var(--surface);
-  border-color: var(--primary);
+  border-color: rgba(52, 168, 122, 0.45);
+}
+
+.slot-card.available.clickable {
+  transform-style: preserve-3d;
 }
 
 .slot-card.available.clickable:hover {
-  border-color: var(--primary-dark);
-  transform: translateY(-2px);
-  box-shadow: 0 8px 18px rgba(34, 197, 94, 0.14);
+  border-color: var(--primary);
+  transform: perspective(800px) translateY(-3px) rotateX(3deg) rotateY(-3deg);
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.16);
   cursor: pointer;
 }
 
@@ -684,7 +755,6 @@ input:focus {
 .slot-card.pending-slot {
   background: var(--amber-soft);
   border-color: var(--amber);
-  animation: saatyPop 240ms var(--ease-ui), saatyPulse 2.2s infinite ease-in-out;
 }
 
 .slot-top {
@@ -708,7 +778,7 @@ input:focus {
 .slot-action-text {
   font-size: 0.82rem;
   font-weight: 700;
-  color: var(--primary-dark);
+  color: var(--primary);
 }
 
 /* ---------- Badges ---------- */
@@ -724,7 +794,7 @@ input:focus {
 
 .badge-free {
   background: var(--primary-soft);
-  color: var(--primary-dark);
+  color: var(--primary);
 }
 
 .badge-booked {
@@ -735,7 +805,7 @@ input:focus {
 
 .badge-paid {
   background: var(--primary-soft);
-  color: var(--primary-dark);
+  color: var(--primary);
 }
 
 .badge-deposit {
@@ -771,7 +841,8 @@ input:focus {
   border-radius: var(--radius);
   padding: 16px 18px;
   box-shadow: var(--shadow);
-  transition: transform 180ms var(--ease-ui), border-color 180ms var(--ease-ui);
+  animation: motionReveal 280ms var(--ease-motion) both;
+  transition: transform 180ms var(--ease-motion), border-color 180ms var(--ease-motion);
 }
 
 .kpi-card:hover {
@@ -855,7 +926,7 @@ input:focus {
   font-size: 0.82rem;
   font-weight: 700;
   cursor: pointer;
-  transition: background-color 180ms var(--ease-ui), color 180ms var(--ease-ui);
+  transition: background-color 180ms var(--ease-motion), color 180ms var(--ease-motion);
 }
 
 .filter-pill.active {
@@ -900,12 +971,12 @@ th {
   margin-bottom: 18px;
   font-weight: 700;
   font-size: 0.9rem;
-  animation: saatyPop 240ms var(--ease-ui);
+  animation: motionReveal 240ms var(--ease-motion) both;
 }
 
 .toast.success {
   background: var(--primary-soft);
-  color: var(--primary-dark);
+  color: var(--primary);
   border: 1px solid var(--primary);
 }
 
@@ -928,7 +999,7 @@ th {
 
 .inline-alert.success {
   background: var(--primary-soft);
-  color: var(--primary-dark);
+  color: var(--primary);
   border-color: var(--primary);
 }
 
@@ -936,7 +1007,8 @@ th {
 .modal {
   position: fixed;
   inset: 0;
-  background: rgba(11, 19, 32, 0.62);
+  background: rgba(8, 13, 11, 0.68);
+  backdrop-filter: blur(4px);
   display: grid;
   place-items: center;
   padding: 16px;
@@ -950,10 +1022,10 @@ th {
   border-radius: 16px;
   padding: 22px;
   width: min(440px, 100%);
-  box-shadow: 0 24px 48px rgba(15, 23, 42, 0.28);
+  box-shadow: 0 24px 48px rgba(0, 0, 0, 0.35);
   max-height: 90vh;
   overflow-y: auto;
-  animation: saatyPop 240ms var(--ease-ui);
+  animation: motionReveal 260ms var(--ease-motion) both;
 }
 
 .modal-card.modal-md {
@@ -1000,6 +1072,7 @@ th {
   gap: 8px;
   cursor: pointer;
   background: var(--surface-soft);
+  transition: border-color 180ms var(--ease-motion), background-color 180ms var(--ease-motion);
 }
 
 .radio-card:has(input:checked) {
@@ -1034,12 +1107,13 @@ th {
   font-weight: 700;
   color: var(--muted);
   cursor: pointer;
+  transition: border-color 180ms var(--ease-motion), background-color 180ms var(--ease-motion), color 180ms var(--ease-motion);
 }
 
 .method-tab.active {
   border-color: var(--primary);
   background: var(--primary-soft);
-  color: var(--primary-dark);
+  color: var(--primary);
 }
 
 .transfer-box {
@@ -1058,7 +1132,7 @@ th {
 
 .policy-note {
   font-size: 0.8rem;
-  color: var(--primary-dark);
+  color: var(--primary);
 }
 
 .policy-warning {
@@ -1089,7 +1163,7 @@ th {
   padding: 14px 0;
   font-size: 0.82rem;
   color: var(--muted);
-  transition: background-color 240ms var(--ease-ui), border-color 240ms var(--ease-ui);
+  transition: background-color 240ms var(--ease-motion), border-color 240ms var(--ease-motion);
 }
 
 .footer-inner {
@@ -1099,30 +1173,10 @@ th {
   flex-wrap: wrap;
 }
 
-/* ---------- Animations ---------- */
-@keyframes saatyPulse {
-  0%, 100% {
-    box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.35);
-  }
-  50% {
-    box-shadow: 0 0 0 7px rgba(34, 197, 94, 0);
-  }
-}
-
-@keyframes saatyPop {
-  from {
-    opacity: 0;
-    transform: translateY(4px) scale(0.98);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
 }
@@ -1155,7 +1209,6 @@ th {
   </style>
 </head>
 <body>
-  <!-- شاشة التحميل المبدئية -->
   <section id="loadingScreen" class="auth-screen">
     <div class="loading-box">
       <div class="spinner" aria-hidden="true"></div>
@@ -1163,16 +1216,17 @@ th {
     </div>
   </section>
 
-  <!-- شاشة تسجيل الدخول وإنشاء حساب لاعب فقط -->
   <section id="authScreen" class="auth-screen hidden">
     <div class="auth-wrapper">
       <div class="auth-brand">
         <div class="logo-mark" aria-hidden="true">
-          <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
             <circle cx="20" cy="20" r="16.5"></circle>
-            <path d="M20 8.5V20L26.5 23.5"></path>
-            <circle cx="20" cy="20" r="5.2" fill="rgba(11, 19, 32, 0.35)"></circle>
-            <path d="M20 16.8L22.3 18.5L21.4 21.2H18.6L17.7 18.5L20 16.8Z"></path>
+            <path d="M20 7.5V11.5M20 28.5V32.5M7.5 20H11.5M28.5 20H32.5"></path>
+            <g class="ball-motion-svg">
+              <circle cx="20" cy="20" r="6.2" fill="rgba(12, 19, 16, 0.35)"></circle>
+              <path d="M20 16.2L22.6 18.1L21.6 21.2H18.4L17.4 18.1L20 16.2Z"></path>
+            </g>
           </svg>
         </div>
         <div>
@@ -1191,7 +1245,6 @@ th {
 
         <div id="authAlert" class="inline-alert hidden" role="alert"></div>
 
-        <!-- تسجيل الدخول -->
         <form id="loginForm" class="form-stack">
           <div class="field">
             <label for="loginEmail">البريد الإلكتروني</label>
@@ -1205,7 +1258,6 @@ th {
           <button id="btnForgotPass" class="link-btn" type="button">نسيت كلمة المرور؟</button>
         </form>
 
-        <!-- إنشاء حساب لاعب فقط -->
         <form id="signupForm" class="form-stack hidden">
           <div class="field">
             <label for="signupName">الاسم (3 أحرف على الأقل)</label>
@@ -1235,17 +1287,18 @@ th {
     </div>
   </section>
 
-  <!-- واجهة التطبيق الرئيسية -->
   <div id="appShell" class="app-shell hidden">
     <header class="topbar">
       <div class="container topbar-inner">
-        <div class="brand">
+        <div class="brand" id="brandLogoTrigger">
           <div class="logo-mark sm" aria-hidden="true">
             <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <circle cx="20" cy="20" r="16.5"></circle>
-              <path d="M20 8.5V20L26.5 23.5"></path>
-              <circle cx="20" cy="20" r="5.2" fill="rgba(11, 19, 32, 0.35)"></circle>
-              <path d="M20 16.8L22.3 18.5L21.4 21.2H18.6L17.7 18.5L20 16.8Z"></path>
+              <path d="M20 7.5V11.5M20 28.5V32.5M7.5 20H11.5M28.5 20H32.5"></path>
+              <g class="ball-motion-svg">
+                <circle cx="20" cy="20" r="6.2" fill="rgba(12, 19, 16, 0.35)"></circle>
+                <path d="M20 16.2L22.6 18.1L21.6 21.2H18.4L17.4 18.1L20 16.2Z"></path>
+              </g>
             </svg>
           </div>
           <div>
@@ -1254,14 +1307,12 @@ th {
           </div>
         </div>
 
-        <!-- قائمة اللاعب -->
         <nav id="userNav" class="top-nav hidden" aria-label="قائمة اللاعب">
           <button class="nav-item active" data-user-tab="schedule" type="button">جدول الساعات</button>
           <button class="nav-item" data-user-tab="myBookings" type="button">حجوزاتي والمدفوعات</button>
           <button class="nav-item" data-user-tab="security" type="button">حسابي</button>
         </nav>
 
-        <!-- قائمة الإدارة -->
         <nav id="adminNav" class="top-nav hidden" aria-label="قائمة الإدارة">
           <button class="nav-item active" data-admin-tab="allBookings" type="button">الحجوزات والمدفوعات</button>
           <button class="nav-item" data-admin-tab="dayReport" type="button">جدول اليوم</button>
@@ -1278,19 +1329,31 @@ th {
             <span id="newBookingBadgeText">حجز جديد</span>
           </button>
 
+          <button id="notifyPermBtn" class="btn btn-ghost btn-sm hidden" type="button" title="تفعيل إشعارات المتصفح">
+            <span id="notifyPermLabel">Notifications: Off</span>
+          </button>
+
           <button id="soundToggleBtn" class="btn btn-ghost btn-sm hidden" type="button" title="تشغيل أو كتم صوت التنبيه">
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
               <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
             </svg>
-            <span id="soundToggleLabel">الصوت: مفعل</span>
+            <span id="soundToggleLabel">Sound: On</span>
           </button>
 
-          <button id="themeToggleBtn" class="btn btn-ghost btn-sm" type="button" aria-label="تبديل الوضع الليلي والنهاري">
+          <button id="themeToggleBtn" class="btn btn-ghost btn-sm" type="button" aria-label="Toggle Dark or Light mode">
             <svg id="themeIconSvg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+              <circle cx="12" cy="12" r="5"></circle>
+              <line x1="12" y1="1" x2="12" y2="3"></line>
+              <line x1="12" y1="21" x2="12" y2="23"></line>
+              <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+              <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+              <line x1="1" y1="12" x2="3" y2="12"></line>
+              <line x1="21" y1="12" x2="23" y2="12"></line>
+              <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+              <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
             </svg>
-            <span id="themeToggleLabel">ليلي</span>
+            <span id="themeToggleLabel">Light</span>
           </button>
 
           <div class="user-pill">
@@ -1305,7 +1368,6 @@ th {
     <main class="container main-content">
       <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
 
-      <!-- واجهة اللاعب -->
       <section id="userSection" class="hidden">
         <div id="userTabSchedule">
           <div class="info-strip">
@@ -1395,7 +1457,6 @@ th {
         </div>
       </section>
 
-      <!-- لوحة صاحب الملعب -->
       <section id="adminSection" class="hidden">
         <div class="kpi-grid" id="adminKpis"></div>
 
@@ -1518,7 +1579,6 @@ th {
     </footer>
   </div>
 
-  <!-- نافذة إنشاء حساب عميل (من لوحة الإدارة) -->
   <div id="createUserModal" class="modal hidden" role="dialog" aria-modal="true">
     <div class="modal-card">
       <div class="modal-head">
@@ -1556,7 +1616,6 @@ th {
     </div>
   </div>
 
-  <!-- نافذة الحجز والدفع -->
   <div id="bookingModal" class="modal hidden" role="dialog" aria-modal="true">
     <div class="modal-card modal-md">
       <div class="modal-head">
@@ -1599,7 +1658,6 @@ th {
           </div>
         </div>
 
-        <!-- حقول المحفظة / إنستاباي -->
         <div id="payFieldsTransfer" class="form-stack">
           <div class="transfer-box">
             <span id="transferDestinationLabel"></span>
@@ -1609,14 +1667,9 @@ th {
             <label for="transferSender">رقم المحفظة / حساب المرسل</label>
             <input id="transferSender" type="text" dir="ltr" placeholder="01012345678" />
           </div>
-          <div class="field">
-            <label for="transferRef">رقم العملية المرجعي للتحويل</label>
-            <input id="transferRef" type="text" dir="ltr" placeholder="مثال: 849201" />
-          </div>
           <p class="policy-note">يُحفظ الحجز قيد المراجعة حتى يؤكد صاحب الملعب استلام التحويل.</p>
         </div>
 
-        <!-- حقول البطاقة (محاكاة تجريبية) -->
         <div id="payFieldsCard" class="form-stack hidden">
           <p class="policy-warning">
             تنبيه: خيار البطاقة هنا محاكاة تجريبية فقط بدون خصم فعلي — لا تدخل بيانات بطاقة بنكية حقيقية. يُسجل الحجز بانتظار تأكيد الإدارة.
@@ -1651,7 +1704,6 @@ th {
     </div>
   </div>
 
-  <!-- نافذة تأكيد الإجراء -->
   <div id="confirmModal" class="modal hidden" role="dialog" aria-modal="true">
     <div class="modal-card">
       <h3 id="confirmTitle">تأكيد الإجراء</h3>
@@ -1756,20 +1808,24 @@ th {
 
     const el = (id) => document.getElementById(id);
 
-    // ---------- الثيم والصوت والتنبيهات ----------
+    function triggerBallMotion() {
+      document.querySelectorAll(".ball-motion-svg").forEach((ball) => {
+        ball.classList.remove("is-rolling");
+        void ball.offsetWidth;
+        ball.classList.add("is-rolling");
+        setTimeout(() => ball.classList.remove("is-rolling"), 750);
+      });
+    }
+
     function applySaatyTheme(mode) {
       const theme = mode === "light" ? "light" : "dark";
-      if (theme === "dark") {
-        document.documentElement.setAttribute("data-theme", "dark");
-      } else {
-        document.documentElement.removeAttribute("data-theme");
-      }
+      document.documentElement.setAttribute("data-theme", theme);
       localStorage.setItem(THEME_KEY, theme);
 
       const label = el("themeToggleLabel");
       const icon = el("themeIconSvg");
       if (label) {
-        label.textContent = theme === "dark" ? "نهاري" : "ليلي";
+        label.textContent = theme === "dark" ? "Light" : "Dark";
       }
       if (icon) {
         icon.innerHTML = theme === "dark"
@@ -1783,9 +1839,68 @@ th {
     }
 
     function updateSoundButtonUI() {
-      const enabled = isSoundEnabled();
       const label = el("soundToggleLabel");
-      if (label) label.textContent = enabled ? "الصوت: مفعل" : "الصوت: مكتوم";
+      if (label) label.textContent = isSoundEnabled() ? "Sound: On" : "Sound: Off";
+    }
+
+    function updateNotificationButtonUI() {
+      const btn = el("notifyPermBtn");
+      const label = el("notifyPermLabel");
+      if (!btn || !label) return;
+      if (!("Notification" in window)) {
+        label.textContent = "Notifications: Unsupported";
+        return;
+      }
+      if (Notification.permission === "granted") {
+        label.textContent = "Notifications: On";
+      } else if (Notification.permission === "denied") {
+        label.textContent = "Notifications: Blocked";
+      } else {
+        label.textContent = "Notifications: Off";
+      }
+    }
+
+    async function registerServiceWorkerSafe() {
+      if (!("serviceWorker" in navigator)) return;
+      try {
+        await navigator.serviceWorker.register("./sw.js");
+      } catch (_) {}
+    }
+
+    async function requestBrowserNotificationPermission() {
+      if (!("Notification" in window)) {
+        showToast("المتصفح الحالي لا يدعم إشعارات الويب.", "error");
+        return;
+      }
+      try {
+        const perm = await Notification.requestPermission();
+        updateNotificationButtonUI();
+        if (perm === "granted") {
+          showToast("تم تفعيل إشعارات المتصفح بنجاح.");
+        } else if (perm === "denied") {
+          showToast("تم رفض الإشعارات من المتصفح. يمكنك تفعيلها من إعدادات الموقع في المتصفح.", "error");
+        }
+      } catch (_) {}
+    }
+
+    function sendBrowserNotification(title, body) {
+      if (!("Notification" in window) || Notification.permission !== "granted") return;
+      try {
+        if ("serviceWorker" in navigator && navigator.serviceWorker.controller) {
+          navigator.serviceWorker.ready.then((reg) => {
+            reg.showNotification(title, {
+              body,
+              icon: "https://amrkh153.github.io/saaty/favicon.ico",
+              tag: "saaty-new-booking",
+              renotify: true
+            });
+          }).catch(() => {
+            new Notification(title, { body });
+          });
+        } else {
+          new Notification(title, { body });
+        }
+      } catch (_) {}
     }
 
     function playNewBookingChime() {
@@ -1822,7 +1937,6 @@ th {
       }
     }
 
-    // ---------- أدوات مساعدة ----------
     function escapeHtml(str) {
       return String(str ?? "")
         .replace(/&/g, "&amp;")
@@ -1958,9 +2072,9 @@ th {
       knownBookingIds = new Set();
       if (el("newBookingBadgeBtn")) el("newBookingBadgeBtn").classList.add("hidden");
       if (el("soundToggleBtn")) el("soundToggleBtn").classList.add("hidden");
+      if (el("notifyPermBtn")) el("notifyPermBtn").classList.add("hidden");
     }
 
-    // ---------- الإعدادات العامة ----------
     function startSettingsListener() {
       if (unsubSettings) return;
       unsubSettings = onSnapshot(
@@ -2016,7 +2130,6 @@ th {
       );
     }
 
-    // ---------- شاشات المصادقة ----------
     function updateAuthSignupVisibility() {
       const allowSignup = Boolean(appState.settings.allowSelfSignup);
       el("authTabs").classList.toggle("hidden", !allowSignup);
@@ -2031,6 +2144,7 @@ th {
       el("tabSignup").classList.toggle("active", !isLogin);
       el("loginForm").classList.toggle("hidden", !isLogin);
       el("signupForm").classList.toggle("hidden", isLogin);
+      triggerBallMotion();
     }
 
     async function handleLogin(e) {
@@ -2183,7 +2297,6 @@ th {
       attachUserListeners(fbUser.uid);
     }
 
-    // ---------- مستمعات اللاعب الحية ----------
     function attachUserListeners(uid) {
       unsubUserDoc = onSnapshot(
         doc(db, "users", uid),
@@ -2265,10 +2378,12 @@ th {
       const container = el("userScheduleGrid");
       container.innerHTML = "";
       let freeCount = 0;
+      let idx = 0;
 
       for (let h = OPEN_HOUR; h < CLOSE_HOUR; h++) {
         const s = slotMap.get(h);
         const card = document.createElement("div");
+        card.style.setProperty("--stagger", String(idx++));
 
         if (!s) {
           freeCount++;
@@ -2281,6 +2396,15 @@ th {
             <div class="slot-meta">سعر الساعة: ${PRICE} جنيه</div>
             <div class="slot-action-text">احجز الآن ←</div>
           `;
+          card.addEventListener("mousemove", (e) => {
+            const rect = card.getBoundingClientRect();
+            const px = (e.clientX - rect.left) / rect.width - 0.5;
+            const py = (e.clientY - rect.top) / rect.height - 0.5;
+            card.style.transform = `perspective(800px) translateY(-3px) rotateX(${(-py * 7).toFixed(2)}deg) rotateY(${(px * 7).toFixed(2)}deg)`;
+          });
+          card.addEventListener("mouseleave", () => {
+            card.style.transform = "";
+          });
           card.addEventListener("click", () => openBookingModal(dateInt, h));
         } else if (s.userId === appState.currentUser.uid) {
           const bk = myMap.get(h);
@@ -2361,6 +2485,7 @@ th {
       el("paymentForm").reset();
       hideInlineAlert("paymentError");
       setPaymentMethod("wallet");
+      triggerBallMotion();
 
       el("bookingModalSummary").innerHTML = `
         <div class="receipt-row"><span>اسم اللاعب</span><strong>${escapeHtml(appState.currentUser.name)}</strong></div>
@@ -2404,13 +2529,9 @@ th {
         sender = "";
       } else {
         sender = el("transferSender").value.trim();
-        ref = el("transferRef").value.trim();
+        ref = "";
         if (sender.length < 6) {
           showInlineAlert("paymentError", "يرجى إدخال رقم المحفظة أو حساب المرسل.");
-          return;
-        }
-        if (ref.length < 4) {
-          showInlineAlert("paymentError", "يرجى إدخال رقم العملية للتحويل.");
           return;
         }
       }
@@ -2455,6 +2576,7 @@ th {
 
         el("bookingModal").classList.add("hidden");
         pendingSlot = null;
+        triggerBallMotion();
         showToast(`تم تسجيل الحجز (${formatDate(dateInt)} | ${formatHour(hour)}) بانتظار تأكيد صاحب الملعب.`);
       } catch (err) {
         showInlineAlert("paymentError", friendlyError(err));
@@ -2610,10 +2732,11 @@ th {
       }
     }
 
-    // ---------- لوحة صاحب الملعب (Admin) ----------
     function attachAdminListeners() {
       el("soundToggleBtn").classList.remove("hidden");
+      el("notifyPermBtn").classList.remove("hidden");
       updateSoundButtonUI();
+      updateNotificationButtonUI();
 
       unsubAdminBookings = onSnapshot(
         collection(db, "bookings"),
@@ -2636,10 +2759,11 @@ th {
 
           if (newlyArrived.length > 0) {
             playNewBookingChime();
+            triggerBallMotion();
             const first = newlyArrived[0];
-            showToast(
-              `حجز جديد من ${first.userName} يوم ${formatDate(first.date)} (${formatHour(first.hour)})`
-            );
+            const msg = `حجز جديد من ${first.userName} يوم ${formatDate(first.date)} (${formatHour(first.hour)})`;
+            showToast(msg);
+            sendBrowserNotification("ساعتي — حجز جديد", msg);
           }
 
           list.sort((a, b) => (a.date !== b.date ? a.date - b.date : a.hour - b.hour));
@@ -2678,22 +2802,22 @@ th {
       const blockedCount = users.filter((u) => u.blocked).length;
 
       el("adminKpis").innerHTML = `
-        <div class="kpi-card">
+        <div class="kpi-card" style="--stagger:0">
           <div class="kpi-label">المحصّل فعلياً (مضمون)</div>
           <div class="kpi-value text-emerald">${collected} ج</div>
           <div class="kpi-sub">مدفوع ومؤكد</div>
         </div>
-        <div class="kpi-card">
+        <div class="kpi-card" style="--stagger:1">
           <div class="kpi-label">متبقي عند الحضور</div>
           <div class="kpi-value text-amber">${remaining} ج</div>
           <div class="kpi-sub">باقي حجوزات العربون</div>
         </div>
-        <div class="kpi-card">
+        <div class="kpi-card" style="--stagger:2">
           <div class="kpi-label">حجوزات جديدة / بانتظار المراجعة</div>
           <div class="kpi-value">${pendingCount}</div>
           <div class="kpi-sub">تحتاج مراجعة التحويل</div>
         </div>
-        <div class="kpi-card">
+        <div class="kpi-card" style="--stagger:3">
           <div class="kpi-label">العملاء / المحظورين</div>
           <div class="kpi-value">${users.length} <span class="muted" style="font-size:0.9rem">/ ${blockedCount} محظور</span></div>
           <div class="kpi-sub">إجمالي الحجوزات: ${bookings.length}</div>
@@ -2826,10 +2950,12 @@ th {
       const container = el("adminScheduleGrid");
       container.innerHTML = "";
       let freeCount = 0;
+      let idx = 0;
 
       for (let h = OPEN_HOUR; h < CLOSE_HOUR; h++) {
         const b = map.get(h);
         const card = document.createElement("div");
+        card.style.setProperty("--stagger", String(idx++));
         if (!b) {
           freeCount++;
           card.className = "slot-card available";
@@ -3033,7 +3159,6 @@ th {
       }
     }
 
-    // ---------- تبديل الواجهات ----------
     function switchUserTab(tab) {
       document.querySelectorAll("[data-user-tab]").forEach((b) => {
         b.classList.toggle("active", b.dataset.userTab === tab);
@@ -3041,6 +3166,7 @@ th {
       el("userTabSchedule").classList.toggle("hidden", tab !== "schedule");
       el("userTabMyBookings").classList.toggle("hidden", tab !== "myBookings");
       el("userTabSecurity").classList.toggle("hidden", tab !== "security");
+      triggerBallMotion();
       if (tab === "myBookings") renderMyBookings();
       if (tab === "security") renderUserProfile();
     }
@@ -3053,6 +3179,7 @@ th {
       el("adminTabDayReport").classList.toggle("hidden", tab !== "dayReport");
       el("adminTabUsers").classList.toggle("hidden", tab !== "users");
       el("adminTabSettings").classList.toggle("hidden", tab !== "settings");
+      triggerBallMotion();
       if (tab === "settings") renderAdminSettings();
     }
 
@@ -3094,15 +3221,21 @@ th {
       }
     }
 
-    // ---------- ربط الأحداث ----------
     function init() {
       applySaatyTheme(localStorage.getItem(THEME_KEY) || "dark");
       updateSoundButtonUI();
+      updateNotificationButtonUI();
+      registerServiceWorkerSafe();
+
+      el("brandLogoTrigger").addEventListener("click", triggerBallMotion);
 
       el("themeToggleBtn").addEventListener("click", () => {
-        const current = document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light";
+        const current = document.documentElement.getAttribute("data-theme") === "light" ? "light" : "dark";
         applySaatyTheme(current === "dark" ? "light" : "dark");
+        triggerBallMotion();
       });
+
+      el("notifyPermBtn").addEventListener("click", requestBrowserNotificationPermission);
 
       el("soundToggleBtn").addEventListener("click", () => {
         const next = !isSoundEnabled();
@@ -3114,7 +3247,7 @@ th {
       el("newBookingBadgeBtn").addEventListener("click", () => {
         if (appState.currentUser?.role !== "admin") return;
         switchAdminTab("allBookings");
-        document.querySelectorAll('[data-filter]').forEach((b) => {
+        document.querySelectorAll("[data-filter]").forEach((b) => {
           b.classList.toggle("active", b.dataset.filter === "pending");
         });
         adminFilter = "pending";
@@ -3145,6 +3278,7 @@ th {
 
       el("userDateInput").addEventListener("change", () => {
         document.querySelectorAll("[data-offset]").forEach((b) => b.classList.remove("active"));
+        triggerBallMotion();
         subscribeUserDateSlots();
       });
 
@@ -3153,6 +3287,7 @@ th {
           document.querySelectorAll("[data-offset]").forEach((b) => b.classList.remove("active"));
           btn.classList.add("active");
           el("userDateInput").value = dateIntToInput(todayDateInt(Number(btn.dataset.offset)));
+          triggerBallMotion();
           subscribeUserDateSlots();
         });
       });
@@ -3186,7 +3321,10 @@ th {
       });
 
       el("adminSearchInput").addEventListener("input", renderAdminBookingsTable);
-      el("adminDateInput").addEventListener("change", renderAdminDayReport);
+      el("adminDateInput").addEventListener("change", () => {
+        triggerBallMotion();
+        renderAdminDayReport();
+      });
 
       el("changePassForm").addEventListener("submit", (e) => {
         e.preventDefault();
