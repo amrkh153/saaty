@@ -311,7 +311,7 @@ body {
   transform: translateY(0);
 }
 
-/* ---------- تمييز تنبيه التواصل وتنبيه الإشعارات في الصفحة الرئيسية ---------- */
+/* ---------- تنبيه التواصل والإشعارات بألوان متناسقة مع هوية ساعتي الخضراء ---------- */
 .gate-special-alerts {
   margin-top: 16px;
   display: grid;
@@ -337,27 +337,27 @@ body {
 }
 
 .contact-alert-distinct {
-  background: linear-gradient(135deg, rgba(43, 108, 176, 0.28), rgba(16, 36, 56, 0.85));
-  border: 1.5px solid rgba(125, 211, 252, 0.65);
-  color: #e0f2fe;
-  box-shadow: 0 10px 24px rgba(14, 116, 144, 0.24);
+  background: linear-gradient(135deg, rgba(31, 122, 92, 0.24), rgba(13, 28, 21, 0.86));
+  border: 1.5px solid rgba(110, 231, 183, 0.45);
+  color: #eef6f2;
+  box-shadow: 0 10px 24px rgba(15, 42, 30, 0.28);
 }
 
 .contact-alert-distinct:hover {
-  border-color: #bae6fd;
-  box-shadow: 0 14px 28px rgba(14, 116, 144, 0.36);
+  border-color: #6ee7b7;
+  box-shadow: 0 14px 28px rgba(52, 168, 122, 0.28);
 }
 
 .notify-alert-distinct {
-  background: linear-gradient(135deg, rgba(217, 119, 6, 0.28), rgba(54, 31, 10, 0.86));
-  border: 1.5px solid rgba(251, 191, 36, 0.72);
-  color: #fef3c7;
-  box-shadow: 0 10px 24px rgba(217, 119, 6, 0.22);
+  background: linear-gradient(135deg, rgba(52, 168, 122, 0.26), rgba(14, 34, 25, 0.88));
+  border: 1.5px solid rgba(167, 243, 208, 0.5);
+  color: #ecfdf5;
+  box-shadow: 0 10px 24px rgba(15, 42, 30, 0.3);
 }
 
 .notify-alert-distinct:hover {
-  border-color: #fde68a;
-  box-shadow: 0 14px 28px rgba(217, 119, 6, 0.34);
+  border-color: #a7f3d0;
+  box-shadow: 0 14px 28px rgba(52, 168, 122, 0.32);
 }
 
 .special-alert-label {
@@ -365,7 +365,7 @@ body {
   font-size: 0.76rem;
   font-weight: 800;
   letter-spacing: 0.01em;
-  opacity: 0.92;
+  color: #a7f3d0;
 }
 
 .special-alert-value {
@@ -373,6 +373,7 @@ body {
   font-size: 0.95rem;
   font-weight: 800;
   margin-top: 2px;
+  color: #ffffff;
 }
 
 .special-alert-tag {
@@ -381,8 +382,9 @@ body {
   padding: 4px 10px;
   border-radius: 999px;
   white-space: nowrap;
-  background: rgba(255, 255, 255, 0.12);
-  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: #d1fae5;
+  background: rgba(52, 168, 122, 0.2);
+  border: 1px solid rgba(110, 231, 183, 0.38);
 }
 
 /* أزرار موحدة بالكامل في الصفحة الخارجية */
@@ -970,7 +972,7 @@ th { color: var(--muted); font-size: 0.8rem; font-weight: 700; background: var(-
         </h1>
 
         <p class="gate-welcome-sub">
-          منصة بسيطة وسريعة لحجز وإدارة ساعات ملاعب كرة القدم من 2:00 مساءً حتى 3:00 صباحاً، اختار ميعادك بنظام 12 ساعة، أكد حجزك، وابدأ الماتش في وقتك بدون أي تعقيد.
+          منصة بسيطة وسريعة لحجز وإدارة ساعات ملاعب كرة القدم من 2:00 مساءً حتى 3:00 صباحاً، أكد حجزك، وابدأ الماتش في وقتك بدون أي تعقيد.
         </p>
 
         <div class="aboutrika-spotlight">
@@ -991,7 +993,7 @@ th { color: var(--muted); font-size: 0.8rem; font-weight: 700; background: var(-
           <button id="btnEnterAdminPill" type="button" class="pill-outline">دخول صاحب الملعب</button>
         </div>
 
-        <!-- تنبيها التواصل والإشعارات بشكل مميز ومختلف عن باقي العناصر -->
+        <!-- تنبيها التواصل والإشعارات بألوان متناسقة مع هوية ساعتي الخضراء -->
         <div class="gate-special-alerts">
           <button id="btnCopyOwnerPhone" type="button" class="special-alert-card contact-alert-distinct">
             <div>
@@ -1162,7 +1164,7 @@ th { color: var(--muted); font-size: 0.8rem; font-weight: 700; background: var(-
     <main class="container main-content">
       <!-- تنبيه السماح بقبول الإشعارات للتنبيه بكل جديد (مجاناً داخل المتصفح) -->
       <div id="pushPermissionBanner" class="inline-alert success hidden" style="margin-bottom: 14px; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;">
-        <span>اسمح بقبول إشعارات <strong>ساعتي</strong> ليصلك تنبيه بكل جديد فوراً — عند وصول حجز جديد أو تحديث الحالة — طول ما الصفحة أو المتصفح مفتوح (مجاناً).</span>
+        <span>اسمح بقبول إشعارات <strong>ساعتي</strong> ليصلك تنبيه بكل جديد فوراً — عند وصول حجز جديد، أو تأكيد/إلغاء حجزك — طول ما الصفحة أو المتصفح مفتوح (مجاناً).</span>
         <div style="display: flex; gap: 8px;">
           <button id="btnAllowPush" class="btn btn-sm btn-primary" type="button">السماح بالإشعارات</button>
           <button id="btnDismissPushBanner" class="btn btn-sm btn-ghost" type="button">لاحقاً</button>
@@ -1732,6 +1734,9 @@ th { color: var(--muted); font-size: 0.8rem; font-weight: 700; background: var(-
     let hasLoadedAdminBookingsOnce = false;
     let knownBookingIds = new Set();
 
+    let hasLoadedMyBookingsOnce = false;
+    let knownMyBookingsMap = new Map();
+
     const el = (id) => document.getElementById(id);
 
     function showPushPermissionPromptIfNeeded() {
@@ -1924,7 +1929,6 @@ th { color: var(--muted); font-size: 0.8rem; font-weight: 700; background: var(-
       return `${d}/${m}/${y}`;
     }
 
-    // تنسيق الساعة بنظام 12 ساعة (مثال: 2:00 م - 3:00 م أو 2:00 ص - 3:00 ص)
     function formatSingle12Hour(h24) {
       const mod = ((h24 % 24) + 24) % 24;
       const period = mod >= 12 ? "م" : "ص";
@@ -2001,6 +2005,8 @@ th { color: var(--muted); font-size: 0.8rem; font-weight: 700; background: var(-
       unsubAdminUsers = null;
       hasLoadedAdminBookingsOnce = false;
       knownBookingIds = new Set();
+      hasLoadedMyBookingsOnce = false;
+      knownMyBookingsMap = new Map();
       if (el("newBookingBadgeBtn")) el("newBookingBadgeBtn").classList.add("hidden");
       if (el("soundToggleBtn")) el("soundToggleBtn").classList.add("hidden");
       if (el("notifyPermBtn")) el("notifyPermBtn").classList.add("hidden");
@@ -2190,6 +2196,11 @@ th { color: var(--muted); font-size: 0.8rem; font-weight: 700; background: var(-
     }
 
     function attachUserListeners(uid) {
+      el("soundToggleBtn")?.classList.remove("hidden");
+      el("notifyPermBtn")?.classList.remove("hidden");
+      updateSoundButtonUI();
+      updateNotificationButtonUI();
+
       unsubUserDoc = onSnapshot(doc(db, "users", uid), async (snap) => {
         if (!snap.exists()) return;
         const d = snap.data();
@@ -2212,7 +2223,35 @@ th { color: var(--muted); font-size: 0.8rem; font-weight: 700; background: var(-
 
       unsubMyBookings = onSnapshot(query(collection(db, "bookings"), where("userId", "==", uid)), (snap) => {
         const list = [];
-        snap.forEach((d) => list.push(d.data()));
+        const nextMap = new Map();
+
+        snap.forEach((d) => {
+          const data = d.data();
+          list.push(data);
+          nextMap.set(data.id, data);
+        });
+
+        if (hasLoadedMyBookingsOnce) {
+          for (const [id, prev] of knownMyBookingsMap.entries()) {
+            const curr = nextMap.get(id);
+            if (!curr) {
+              const msg = `تم إلغاء أو تحرير حجز يوم ${formatDate(prev.date)} (${formatHour(prev.hour)}).`;
+              showToast(msg, "error");
+              sendBrowserNotification("ساعتي — تحديث الحجز", msg);
+              playNewBookingChime();
+            } else if (prev.status !== curr.status && curr.status !== "pending") {
+              const statusText = curr.status === "paid" ? "تم تأكيد الدفع بالكامل" : "تم تأكيد العربون";
+              const msg = `${statusText} لحجز يوم ${formatDate(curr.date)} (${formatHour(curr.hour)})!`;
+              showToast(msg, "success");
+              sendBrowserNotification("ساعتي — تأكيد الحجز", msg);
+              playNewBookingChime();
+            }
+          }
+        }
+
+        knownMyBookingsMap = nextMap;
+        hasLoadedMyBookingsOnce = true;
+
         list.sort((a, b) => (a.date !== b.date ? a.date - b.date : a.hour - b.hour));
         appState.myBookings = list;
         renderMyBookings();
