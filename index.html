@@ -134,7 +134,7 @@ body {
   filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.4));
 }
 
-/* ---------- شاشة الترحيب (أسلوب Mainframe + فيديو الماوس + أبو تريكة + 3D) ---------- */
+/* ---------- شاشة الترحيب (أسلوب Mainframe + فيديو الماوس + أبو تريكة + لاعب كورة 3D) ---------- */
 .welcome-3d-gate {
   position: relative;
   min-height: 100vh;
@@ -228,9 +228,9 @@ body {
   position: relative;
   z-index: 5;
   display: grid;
-  grid-template-columns: 1.15fr 0.85fr;
+  grid-template-columns: 1fr auto;
   align-items: center;
-  gap: 28px;
+  gap: 32px;
   margin: auto 0;
   padding: 20px 0;
 }
@@ -396,46 +396,20 @@ body {
   color: #000000;
 }
 
-.player-3d-card {
+/* لاعب كرة القدم 3D بدون مربع على الجنب التاني */
+.player-3d-stage-clean {
+  width: min(320px, 85vw);
+  height: 340px;
   justify-self: center;
-  width: min(360px, 100%);
-  padding: 18px;
-  border-radius: 22px;
-  background: rgba(0, 0, 0, 0.62);
-  border: 1px solid rgba(255, 255, 255, 0.18);
-  backdrop-filter: blur(12px);
-  text-align: center;
-}
-
-.player-3d-stage {
-  height: 290px;
-  width: 100%;
-  border-radius: 16px;
-  background: radial-gradient(circle at 50% 35%, rgba(52, 168, 122, 0.24), rgba(6, 11, 8, 0.85));
-  display: grid;
-  place-items: center;
-  overflow: hidden;
   position: relative;
+  pointer-events: none;
 }
 
-.player-3d-caption {
-  margin-top: 12px;
-  font-weight: 800;
-  font-size: 1rem;
-  color: #ffffff;
-}
-
-.player-3d-sub {
-  font-size: 0.84rem;
-  color: #b4c7be;
-}
-
-/* ---------- بانر الترحيب الداخلي (بالاسم + أبو تريكة + مشهد 3D من جوا) ---------- */
+/* ---------- بانر الترحيب الداخلي (مرحباً + اسم الشخص فقط) ---------- */
 .inside-welcome-banner {
-  display: grid;
-  grid-template-columns: 1.35fr 0.65fr;
+  display: flex;
   align-items: center;
-  gap: 16px;
+  gap: 14px;
   padding: 16px 20px;
   border-radius: var(--radius);
   background: linear-gradient(120deg, var(--surface) 0%, var(--primary-soft) 100%);
@@ -445,32 +419,10 @@ body {
   animation: motionReveal 280ms var(--ease-motion) both;
 }
 
-.inside-welcome-top {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-}
-
 .inside-welcome-title {
   font-size: clamp(1.15rem, 2.2vw, 1.5rem);
   font-weight: 800;
   color: var(--text);
-}
-
-.inside-welcome-sub {
-  font-size: 0.92rem;
-  color: var(--muted);
-  margin-top: 2px;
-}
-
-.inside-3d-mini-stage {
-  height: 118px;
-  width: 100%;
-  border-radius: 14px;
-  background: radial-gradient(circle at 50% 40%, rgba(52, 168, 122, 0.22), rgba(8, 13, 11, 0.65));
-  border: 1px solid var(--border);
-  overflow: hidden;
-  position: relative;
 }
 
 /* ---------- باقي واجهة ساعتي ---------- */
@@ -921,7 +873,7 @@ th { color: var(--muted); font-size: 0.8rem; font-weight: 700; background: var(-
 .footer-inner { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
 
 @media (max-width: 900px) {
-  .gate-grid, .inside-welcome-banner { grid-template-columns: 1fr; }
+  .gate-grid { grid-template-columns: 1fr; }
   .kpi-grid, .kpi-grid.three, .info-strip, .settings-grid { grid-template-columns: 1fr 1fr; }
 }
 
@@ -933,7 +885,7 @@ th { color: var(--muted); font-size: 0.8rem; font-weight: 700; background: var(-
   </style>
 </head>
 <body>
-  <!-- شاشة الترحيب (أسلوب Mainframe + فيديو الماوس + أبو تريكة + لاعب 3D) قبل الدخول -->
+  <!-- شاشة الترحيب (أسلوب Mainframe + فيديو الماوس + أبو تريكة + لاعب كورة 3D) قبل الدخول -->
   <section id="welcome3dScreen" class="welcome-3d-gate">
     <video
       id="mfScrubVideo"
@@ -1004,16 +956,13 @@ th { color: var(--muted); font-size: 0.8rem; font-weight: 700; background: var(-
         </div>
       </div>
 
-      <aside class="player-3d-card">
-        <div id="player3dContainer" class="player-3d-stage" aria-label="3D Star Player"></div>
-        <div class="player-3d-caption">3D Legend Striker • حرّك الماوس حول المشهد</div>
-        <div class="player-3d-sub">شخصية لاعب كرة قدم ثلاثية الأبعاد مع كورة تدور وتتفاعل مع حركتك</div>
-      </aside>
+      <!-- لاعب كرة القدم 3D بدون مربع في الجنب التاني -->
+      <div id="player3dContainer" class="player-3d-stage-clean" aria-label="3D Football Player"></div>
     </div>
 
     <div style="position: relative; z-index: 5; font-size: 0.85rem; opacity: 0.8; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px;">
       <span>ساعتي — حجز وإدارة ملاعب كرة القدم</span>
-      <span>حرك الماوس يمين وشمال لتحريك الفيديو والمشهد 3D</span>
+      <span>حرك الماوس يمين وشمال لتحريك الفيديو واللاعب 3D</span>
     </div>
   </section>
 
@@ -1061,7 +1010,7 @@ th { color: var(--muted); font-size: 0.8rem; font-weight: 700; background: var(-
           </div>
           <button id="btnLoginSubmit" class="btn btn-primary btn-full" type="submit">دخول</button>
           <button id="btnForgotPass" class="link-btn" type="button">نسيت كلمة المرور؟</button>
-          <button id="btnBackToWelcome" class="link-btn" type="button">← العودة لشاشة الترحيب (أبو تريكة و 3D)</button>
+          <button id="btnBackToWelcome" class="link-btn" type="button">← العودة لشاشة الترحيب</button>
         </form>
 
         <form id="signupForm" class="form-stack hidden">
@@ -1149,21 +1098,9 @@ th { color: var(--muted); font-size: 0.8rem; font-weight: 700; background: var(-
     <main class="container main-content">
       <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
 
-      <!-- بانر الترحيب بالاسم + أبو تريكة + مشهد 3D من جوا -->
+      <!-- بانر الترحيب: مرحباً واسم الشخص فقط -->
       <section class="inside-welcome-banner" aria-label="ترحيب داخل ساعتي">
-        <div class="inside-welcome-top">
-          <img
-            class="aboutrika-photo"
-            src="https://publish.eastleighvoice.co.ke/mugera_lock/uploads/2023/12/gettyimages-158021277-612x612-1.jpg"
-            alt="محمد أبو تريكة في الملعب"
-          />
-          <div>
-            <h2 id="insideWelcomeHeading" class="inside-welcome-title">Welcome!</h2>
-            <p class="inside-welcome-sub">أبو تريكة معاك في ساعتي: «نورت الملعب! اختار ساعتك واستمتع بالماتش.»</p>
-          </div>
-        </div>
-
-        <div id="inside3dStage" class="inside-3d-mini-stage" aria-label="3D Inside Scene"></div>
+        <h2 id="insideWelcomeHeading" class="inside-welcome-title">مرحباً!</h2>
       </section>
 
       <section id="userSection" class="hidden">
@@ -1514,7 +1451,7 @@ th { color: var(--muted); font-size: 0.8rem; font-weight: 700; background: var(-
     </div>
   </div>
 
-  <!-- تحريك فيديو الخلفية مع الماوس + مشهد 3D للاعب والكورة -->
+  <!-- تحريك فيديو الخلفية مع الماوس + لاعب كرة القدم 3D -->
   <script type="module">
     import * as THREE from "https://esm.sh/three@0.170.0";
 
@@ -1553,65 +1490,116 @@ th { color: var(--muted); font-size: 0.8rem; font-weight: 700; background: var(-
       });
     }
 
-    function createPlayerRig(withRing = true) {
+    function createFootballPlayerRig() {
       const group = new THREE.Group();
-      const jerseyMat = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.35, metalness: 0.1 });
-      const accentMat = new THREE.MeshStandardMaterial({ color: 0x10b981, roughness: 0.35 });
-      const skinMat = new THREE.MeshStandardMaterial({ color: 0xf1c27d, roughness: 0.5 });
-      const shortsMat = new THREE.MeshStandardMaterial({ color: 0x0f172a, roughness: 0.4 });
 
-      const torso = new THREE.Mesh(new THREE.CylinderGeometry(0.36, 0.32, 0.95, 24), jerseyMat);
-      torso.position.y = 1.05;
+      const jerseyMat = new THREE.MeshStandardMaterial({ color: 0x10b981, roughness: 0.35, metalness: 0.08 });
+      const stripeMat = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.3 });
+      const collarMat = new THREE.MeshStandardMaterial({ color: 0x064e3b, roughness: 0.4 });
+      const skinMat = new THREE.MeshStandardMaterial({ color: 0xf1c27d, roughness: 0.52 });
+      const hairMat = new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.65 });
+      const shortsMat = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.4 });
+      const sockMat = new THREE.MeshStandardMaterial({ color: 0x10b981, roughness: 0.45 });
+      const bootMat = new THREE.MeshStandardMaterial({ color: 0x111827, roughness: 0.3, metalness: 0.2 });
+
+      // تيشيرت كرة القدم مع خطوط جانبية وياقة
+      const torso = new THREE.Mesh(new THREE.CylinderGeometry(0.37, 0.34, 0.96, 28), jerseyMat);
+      torso.position.y = 1.12;
       group.add(torso);
 
-      const stripe = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.96, 0.68), accentMat);
-      stripe.position.y = 1.05;
-      group.add(stripe);
+      const collar = new THREE.Mesh(new THREE.TorusGeometry(0.16, 0.035, 12, 24), collarMat);
+      collar.rotation.x = Math.PI / 2;
+      collar.position.y = 1.6;
+      group.add(collar);
 
-      const head = new THREE.Mesh(new THREE.SphereGeometry(0.3, 28, 28), skinMat);
-      head.position.y = 1.85;
+      const leftSideStripe = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.94, 0.14), stripeMat);
+      leftSideStripe.position.set(-0.34, 1.12, 0.08);
+      group.add(leftSideStripe);
+
+      const rightSideStripe = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.94, 0.14), stripeMat);
+      rightSideStripe.position.set(0.34, 1.12, 0.08);
+      group.add(rightSideStripe);
+
+      // الرأس والشعر
+      const head = new THREE.Mesh(new THREE.SphereGeometry(0.29, 28, 28), skinMat);
+      head.position.y = 1.92;
       group.add(head);
 
-      const hair = new THREE.Mesh(new THREE.SphereGeometry(0.31, 24, 24, 0, Math.PI * 2, 0, Math.PI * 0.55), shortsMat);
-      hair.position.set(0, 1.89, -0.02);
+      const hair = new THREE.Mesh(new THREE.SphereGeometry(0.305, 24, 24, 0, Math.PI * 2, 0, Math.PI * 0.56), hairMat);
+      hair.position.set(0, 1.96, -0.02);
       group.add(hair);
 
-      const armGeo = new THREE.CapsuleGeometry(0.09, 0.52, 8, 16);
-      const leftArm = new THREE.Mesh(armGeo, skinMat);
-      leftArm.position.set(-0.48, 1.1, 0.08);
-      leftArm.rotation.z = -0.25;
+      // الذراعان بأكمام التيشيرت
+      const sleeveGeo = new THREE.CylinderGeometry(0.115, 0.105, 0.24, 18);
+      const forearmGeo = new THREE.CapsuleGeometry(0.082, 0.36, 8, 16);
+
+      const leftSleeve = new THREE.Mesh(sleeveGeo, jerseyMat);
+      leftSleeve.position.set(-0.43, 1.44, 0.04);
+      leftSleeve.rotation.z = -0.35;
+      group.add(leftSleeve);
+
+      const leftArm = new THREE.Mesh(forearmGeo, skinMat);
+      leftArm.position.set(-0.52, 1.12, 0.1);
+      leftArm.rotation.z = -0.22;
       group.add(leftArm);
 
-      const rightArm = new THREE.Mesh(armGeo, skinMat);
-      rightArm.position.set(0.48, 1.1, -0.08);
-      rightArm.rotation.z = 0.25;
+      const rightSleeve = new THREE.Mesh(sleeveGeo, jerseyMat);
+      rightSleeve.position.set(0.43, 1.44, -0.04);
+      rightSleeve.rotation.z = 0.35;
+      group.add(rightSleeve);
+
+      const rightArm = new THREE.Mesh(forearmGeo, skinMat);
+      rightArm.position.set(0.52, 1.12, -0.08);
+      rightArm.rotation.z = 0.22;
       group.add(rightArm);
 
-      const legGeo = new THREE.CapsuleGeometry(0.11, 0.55, 8, 16);
-      const leftLeg = new THREE.Mesh(legGeo, shortsMat);
-      leftLeg.position.set(-0.18, 0.32, 0.06);
+      // شورت كرة القدم
+      const shorts = new THREE.Mesh(new THREE.CylinderGeometry(0.35, 0.38, 0.34, 24), shortsMat);
+      shorts.position.y = 0.52;
+      group.add(shorts);
+
+      // الساقان + الجوارب الطويلة + أحذية الكورة
+      const legGeo = new THREE.CapsuleGeometry(0.095, 0.52, 8, 16);
+      const sockGeo = new THREE.CylinderGeometry(0.092, 0.082, 0.32, 18);
+      const bootGeo = new THREE.BoxGeometry(0.16, 0.11, 0.32);
+
+      const leftLeg = new THREE.Mesh(legGeo, skinMat);
+      leftLeg.position.set(-0.17, 0.24, 0.08);
       group.add(leftLeg);
 
-      const rightLeg = new THREE.Mesh(legGeo, shortsMat);
-      rightLeg.position.set(0.18, 0.32, -0.06);
+      const leftSock = new THREE.Mesh(sockGeo, sockMat);
+      leftSock.position.set(-0.17, 0.04, 0.09);
+      group.add(leftSock);
+
+      const leftBoot = new THREE.Mesh(bootGeo, bootMat);
+      leftBoot.position.set(-0.17, -0.14, 0.14);
+      group.add(leftBoot);
+
+      const rightLeg = new THREE.Mesh(legGeo, skinMat);
+      rightLeg.position.set(0.17, 0.24, -0.04);
       group.add(rightLeg);
 
+      const rightSock = new THREE.Mesh(sockGeo, sockMat);
+      rightSock.position.set(0.17, 0.04, -0.03);
+      group.add(rightSock);
+
+      const rightBoot = new THREE.Mesh(bootGeo, bootMat);
+      rightBoot.position.set(0.17, -0.14, 0.02);
+      group.add(rightBoot);
+
+      // كورة القدم
       const ballMesh = new THREE.Mesh(
         new THREE.IcosahedronGeometry(0.24, 1),
-        new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.25 })
+        new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.22 })
       );
-      ballMesh.position.set(0.42, 0.22, 0.65);
+      ballMesh.position.set(0.38, 0.04, 0.68);
       group.add(ballMesh);
 
-      if (withRing) {
-        const ringFloor = new THREE.Mesh(
-          new THREE.RingGeometry(0.6, 1.35, 36),
-          new THREE.MeshBasicMaterial({ color: 0x34d399, side: THREE.DoubleSide, transparent: true, opacity: 0.22 })
-        );
-        ringFloor.rotation.x = -Math.PI / 2;
-        ringFloor.position.y = -0.15;
-        group.add(ringFloor);
-      }
+      const ballPatches = new THREE.Mesh(
+        new THREE.IcosahedronGeometry(0.244, 1),
+        new THREE.MeshStandardMaterial({ color: 0x0f172a, roughness: 0.4, wireframe: true })
+      );
+      ballMesh.add(ballPatches);
 
       return { group, ballMesh };
     }
@@ -1623,48 +1611,27 @@ th { color: var(--muted); font-size: 0.8rem; font-weight: 700; background: var(-
       mouseY = (e.clientY / window.innerHeight) * 2 - 1;
     }, { passive: true });
 
-    const stages = [];
-
+    let playerStage = null;
     const stageBox = document.getElementById("player3dContainer");
     if (stageBox) {
       const scene = new THREE.Scene();
-      const camera = new THREE.PerspectiveCamera(42, stageBox.clientWidth / stageBox.clientHeight, 0.1, 100);
-      camera.position.set(0, 1.35, 4.4);
-      const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
-      renderer.setSize(stageBox.clientWidth, stageBox.clientHeight);
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-      stageBox.appendChild(renderer.domElement);
-
-      scene.add(new THREE.HemisphereLight(0xa7f3d0, 0x052e16, 1.6));
-      const dirLight = new THREE.DirectionalLight(0xffffff, 2.2);
-      dirLight.position.set(3, 5, 4);
-      scene.add(dirLight);
-
-      const rig = createPlayerRig(true);
-      scene.add(rig.group);
-      stages.push({ el: stageBox, scene, camera, renderer, rig, isMini: false });
-    }
-
-    const insideStageBox = document.getElementById("inside3dStage");
-    if (insideStageBox) {
-      const scene = new THREE.Scene();
-      const w = Math.max(insideStageBox.clientWidth, 240);
-      const h = Math.max(insideStageBox.clientHeight, 118);
+      const w = Math.max(stageBox.clientWidth, 260);
+      const h = Math.max(stageBox.clientHeight, 300);
       const camera = new THREE.PerspectiveCamera(42, w / h, 0.1, 100);
-      camera.position.set(0, 1.25, 4.8);
+      camera.position.set(0, 1.15, 4.7);
       const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
       renderer.setSize(w, h);
       renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-      insideStageBox.appendChild(renderer.domElement);
+      stageBox.appendChild(renderer.domElement);
 
       scene.add(new THREE.HemisphereLight(0xa7f3d0, 0x052e16, 1.7));
-      const dirLight = new THREE.DirectionalLight(0xffffff, 2.1);
-      dirLight.position.set(2, 4, 4);
+      const dirLight = new THREE.DirectionalLight(0xffffff, 2.3);
+      dirLight.position.set(3, 5, 4);
       scene.add(dirLight);
 
-      const rig = createPlayerRig(false);
+      const rig = createFootballPlayerRig();
       scene.add(rig.group);
-      stages.push({ el: insideStageBox, scene, camera, renderer, rig, isMini: true });
+      playerStage = { el: stageBox, scene, camera, renderer, rig };
     }
 
     const bgCanvas = document.getElementById("threeBgCanvas");
@@ -1692,13 +1659,11 @@ th { color: var(--muted); font-size: 0.8rem; font-weight: 700; background: var(-
     }
 
     window.addEventListener("resize", () => {
-      stages.forEach((st) => {
-        if (st.el.clientWidth > 0 && st.el.clientHeight > 0) {
-          st.camera.aspect = st.el.clientWidth / st.el.clientHeight;
-          st.camera.updateProjectionMatrix();
-          st.renderer.setSize(st.el.clientWidth, st.el.clientHeight);
-        }
-      });
+      if (playerStage && playerStage.el.clientWidth > 0 && playerStage.el.clientHeight > 0) {
+        playerStage.camera.aspect = playerStage.el.clientWidth / playerStage.el.clientHeight;
+        playerStage.camera.updateProjectionMatrix();
+        playerStage.renderer.setSize(playerStage.el.clientWidth, playerStage.el.clientHeight);
+      }
       if (bgRenderer && bgCam) {
         bgCam.aspect = window.innerWidth / window.innerHeight;
         bgCam.updateProjectionMatrix();
@@ -1711,15 +1676,15 @@ th { color: var(--muted); font-size: 0.8rem; font-weight: 700; background: var(-
       requestAnimationFrame(animate);
       const t = clock.getElapsedTime();
 
-      stages.forEach((st) => {
-        st.rig.group.rotation.y += (mouseX * 0.95 - st.rig.group.rotation.y) * 0.06;
-        st.rig.group.rotation.x += (-mouseY * 0.25 - st.rig.group.rotation.x) * 0.06;
-        st.rig.group.position.y = Math.sin(t * 2.2) * (st.isMini ? 0.04 : 0.07);
-        st.rig.ballMesh.rotation.x = t * 2.6;
-        st.rig.ballMesh.rotation.y = t * 3.1;
-        st.rig.ballMesh.position.y = 0.22 + Math.abs(Math.sin(t * 3.4)) * 0.22;
-        st.renderer.render(st.scene, st.camera);
-      });
+      if (playerStage) {
+        playerStage.rig.group.rotation.y += (mouseX * 0.9 - playerStage.rig.group.rotation.y) * 0.06;
+        playerStage.rig.group.rotation.x += (-mouseY * 0.22 - playerStage.rig.group.rotation.x) * 0.06;
+        playerStage.rig.group.position.y = Math.sin(t * 2.2) * 0.06;
+        playerStage.rig.ballMesh.rotation.x = t * 2.6;
+        playerStage.rig.ballMesh.rotation.y = t * 3.1;
+        playerStage.rig.ballMesh.position.y = 0.04 + Math.abs(Math.sin(t * 3.4)) * 0.2;
+        playerStage.renderer.render(playerStage.scene, playerStage.camera);
+      }
 
       if (bgRenderer && bgScene && bgCam) {
         floatingBalls.forEach((fb, idx) => {
@@ -2279,7 +2244,7 @@ th { color: var(--muted); font-size: 0.8rem; font-weight: 700; background: var(-
           cancelCount: Number(d.cancelCount) || 0
         };
         el("userBadgeName").textContent = appState.currentUser.name;
-        el("insideWelcomeHeading").textContent = `Welcome, ${appState.currentUser.name}!`;
+        el("insideWelcomeHeading").textContent = `مرحباً، ${appState.currentUser.name}!`;
         renderUserProfile();
       }, () => {});
 
@@ -2895,7 +2860,7 @@ th { color: var(--muted); font-size: 0.8rem; font-weight: 700; background: var(-
       el("welcome3dScreen").classList.add("hidden");
       el("authScreen").classList.add("hidden");
       el("appShell").classList.remove("hidden");
-      el("insideWelcomeHeading").textContent = `Welcome, ${appState.currentUser.name}!`;
+      el("insideWelcomeHeading").textContent = `مرحباً، ${appState.currentUser.name}!`;
 
       el("userSection").classList.toggle("hidden", !isUser);
       el("userNav").classList.toggle("hidden", !isUser);
@@ -2975,6 +2940,7 @@ th { color: var(--muted); font-size: 0.8rem; font-weight: 700; background: var(-
       el("signupForm").addEventListener("submit", handleSelfSignup);
 
       el("btnLogout").addEventListener("click", async () => {
+        welcomeDismissed = false;
         cleanupPrivateListeners();
         try { await signOut(auth); } catch {}
       });
