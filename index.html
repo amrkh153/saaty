@@ -379,7 +379,6 @@ body {
   color: #ffffff;
 }
 
-/* شخصية أبو تريكة الكرتونية 3D كبيرة وواضحة في واجهة الموقع بدون إطار */
 .player-3d-stage-clean {
   width: min(440px, 94vw);
   min-height: 500px;
@@ -410,7 +409,6 @@ body {
   will-change: transform;
 }
 
-/* ---------- بانر الترحيب الداخلي (مرحباً + اسم الشخص فقط) ---------- */
 .inside-welcome-banner {
   display: flex;
   align-items: center;
@@ -430,7 +428,6 @@ body {
   color: var(--text);
 }
 
-/* ---------- باقي واجهة ساعتي ---------- */
 .auth-screen {
   min-height: 100vh;
   display: grid;
@@ -1278,6 +1275,7 @@ th { color: var(--muted); font-size: 0.8rem; font-weight: 700; background: var(-
               <div class="card">
                 <h3>بيانات الدفع والتحويل</h3>
                 <p class="muted" style="margin-top: 4px;">بتثبت على كل الأجهزة وتظهر للاعبين المسجلين عند التحويل</p>
+                <div id="paymentAlert" class="inline-alert hidden" style="margin-top: 12px;" role="status" aria-live="polite"></div>
                 <form id="paymentSettingsForm" class="form-stack" style="margin-top: 12px;">
                   <div class="field">
                     <label for="settingWalletNumber">رقم فودافون كاش الخاص بالملعب</label>
@@ -1287,7 +1285,7 @@ th { color: var(--muted); font-size: 0.8rem; font-weight: 700; background: var(-
                     <label for="settingInstapayHandle">حساب إنستاباي الخاص بالملعب</label>
                     <input id="settingInstapayHandle" type="text" dir="ltr" placeholder="saaty@instapay" />
                   </div>
-                  <button class="btn btn-primary" type="submit">حفظ بيانات التحويل</button>
+                  <button id="btnSavePaymentSettings" class="btn btn-primary" type="submit">حفظ بيانات التحويل</button>
                 </form>
               </div>
             </div>
@@ -1515,21 +1513,25 @@ th { color: var(--muted); font-size: 0.8rem; font-weight: 700; background: var(-
     let bgRenderer = null;
     const floatingBalls = [];
     if (bgCanvas) {
-      bgScene = new THREE.Scene();
-      bgCam = new THREE.PerspectiveCamera(50, window.innerWidth / window.innerHeight, 0.1, 100);
-      bgCam.position.set(0, 1.2, 6);
-      bgRenderer = new THREE.WebGLRenderer({ canvas: bgCanvas, alpha: true, antialias: true });
-      bgRenderer.setSize(window.innerWidth, window.innerHeight);
-      bgRenderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-      bgScene.add(new THREE.AmbientLight(0x6ee7b7, 0.7));
-      for (let i = 0; i < 6; i++) {
-        const m = new THREE.Mesh(
-          new THREE.IcosahedronGeometry(0.22 + (i % 3) * 0.08, 1),
-          new THREE.MeshStandardMaterial({ color: 0x34d399, wireframe: true, transparent: true, opacity: 0.24 })
-        );
-        m.position.set((i - 2.5) * 1.4, ((i % 2) - 0.5) * 1.6, -2 - (i % 3));
-        bgScene.add(m);
-        floatingBalls.push(m);
+      try {
+        bgScene = new THREE.Scene();
+        bgCam = new THREE.PerspectiveCamera(50, window.innerWidth / window.innerHeight, 0.1, 100);
+        bgCam.position.set(0, 1.2, 6);
+        bgRenderer = new THREE.WebGLRenderer({ canvas: bgCanvas, alpha: true, antialias: true });
+        bgRenderer.setSize(window.innerWidth, window.innerHeight);
+        bgRenderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+        bgScene.add(new THREE.AmbientLight(0x6ee7b7, 0.7));
+        for (let i = 0; i < 6; i++) {
+          const m = new THREE.Mesh(
+            new THREE.IcosahedronGeometry(0.22 + (i % 3) * 0.08, 1),
+            new THREE.MeshStandardMaterial({ color: 0x34d399, wireframe: true, transparent: true, opacity: 0.24 })
+          );
+          m.position.set((i - 2.5) * 1.4, ((i % 2) - 0.5) * 1.6, -2 - (i % 3));
+          bgScene.add(m);
+          floatingBalls.push(m);
+        }
+      } catch (_) {
+        bgRenderer = null;
       }
     }
 
@@ -1857,6 +1859,7 @@ th { color: var(--muted); font-size: 0.8rem; font-weight: 700; background: var(-
     let toastTimer = null;
     function showToast(msg, type = "success") {
       const t = el("toast");
+      if (!t) return;
       t.textContent = msg;
       t.className = `toast ${type}`;
       clearTimeout(toastTimer);
@@ -1865,12 +1868,14 @@ th { color: var(--muted); font-size: 0.8rem; font-weight: 700; background: var(-
 
     function showInlineAlert(id, msg, isSuccess = false) {
       const box = el(id);
+      if (!box) return;
       box.textContent = msg;
       box.className = isSuccess ? "inline-alert success" : "inline-alert";
     }
 
     function hideInlineAlert(id) {
-      el(id).classList.add("hidden");
+      const box = el(id);
+      if (box) box.classList.add("hidden");
     }
 
     function methodLabel(m) {
@@ -2398,8 +2403,8 @@ th { color: var(--muted); font-size: 0.8rem; font-weight: 700; background: var(-
     }
 
     function attachAdminListeners() {
-      el("soundToggleBtn").classList.remove("hidden");
-      el("notifyPermBtn").classList.remove("hidden");
+      el("soundToggleBtn")?.classList.remove("hidden");
+      el("notifyPermBtn")?.classList.remove("hidden");
       updateSoundButtonUI();
       updateNotificationButtonUI();
 
@@ -2655,21 +2660,50 @@ th { color: var(--muted); font-size: 0.8rem; font-weight: 700; background: var(-
     };
 
     function renderAdminSettings() {
-      el("toggleSelfSignup").checked = Boolean(appState.settings.allowSelfSignup);
-      el("toggleAutoBlock").checked = Boolean(appState.settings.autoBlockOnCancels);
-      el("settingWalletNumber").value = appState.payment.walletNumber || "";
-      el("settingInstapayHandle").value = appState.payment.instapayHandle || "";
+      if (el("toggleSelfSignup")) el("toggleSelfSignup").checked = Boolean(appState.settings.allowSelfSignup);
+      if (el("toggleAutoBlock")) el("toggleAutoBlock").checked = Boolean(appState.settings.autoBlockOnCancels);
+      if (el("settingWalletNumber") && document.activeElement !== el("settingWalletNumber")) {
+        el("settingWalletNumber").value = appState.payment.walletNumber || "";
+      }
+      if (el("settingInstapayHandle") && document.activeElement !== el("settingInstapayHandle")) {
+        el("settingInstapayHandle").value = appState.payment.instapayHandle || "";
+      }
     }
 
     async function handleSavePaymentSettings(e) {
       e.preventDefault();
-      const walletNumber = el("settingWalletNumber").value.trim();
-      const instapayHandle = el("settingInstapayHandle").value.trim();
+      hideInlineAlert("paymentAlert");
+
+      const walletNumber = (el("settingWalletNumber")?.value || "").trim();
+      const instapayHandle = (el("settingInstapayHandle")?.value || "").trim();
+
       if (walletNumber && !isValidPhone(walletNumber)) {
-        return showToast("يرجى إدخال رقم فودافون كاش صحيح أو تركه فارغاً.", "error");
+        const msg = "حدث خطأ: يرجى إدخال رقم فودافون كاش مصري صحيح (11 رقم يبدأ بـ 010/011/012/015) أو تركه فارغاً.";
+        showInlineAlert("paymentAlert", msg, false);
+        showToast(msg, "error");
+        return;
       }
-      await setDoc(doc(db, "config", "payment"), { walletNumber, instapayHandle }, { merge: true });
-      showToast("تم حفظ بيانات الدفع والتحويل.");
+
+      const saveBtn = el("btnSavePaymentSettings");
+      if (saveBtn) saveBtn.disabled = true;
+
+      try {
+        await setDoc(doc(db, "config", "payment"), { walletNumber, instapayHandle }, { merge: true });
+        appState.payment = { walletNumber, instapayHandle };
+        renderWelcomeOwnerPhone();
+        if (!el("bookingModal")?.classList.contains("hidden")) {
+          updateTransferDestinationBox();
+        }
+        const okMsg = "تم تحديث البيانات وحفظها بنجاح.";
+        showInlineAlert("paymentAlert", okMsg, true);
+        showToast(okMsg, "success");
+      } catch (err) {
+        const errMsg = `حدث خطأ أثناء تحديث البيانات: ${friendlyError(err)}`;
+        showInlineAlert("paymentAlert", errMsg, false);
+        showToast(errMsg, "error");
+      } finally {
+        if (saveBtn) saveBtn.disabled = false;
+      }
     }
 
     function switchUserTab(tab) {
@@ -2687,7 +2721,10 @@ th { color: var(--muted); font-size: 0.8rem; font-weight: 700; background: var(-
       el("adminTabDayReport").classList.toggle("hidden", tab !== "dayReport");
       el("adminTabUsers").classList.toggle("hidden", tab !== "users");
       el("adminTabSettings").classList.toggle("hidden", tab !== "settings");
-      if (tab === "settings") renderAdminSettings();
+      if (tab === "settings") {
+        hideInlineAlert("paymentAlert");
+        renderAdminSettings();
+      }
     }
 
     function renderApp() {
@@ -2749,15 +2786,15 @@ th { color: var(--muted); font-size: 0.8rem; font-weight: 700; background: var(-
       document.querySelectorAll("[data-gate-open]").forEach((btn) => {
         btn.addEventListener("click", () => enterAuthFromWelcome(btn.dataset.gateOpen));
       });
-      el("btnEnterLoginPill").addEventListener("click", () => enterAuthFromWelcome("login"));
-      el("btnEnterSignupPill").addEventListener("click", () => enterAuthFromWelcome("signup"));
-      el("btnEnterAdminPill").addEventListener("click", () => enterAuthFromWelcome("login"));
-      el("btnBackToWelcome").addEventListener("click", () => {
+      el("btnEnterLoginPill")?.addEventListener("click", () => enterAuthFromWelcome("login"));
+      el("btnEnterSignupPill")?.addEventListener("click", () => enterAuthFromWelcome("signup"));
+      el("btnEnterAdminPill")?.addEventListener("click", () => enterAuthFromWelcome("login"));
+      el("btnBackToWelcome")?.addEventListener("click", () => {
         welcomeDismissed = false;
         renderApp();
       });
 
-      el("btnCopyOwnerPhone").addEventListener("click", async () => {
+      el("btnCopyOwnerPhone")?.addEventListener("click", async () => {
         const phone = appState.payment.walletNumber;
         if (!phone) return;
         try {
@@ -2769,20 +2806,20 @@ th { color: var(--muted); font-size: 0.8rem; font-weight: 700; background: var(-
         } catch (_) {}
       });
 
-      el("themeToggleBtn").addEventListener("click", () => {
+      el("themeToggleBtn")?.addEventListener("click", () => {
         const current = document.documentElement.getAttribute("data-theme") === "light" ? "light" : "dark";
         applySaatyTheme(current === "dark" ? "light" : "dark");
       });
 
-      el("notifyPermBtn").addEventListener("click", requestBrowserNotificationPermission);
-      el("soundToggleBtn").addEventListener("click", () => {
+      el("notifyPermBtn")?.addEventListener("click", requestBrowserNotificationPermission);
+      el("soundToggleBtn")?.addEventListener("click", () => {
         const next = !isSoundEnabled();
         localStorage.setItem(SOUND_KEY, next ? "on" : "off");
         updateSoundButtonUI();
         if (next) playNewBookingChime();
       });
 
-      el("newBookingBadgeBtn").addEventListener("click", () => {
+      el("newBookingBadgeBtn")?.addEventListener("click", () => {
         switchAdminTab("allBookings");
         document.querySelectorAll("[data-filter]").forEach((b) => b.classList.toggle("active", b.dataset.filter === "pending"));
         adminFilter = "pending";
@@ -2790,16 +2827,16 @@ th { color: var(--muted); font-size: 0.8rem; font-weight: 700; background: var(-
       });
 
       const tomorrow = dateIntToInput(todayDateInt(1));
-      el("userDateInput").value = tomorrow;
-      el("adminDateInput").value = tomorrow;
+      if (el("userDateInput")) el("userDateInput").value = tomorrow;
+      if (el("adminDateInput")) el("adminDateInput").value = tomorrow;
 
-      el("tabLogin").addEventListener("click", () => switchAuthTab("login"));
-      el("tabSignup").addEventListener("click", () => switchAuthTab("signup"));
-      el("loginForm").addEventListener("submit", handleLogin);
-      el("btnForgotPass").addEventListener("click", handleForgotPassword);
-      el("signupForm").addEventListener("submit", handleSelfSignup);
+      el("tabLogin")?.addEventListener("click", () => switchAuthTab("login"));
+      el("tabSignup")?.addEventListener("click", () => switchAuthTab("signup"));
+      el("loginForm")?.addEventListener("submit", handleLogin);
+      el("btnForgotPass")?.addEventListener("click", handleForgotPassword);
+      el("signupForm")?.addEventListener("submit", handleSelfSignup);
 
-      el("btnLogout").addEventListener("click", async () => {
+      el("btnLogout")?.addEventListener("click", async () => {
         welcomeDismissed = false;
         cleanupPrivateListeners();
         try { await signOut(auth); } catch {}
@@ -2808,7 +2845,7 @@ th { color: var(--muted); font-size: 0.8rem; font-weight: 700; background: var(-
       document.querySelectorAll("[data-user-tab]").forEach((btn) => btn.addEventListener("click", () => switchUserTab(btn.dataset.userTab)));
       document.querySelectorAll("[data-admin-tab]").forEach((btn) => btn.addEventListener("click", () => switchAdminTab(btn.dataset.adminTab)));
 
-      el("userDateInput").addEventListener("change", () => {
+      el("userDateInput")?.addEventListener("change", () => {
         document.querySelectorAll("[data-offset]").forEach((b) => b.classList.remove("active"));
         subscribeUserDateSlots();
       });
@@ -2824,15 +2861,15 @@ th { color: var(--muted); font-size: 0.8rem; font-weight: 700; background: var(-
 
       document.querySelectorAll('input[name="payPlan"]').forEach((r) => r.addEventListener("change", updateCheckoutButton));
       document.querySelectorAll(".method-tab").forEach((btn) => btn.addEventListener("click", () => setPaymentMethod(btn.dataset.method)));
-      el("paymentForm").addEventListener("submit", handlePaymentSubmit);
-      el("btnCancelModal").addEventListener("click", () => el("bookingModal").classList.add("hidden"));
-      el("btnCancelModal2").addEventListener("click", () => el("bookingModal").classList.add("hidden"));
+      el("paymentForm")?.addEventListener("submit", handlePaymentSubmit);
+      el("btnCancelModal")?.addEventListener("click", () => el("bookingModal").classList.add("hidden"));
+      el("btnCancelModal2")?.addEventListener("click", () => el("bookingModal").classList.add("hidden"));
 
-      el("cardNumber").addEventListener("input", (e) => {
+      el("cardNumber")?.addEventListener("input", (e) => {
         const digits = e.target.value.replace(/\D/g, "").slice(0, 16);
         e.target.value = digits.replace(/(.{4})/g, "$1 ").trim();
       });
-      el("cardExpiry").addEventListener("input", (e) => {
+      el("cardExpiry")?.addEventListener("input", (e) => {
         const digits = e.target.value.replace(/\D/g, "").slice(0, 4);
         e.target.value = digits.length > 2 ? `${digits.slice(0, 2)}/${digits.slice(2)}` : digits;
       });
@@ -2846,42 +2883,50 @@ th { color: var(--muted); font-size: 0.8rem; font-weight: 700; background: var(-
         });
       });
 
-      el("adminSearchInput").addEventListener("input", renderAdminBookingsTable);
-      el("adminDateInput").addEventListener("change", renderAdminDayReport);
+      el("adminSearchInput")?.addEventListener("input", renderAdminBookingsTable);
+      el("adminDateInput")?.addEventListener("change", renderAdminDayReport);
 
-      el("changePassForm").addEventListener("submit", (e) => {
+      el("changePassForm")?.addEventListener("submit", (e) => {
         e.preventDefault();
         handleOwnPasswordChange(el("oldPassInput").value, el("newPassInput").value, el("confirmNewPassInput").value, el("changePassForm"));
       });
 
-      el("btnOpenCreateUser").addEventListener("click", () => {
+      el("btnOpenCreateUser")?.addEventListener("click", () => {
         hideInlineAlert("createUserAlert");
         el("createUserForm").reset();
         el("createUserModal").classList.remove("hidden");
       });
-      el("btnCloseCreateUser").addEventListener("click", () => el("createUserModal").classList.add("hidden"));
-      el("btnCancelCreateUser").addEventListener("click", () => el("createUserModal").classList.add("hidden"));
-      el("createUserForm").addEventListener("submit", handleAdminCreateUser);
+      el("btnCloseCreateUser")?.addEventListener("click", () => el("createUserModal").classList.add("hidden"));
+      el("btnCancelCreateUser")?.addEventListener("click", () => el("createUserModal").classList.add("hidden"));
+      el("createUserForm")?.addEventListener("submit", handleAdminCreateUser);
 
-      el("toggleSelfSignup").addEventListener("change", async (e) => {
-        await setDoc(doc(db, "config", "settings"), { allowSelfSignup: e.target.checked, autoBlockOnCancels: el("toggleAutoBlock").checked }, { merge: true });
-        showToast("تم تحديث إعدادات التسجيل.");
+      el("toggleSelfSignup")?.addEventListener("change", async (e) => {
+        try {
+          await setDoc(doc(db, "config", "settings"), { allowSelfSignup: e.target.checked, autoBlockOnCancels: el("toggleAutoBlock").checked }, { merge: true });
+          showToast("تم تحديث البيانات بنجاح.");
+        } catch (err) {
+          showToast(`حدث خطأ أثناء تحديث البيانات: ${friendlyError(err)}`, "error");
+        }
       });
 
-      el("toggleAutoBlock").addEventListener("change", async (e) => {
-        await setDoc(doc(db, "config", "settings"), { allowSelfSignup: el("toggleSelfSignup").checked, autoBlockOnCancels: e.target.checked }, { merge: true });
-        showToast("تم تحديث إعدادات الحظر التلقائي.");
+      el("toggleAutoBlock")?.addEventListener("change", async (e) => {
+        try {
+          await setDoc(doc(db, "config", "settings"), { allowSelfSignup: el("toggleSelfSignup").checked, autoBlockOnCancels: e.target.checked }, { merge: true });
+          showToast("تم تحديث البيانات بنجاح.");
+        } catch (err) {
+          showToast(`حدث خطأ أثناء تحديث البيانات: ${friendlyError(err)}`, "error");
+        }
       });
 
-      el("paymentSettingsForm").addEventListener("submit", handleSavePaymentSettings);
+      el("paymentSettingsForm")?.addEventListener("submit", handleSavePaymentSettings);
 
-      el("adminChangePassForm").addEventListener("submit", (e) => {
+      el("adminChangePassForm")?.addEventListener("submit", (e) => {
         e.preventDefault();
         handleOwnPasswordChange(el("adminOldPass").value, el("adminNewPass").value, el("adminNewPass2").value, el("adminChangePassForm"));
       });
 
-      el("btnCancelConfirm").addEventListener("click", () => { el("confirmModal").classList.add("hidden"); confirmCallback = null; });
-      el("btnConfirmAction").addEventListener("click", () => {
+      el("btnCancelConfirm")?.addEventListener("click", () => { el("confirmModal").classList.add("hidden"); confirmCallback = null; });
+      el("btnConfirmAction")?.addEventListener("click", () => {
         const cb = confirmCallback;
         el("confirmModal").classList.add("hidden");
         confirmCallback = null;
