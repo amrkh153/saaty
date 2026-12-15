@@ -306,7 +306,7 @@ body {
 .gate-pills {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: 10px;
   opacity: 1;
   transform: translateY(0);
 }
@@ -315,68 +315,44 @@ body {
   margin-top: 14px;
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 10px;
   flex-wrap: wrap;
 }
 
-.pill-light {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  background: #34a87a;
-  color: #07130d;
-  border: 1px solid rgba(167, 243, 208, 0.35);
-  border-radius: 9999px;
-  font-size: 14px;
-  padding: 8px 20px;
-  white-space: nowrap;
-  cursor: pointer;
-  font-family: inherit;
-  font-weight: 800;
-  transition: background-color 200ms, color 200ms, transform 180ms;
-}
-
-@media (min-width: 640px) {
-  .pill-light {
-    font-size: 15px;
-    padding: 9px 22px;
-  }
-}
-
-.pill-light:hover {
-  background: #258760;
-  color: #ffffff;
-  transform: translateY(-1px);
-}
-
+/* أزرار موحدة بالكامل في الصفحة الخارجية */
+.pill-light,
 .pill-outline {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   color: #eef6f2;
-  background: rgba(18, 27, 23, 0.65);
-  border: 1px solid rgba(110, 231, 183, 0.45);
+  background: rgba(18, 27, 23, 0.72);
+  border: 1px solid rgba(110, 231, 183, 0.42);
   border-radius: 9999px;
   font-size: 14px;
-  padding: 8px 18px;
+  padding: 8px 20px;
   white-space: nowrap;
   gap: 8px;
   cursor: pointer;
   font-family: inherit;
-  transition: background-color 200ms, color 200ms;
+  font-weight: 700;
+  transition: background-color 200ms, color 200ms, border-color 200ms, transform 180ms;
 }
 
 @media (min-width: 640px) {
+  .pill-light,
   .pill-outline {
     font-size: 15px;
-    padding: 9px 20px;
-    gap: 10px;
+    padding: 9px 22px;
   }
 }
 
+.pill-light:hover,
 .pill-outline:hover {
   background: #1f7a5c;
+  border-color: #6ee7b7;
   color: #ffffff;
+  transform: translateY(-1px);
 }
 
 .player-3d-stage-clean {
@@ -943,14 +919,17 @@ th { color: var(--muted); font-size: 0.8rem; font-weight: 700; background: var(-
         </div>
 
         <div id="gatePillsBox" class="gate-pills visible">
-          <button id="btnEnterLoginPill" type="button" class="pill-light">دخول اللاعبين</button>
-          <button id="btnEnterSignupPill" type="button" class="pill-light">إنشاء حساب جديد</button>
+          <button id="btnEnterLoginPill" type="button" class="pill-outline">دخول اللاعبين</button>
+          <button id="btnEnterSignupPill" type="button" class="pill-outline">إنشاء حساب جديد</button>
           <button id="btnEnterAdminPill" type="button" class="pill-outline">دخول صاحب الملعب</button>
         </div>
 
         <div class="gate-contact-slot">
           <button id="btnCopyOwnerPhone" type="button" class="pill-outline">
             <span id="copyPhoneLabel">تواصل معنا: <strong dir="ltr" id="welcomeOwnerPhoneText">لم يُضف بعد</strong></span>
+          </button>
+          <button id="btnGateNotifyAlert" type="button" class="pill-outline">
+            <span>تنبيه الإشعارات: فعّلها ليصلك كل جديد</span>
           </button>
         </div>
       </div>
@@ -1102,6 +1081,15 @@ th { color: var(--muted); font-size: 0.8rem; font-weight: 700; background: var(-
     </header>
 
     <main class="container main-content">
+      <!-- تنبيه السماح بقبول الإشعارات للتنبيه بكل جديد -->
+      <div id="pushPermissionBanner" class="inline-alert success hidden" style="margin-bottom: 14px; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;">
+        <span>اسمح بقبول إشعارات <strong>ساعتي</strong> ليصلك تنبيه بكل جديد فوراً — عند تأكيد أو إلغاء ساعتك، أو عند وصول حجز جديد — حتى لو الموقع مقفول.</span>
+        <div style="display: flex; gap: 8px;">
+          <button id="btnAllowPush" class="btn btn-sm btn-primary" type="button">السماح بالإشعارات</button>
+          <button id="btnDismissPushBanner" class="btn btn-sm btn-ghost" type="button">لاحقاً</button>
+        </div>
+      </div>
+
       <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
 
       <!-- بانر الترحيب: مرحباً واسم الشخص فقط -->
@@ -1599,8 +1587,14 @@ th { color: var(--muted); font-size: 0.8rem; font-weight: 700; background: var(-
       where,
       onSnapshot,
       runTransaction,
-      writeBatch
+      writeBatch,
+      arrayUnion
     } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-firestore.js";
+    import {
+      getMessaging,
+      getToken,
+      onMessage
+    } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-messaging.js";
 
     const firebaseConfig = {
       apiKey: "AIzaSyANggMBgJtkiAH03GH9hbn9zHZEJkijoAI",
@@ -1611,6 +1605,7 @@ th { color: var(--muted); font-size: 0.8rem; font-weight: 700; background: var(-
       appId: "1:139590698353:web:36e1e73b38203653a7a2d0"
     };
 
+    const VAPID_KEY = "BGbxhzSUF-FCjOsMLkwoxoTqOAYn6u4EEr-dLj6KzqI2VLFrhta4RQaVL31cm_MSrZL-8vJbGBDIE62zyHm8BQpbc";
     const OWNER_UID = "OYfmilRWKmfXbwYa24TiHAJj9jz2";
     const OPEN_HOUR = 16;
     const CLOSE_HOUR = 24;
@@ -1625,6 +1620,8 @@ th { color: var(--muted); font-size: 0.8rem; font-weight: 700; background: var(-
     const auth = getAuth(app);
     const db = getFirestore(app);
     let secondaryAuth = null;
+    let messagingInstance = null;
+    let foregroundUnsub = null;
 
     function getSecondaryAuth() {
       if (!secondaryAuth) {
@@ -1666,6 +1663,67 @@ th { color: var(--muted); font-size: 0.8rem; font-weight: 700; background: var(-
 
     const el = (id) => document.getElementById(id);
 
+    function getMessagingSafe() {
+      if (!("Notification" in window) || !("serviceWorker" in navigator)) return null;
+      if (!messagingInstance) {
+        try {
+          messagingInstance = getMessaging(app);
+        } catch (_) {
+          return null;
+        }
+      }
+      return messagingInstance;
+    }
+
+    async function setupPushNotificationsForCurrentUser() {
+      const messaging = getMessagingSafe();
+      if (!messaging || Notification.permission !== "granted") return;
+
+      try {
+        const swReg = await navigator.serviceWorker.register("./firebase-messaging-sw.js");
+        const token = await getToken(messaging, {
+          vapidKey: VAPID_KEY,
+          serviceWorkerRegistration: swReg
+        });
+        if (!token) return;
+
+        if (appState.currentUser?.role === "admin") {
+          await setDoc(doc(db, "config", "ownerPush"), {
+            ownerUid: OWNER_UID,
+            tokens: arrayUnion(token),
+            updatedAt: Date.now()
+          }, { merge: true });
+        } else if (appState.currentUser?.uid) {
+          await updateDoc(doc(db, "users", appState.currentUser.uid), {
+            fcmTokens: arrayUnion(token),
+            updatedAt: Date.now()
+          });
+        }
+
+        if (!foregroundUnsub) {
+          foregroundUnsub = onMessage(messaging, (payload) => {
+            const title = payload?.notification?.title || "ساعتي";
+            const body = payload?.notification?.body || "";
+            showToast(`${title}${body ? `: ${body}` : ""}`);
+            playNewBookingChime();
+          });
+        }
+      } catch (_) {}
+    }
+
+    function showPushPermissionPromptIfNeeded() {
+      const banner = el("pushPermissionBanner");
+      if (!banner || !("Notification" in window)) return;
+      if (Notification.permission === "default") {
+        banner.classList.remove("hidden");
+      } else {
+        banner.classList.add("hidden");
+        if (Notification.permission === "granted") {
+          setupPushNotificationsForCurrentUser();
+        }
+      }
+    }
+
     function getOwnerPhoneDisplay() {
       return appState.payment.walletNumber || "لم يُضف بعد";
     }
@@ -1704,20 +1762,27 @@ th { color: var(--muted); font-size: 0.8rem; font-weight: 700; background: var(-
 
     function updateNotificationButtonUI() {
       const label = el("notifyPermLabel");
-      if (!label) return;
+      const gateNotifyBtn = el("btnGateNotifyAlert");
       if (!("Notification" in window)) {
-        label.textContent = "Notifications: Unsupported";
-      } else if (Notification.permission === "granted") {
-        label.textContent = "Notifications: On";
+        if (label) label.textContent = "Notifications: Unsupported";
+        if (gateNotifyBtn) gateNotifyBtn.classList.add("hidden");
+        return;
+      }
+      if (Notification.permission === "granted") {
+        if (label) label.textContent = "Notifications: On";
+        if (gateNotifyBtn) gateNotifyBtn.classList.add("hidden");
       } else if (Notification.permission === "denied") {
-        label.textContent = "Notifications: Blocked";
+        if (label) label.textContent = "Notifications: Blocked";
+        if (gateNotifyBtn) gateNotifyBtn.classList.add("hidden");
       } else {
-        label.textContent = "Notifications: Off";
+        if (label) label.textContent = "Notifications: Off";
+        if (gateNotifyBtn) gateNotifyBtn.classList.remove("hidden");
       }
     }
 
     async function registerServiceWorkerSafe() {
       if (!("serviceWorker" in navigator)) return;
+      try { await navigator.serviceWorker.register("./firebase-messaging-sw.js"); } catch (_) {}
       try { await navigator.serviceWorker.register("./sw.js"); } catch (_) {}
     }
 
@@ -1728,9 +1793,14 @@ th { color: var(--muted); font-size: 0.8rem; font-weight: 700; background: var(-
       }
       try {
         const perm = await Notification.requestPermission();
+        el("pushPermissionBanner")?.classList.add("hidden");
         updateNotificationButtonUI();
-        if (perm === "granted") showToast("تم تفعيل إشعارات المتصفح بنجاح.");
-        else if (perm === "denied") showToast("تم رفض الإشعارات من المتصفح.", "error");
+        if (perm === "granted") {
+          showToast("تم تفعيل إشعارات «ساعتي» ليصلك كل جديد فوراً.");
+          await setupPushNotificationsForCurrentUser();
+        } else if (perm === "denied") {
+          showToast("تم رفض الإشعارات من المتصفح.", "error");
+        }
       } catch (_) {}
     }
 
@@ -2739,6 +2809,7 @@ th { color: var(--muted); font-size: 0.8rem; font-weight: 700; background: var(-
           el("welcome3dScreen").classList.remove("hidden");
           el("authScreen").classList.add("hidden");
           renderWelcomeOwnerPhone();
+          updateNotificationButtonUI();
         } else {
           el("welcome3dScreen").classList.add("hidden");
           el("authScreen").classList.remove("hidden");
@@ -2757,6 +2828,7 @@ th { color: var(--muted); font-size: 0.8rem; font-weight: 700; background: var(-
       el("authScreen").classList.add("hidden");
       el("appShell").classList.remove("hidden");
       el("insideWelcomeHeading").textContent = `مرحباً، ${appState.currentUser.name}!`;
+      showPushPermissionPromptIfNeeded();
 
       el("userSection").classList.toggle("hidden", !isUser);
       el("userNav").classList.toggle("hidden", !isUser);
@@ -2782,6 +2854,12 @@ th { color: var(--muted); font-size: 0.8rem; font-weight: 700; background: var(-
       updateNotificationButtonUI();
       registerServiceWorkerSafe();
       renderWelcomeOwnerPhone();
+
+      el("btnAllowPush")?.addEventListener("click", requestBrowserNotificationPermission);
+      el("btnGateNotifyAlert")?.addEventListener("click", requestBrowserNotificationPermission);
+      el("btnDismissPushBanner")?.addEventListener("click", () => {
+        el("pushPermissionBanner")?.classList.add("hidden");
+      });
 
       document.querySelectorAll("[data-gate-open]").forEach((btn) => {
         btn.addEventListener("click", () => enterAuthFromWelcome(btn.dataset.gateOpen));
