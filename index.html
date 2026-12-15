@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ساعتي | حجز وإدارة ملاعب كرة القدم</title>
+  <title>Saaty | حجز وإدارة ملاعب كرة القدم</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
@@ -88,7 +88,6 @@ body {
   100% { transform: rotateX(18deg) rotateY(360deg) rotateZ(0deg); }
 }
 
-/* ---------- لودينج كورة 3D بتلف ---------- */
 .ball-3d-loader {
   width: 54px;
   height: 54px;
@@ -129,7 +128,6 @@ body {
   filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.4));
 }
 
-/* ---------- شاشة الترحيب الموحدة باللون الأخضر البسيط ---------- */
 .welcome-3d-gate {
   position: relative;
   min-height: 100vh;
@@ -307,11 +305,8 @@ body {
   display: flex;
   flex-wrap: wrap;
   gap: 10px;
-  opacity: 1;
-  transform: translateY(0);
 }
 
-/* ---------- تنبيه التواصل والإشعارات بألوان متناسقة مع هوية ساعتي الخضراء ---------- */
 .gate-special-alerts {
   margin-top: 16px;
   display: grid;
@@ -364,7 +359,6 @@ body {
   display: block;
   font-size: 0.76rem;
   font-weight: 800;
-  letter-spacing: 0.01em;
   color: #a7f3d0;
 }
 
@@ -387,7 +381,6 @@ body {
   border: 1px solid rgba(110, 231, 183, 0.38);
 }
 
-/* أزرار موحدة بالكامل في الصفحة الخارجية */
 .pill-light,
 .pill-outline {
   display: inline-flex;
@@ -817,6 +810,7 @@ input[type="search"] {
 .btn-verify { background: var(--primary-soft); color: var(--primary); border: 1px solid var(--primary); }
 .btn-unblock { background: var(--primary-soft); color: var(--primary); border: 1px solid var(--primary); }
 .btn-danger-outline { background: var(--danger-soft); color: var(--danger); border: 1px solid var(--danger); }
+.btn-amber-outline { background: var(--amber-soft); color: var(--amber); border: 1px solid var(--amber); }
 .btn-chip { background: var(--surface-soft); border: 1px solid var(--border); padding: 7px 13px; font-size: 0.84rem; color: var(--text); }
 .btn-chip.active { background: var(--primary-soft); border-color: var(--primary); color: var(--primary); }
 
@@ -868,7 +862,6 @@ input[type="search"] {
 .kpi-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px 18px; box-shadow: var(--shadow); }
 .kpi-label { font-size: 0.82rem; color: var(--muted); }
 .kpi-value { font-size: 1.45rem; font-weight: 800; margin-top: 4px; }
-.kpi-sub { font-size: 0.78rem; color: var(--muted); margin-top: 2px; }
 .text-emerald { color: var(--primary); }
 .text-amber { color: var(--amber); }
 
@@ -886,7 +879,7 @@ input[type="search"] {
 table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
 th, td { text-align: right; padding: 12px 10px; border-bottom: 1px solid var(--border); white-space: nowrap; }
 th { color: var(--muted); font-size: 0.8rem; font-weight: 700; background: var(--surface-soft); }
-.actions-cell { display: flex; gap: 6px; }
+.actions-cell { display: flex; gap: 6px; flex-wrap: wrap; }
 
 .toast { padding: 12px 16px; border-radius: 12px; margin-bottom: 18px; font-weight: 700; font-size: 0.9rem; }
 .toast.success { background: var(--primary-soft); color: var(--primary); border: 1px solid var(--primary); }
@@ -906,7 +899,7 @@ th { color: var(--muted); font-size: 0.8rem; font-weight: 700; background: var(-
 .radio-card:has(input:checked) { border-color: var(--primary); background: var(--primary-soft); }
 .radio-card strong { display: block; font-size: 0.86rem; }
 .radio-card span { display: block; font-size: 0.76rem; color: var(--muted); }
-.method-tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.method-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 .method-tab { border: 1px solid var(--border); background: var(--surface-soft); padding: 9px 8px; border-radius: 10px; font-family: inherit; font-size: 0.84rem; font-weight: 700; color: var(--muted); cursor: pointer; }
 .method-tab.active { border-color: var(--primary); background: var(--primary-soft); color: var(--primary); }
 .transfer-box { background: var(--blue-soft); border: 1px solid var(--blue); border-radius: 10px; padding: 10px 12px; display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 0.86rem; color: var(--blue); flex-wrap: wrap; }
@@ -932,7 +925,6 @@ th { color: var(--muted); font-size: 0.8rem; font-weight: 700; background: var(-
   </style>
 </head>
 <body>
-  <!-- شاشة الترحيب باللون الأخضر الموحد + شخصية أبو تريكة الكرتونية 3D -->
   <section id="welcome3dScreen" class="welcome-3d-gate">
     <video
       id="mfScrubVideo"
@@ -947,11 +939,11 @@ th { color: var(--muted); font-size: 0.8rem; font-weight: 700; background: var(-
 
     <header class="gate-topbar" dir="ltr">
       <div class="gate-brand">
-        <span>ساعتي®</span>
+        <span>Saaty®</span>
         <span aria-hidden="true" style="font-size: 26px; color: #6ee7b7;">✳︎</span>
       </div>
 
-      <nav class="gate-nav-center" aria-label="ساعتي">
+      <nav class="gate-nav-center" aria-label="Saaty">
         <button type="button" class="gate-nav-link" data-gate-open="login">الملاعب</button>
         <span>,&nbsp;</span>
         <button type="button" class="gate-nav-link" data-gate-open="login">الحجز</button>
@@ -964,10 +956,10 @@ th { color: var(--muted); font-size: 0.8rem; font-weight: 700; background: var(-
 
     <div class="gate-grid">
       <div class="gate-copy">
-        <div class="gate-welcome-badge">أهلاً بك في ساعتي • من 2:00 م إلى 3:00 ص</div>
+        <div class="gate-welcome-badge">أهلاً بك في Saaty • من 2:00 م إلى 3:00 ص</div>
 
         <h1 class="gate-welcome-title">
-          أهلاً بك في ساعتي،<br />
+          أهلاً بك في Saaty،<br />
           ملعبك جاهز في أي وقت وانزل العب مع صحابك
         </h1>
 
@@ -982,7 +974,7 @@ th { color: var(--muted); font-size: 0.8rem; font-weight: 700; background: var(-
             alt="محمد أبو تريكة في الملعب"
           />
           <div>
-            <div class="aboutrika-name">محمد أبو تريكة — مرحباً بك في ساعتي</div>
+            <div class="aboutrika-name">محمد أبو تريكة — مرحباً بك في Saaty</div>
             <div class="aboutrika-quote">«اختار ساعتك بدري وانزل العب كورة في وقتك على مزاجك.»</div>
           </div>
         </div>
@@ -993,7 +985,6 @@ th { color: var(--muted); font-size: 0.8rem; font-weight: 700; background: var(-
           <button id="btnEnterAdminPill" type="button" class="pill-outline">دخول صاحب الملعب</button>
         </div>
 
-        <!-- تنبيها التواصل والإشعارات بألوان متناسقة مع هوية ساعتي الخضراء -->
         <div class="gate-special-alerts">
           <button id="btnCopyOwnerPhone" type="button" class="special-alert-card contact-alert-distinct">
             <div>
@@ -1015,7 +1006,6 @@ th { color: var(--muted); font-size: 0.8rem; font-weight: 700; background: var(-
         </div>
       </div>
 
-      <!-- شخصية أبو تريكة الكرتونية 3D كبيرة وواضحة في واجهة الموقع بدون إطار -->
       <div id="player3dContainer" class="player-3d-stage-clean" aria-label="شخصية أبو تريكة الكرتونية">
         <img
           id="aboutrikaMotionImg"
@@ -1027,22 +1017,20 @@ th { color: var(--muted); font-size: 0.8rem; font-weight: 700; background: var(-
     </div>
 
     <div style="position: relative; z-index: 5; font-size: 0.85rem; color: #cbe2d7; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px;">
-      <span>ساعتي — حجز وإدارة ملاعب كرة القدم (2:00 م – 3:00 ص)</span>
+      <span>Saaty — حجز وإدارة ملاعب كرة القدم (2:00 م – 3:00 ص)</span>
       <span>حرك الماوس يمين وشمال لتحريك الشخصية والمشهد</span>
     </div>
   </section>
 
-  <!-- شاشة التحميل المبدئية بكورة 3D بتلف -->
   <section id="loadingScreen" class="auth-screen hidden">
     <div class="loading-box">
       <div class="ball-3d-loader" aria-hidden="true">
         <div class="ball-3d-sphere"></div>
       </div>
-      <span>جاري تشغيل نظام ساعتي...</span>
+      <span>جاري تشغيل نظام Saaty...</span>
     </div>
   </section>
 
-  <!-- شاشة تسجيل الدخول وإنشاء حساب لاعب -->
   <section id="authScreen" class="auth-screen hidden">
     <div class="auth-wrapper">
       <div class="auth-brand">
@@ -1050,7 +1038,7 @@ th { color: var(--muted); font-size: 0.8rem; font-weight: 700; background: var(-
           <div class="ball-3d-sphere"></div>
         </div>
         <div>
-          <h1 class="auth-title">ساعتي</h1>
+          <h1 class="auth-title">Saaty</h1>
           <p class="auth-subtitle">نظام حجز وإدارة ملاعب كرة القدم</p>
         </div>
       </div>
@@ -1108,7 +1096,6 @@ th { color: var(--muted); font-size: 0.8rem; font-weight: 700; background: var(-
     </div>
   </section>
 
-  <!-- واجهة التطبيق الرئيسية -->
   <div id="appShell" class="app-shell hidden">
     <header class="topbar">
       <div class="container topbar-inner">
@@ -1117,7 +1104,7 @@ th { color: var(--muted); font-size: 0.8rem; font-weight: 700; background: var(-
             <div class="ball-3d-sphere"></div>
           </div>
           <div>
-            <span class="brand-name">ساعتي</span>
+            <span class="brand-name">Saaty</span>
             <span class="brand-role" id="brandRoleLabel"></span>
           </div>
         </div>
@@ -1162,9 +1149,8 @@ th { color: var(--muted); font-size: 0.8rem; font-weight: 700; background: var(-
     </header>
 
     <main class="container main-content">
-      <!-- تنبيه السماح بقبول الإشعارات للتنبيه بكل جديد (مجاناً داخل المتصفح) -->
       <div id="pushPermissionBanner" class="inline-alert success hidden" style="margin-bottom: 14px; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;">
-        <span>اسمح بقبول إشعارات <strong>ساعتي</strong> ليصلك تنبيه بكل جديد فوراً — عند وصول حجز جديد، أو تأكيد/إلغاء حجزك — طول ما الصفحة أو المتصفح مفتوح (مجاناً).</span>
+        <span>اسمح بقبول إشعارات <strong>Saaty</strong> ليصلك تنبيه بكل جديد فوراً — عند وصول حجز أو طلب إلغاء، أو تأكيد/رفض طلبك — طول ما الصفحة أو المتصفح مفتوح (مجاناً).</span>
         <div style="display: flex; gap: 8px;">
           <button id="btnAllowPush" class="btn btn-sm btn-primary" type="button">السماح بالإشعارات</button>
           <button id="btnDismissPushBanner" class="btn btn-sm btn-ghost" type="button">لاحقاً</button>
@@ -1173,8 +1159,7 @@ th { color: var(--muted); font-size: 0.8rem; font-weight: 700; background: var(-
 
       <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
 
-      <!-- بانر الترحيب: مرحباً واسم الشخص فقط -->
-      <section class="inside-welcome-banner" aria-label="ترحيب داخل ساعتي">
+      <section class="inside-welcome-banner" aria-label="ترحيب داخل Saaty">
         <h2 id="insideWelcomeHeading" class="inside-welcome-title">مرحباً!</h2>
       </section>
 
@@ -1190,8 +1175,8 @@ th { color: var(--muted); font-size: 0.8rem; font-weight: 700; background: var(-
               <strong>200 جنيه</strong>
             </div>
             <div class="info-item">
-              <span class="info-label">تأكيد الحجز</span>
-              <strong>بدفع مسبق (كامل أو عربون 100 ج)</strong>
+              <span class="info-label">سياسة الإلغاء</span>
+              <strong>إلغاء مباشر قبلها بيوم • طلب إلغاء في نفس اليوم</strong>
             </div>
           </div>
 
@@ -1232,7 +1217,7 @@ th { color: var(--muted); font-size: 0.8rem; font-weight: 700; background: var(-
             <div class="card-head">
               <div>
                 <h2>سجل حجوزاتي</h2>
-                <p class="muted">الحجوزات المؤكدة والتي بانتظار المراجعة مرتبة حسب التاريخ</p>
+                <p class="muted">الحجوزات قبل الميعاد بيوم يمكن إلغاؤها مباشرة، وفي نفس اليوم يتم إرسال طلب إلغاء لصاحب الملعب</p>
               </div>
             </div>
             <div id="myBookingsList" class="table-wrap"></div>
@@ -1273,8 +1258,8 @@ th { color: var(--muted); font-size: 0.8rem; font-weight: 700; background: var(-
         <div id="adminTabAllBookings" class="card">
           <div class="card-head wrap">
             <div>
-              <h2>الحجوزات وضمان السداد</h2>
-              <p class="muted">راجع المدفوعات وأكد التحويلات، أو حرر أي ساعة لم يتم سدادها</p>
+              <h2>الحجوزات وطلبات الإلغاء</h2>
+              <p class="muted">راجع المدفوعات وأكد التحويلات، وبت في طلبات إلغاء نفس اليوم أو حرر أي ساعة</p>
             </div>
             <div class="filter-bar">
               <div class="filter-pills">
@@ -1282,6 +1267,7 @@ th { color: var(--muted); font-size: 0.8rem; font-weight: 700; background: var(-
                 <button type="button" class="filter-pill" data-filter="paid">مدفوع بالكامل</button>
                 <button type="button" class="filter-pill" data-filter="deposit">عربون</button>
                 <button type="button" class="filter-pill" data-filter="pending">بانتظار التأكيد</button>
+                <button type="button" class="filter-pill" data-filter="cancel_req">طلبات إلغاء</button>
               </div>
               <input id="adminSearchInput" type="search" class="search-input" placeholder="بحث بالاسم أو الموبايل أو التاريخ..." />
             </div>
@@ -1305,7 +1291,7 @@ th { color: var(--muted); font-size: 0.8rem; font-weight: 700; background: var(-
             <div class="card-head wrap">
               <div>
                 <h2>العملاء وإدارة الحسابات</h2>
-                <p class="muted">أنشئ حسابات اللاعبين بنفسك، وتابع مرات الإلغاء، واحظر المتكررين</p>
+                <p class="muted">أنشئ حسابات اللاعبين بنفسك، وتابع مرات الإلغاء، وتحكم في الحظر يدوياً</p>
               </div>
               <button id="btnOpenCreateUser" class="btn btn-primary" type="button">+ إنشاء حساب عميل جديد</button>
             </div>
@@ -1325,17 +1311,6 @@ th { color: var(--muted); font-size: 0.8rem; font-weight: 700; background: var(-
                   </div>
                   <label class="switch">
                     <input id="toggleSelfSignup" type="checkbox" checked />
-                    <span class="slider"></span>
-                  </label>
-                </div>
-
-                <div class="setting-item" style="margin-top: 14px;">
-                  <div>
-                    <strong>حظر تلقائي عند تكرار الإلغاء</strong>
-                    <p class="muted">حظر الحساب تلقائياً إذا ألغى العميل 3 حجوزات أو أكثر</p>
-                  </div>
-                  <label class="switch">
-                    <input id="toggleAutoBlock" type="checkbox" checked />
                     <span class="slider"></span>
                   </label>
                 </div>
@@ -1384,13 +1359,12 @@ th { color: var(--muted); font-size: 0.8rem; font-weight: 700; background: var(-
 
     <footer class="footer">
       <div class="container footer-inner">
-        <span>© 2026 ساعتي — نظام إدارة وحجز ملاعب كرة القدم</span>
+        <span>© 2026 Saaty — نظام إدارة وحجز ملاعب كرة القدم</span>
         <span>ساعات العمل: 2:00 م – 3:00 ص</span>
       </div>
     </footer>
   </div>
 
-  <!-- نافذة إنشاء حساب عميل -->
   <div id="createUserModal" class="modal hidden" role="dialog" aria-modal="true">
     <div class="modal-card">
       <div class="modal-head">
@@ -1426,7 +1400,6 @@ th { color: var(--muted); font-size: 0.8rem; font-weight: 700; background: var(-
     </div>
   </div>
 
-  <!-- نافذة الحجز والدفع -->
   <div id="bookingModal" class="modal hidden" role="dialog" aria-modal="true">
     <div class="modal-card modal-md">
       <div class="modal-head">
@@ -1465,7 +1438,6 @@ th { color: var(--muted); font-size: 0.8rem; font-weight: 700; background: var(-
           <div class="method-tabs" id="payMethodTabs">
             <button type="button" class="method-tab active" data-method="wallet">فودافون كاش</button>
             <button type="button" class="method-tab" data-method="instapay">إنستاباي</button>
-            <button type="button" class="method-tab" data-method="card">بطاقة (تجريبي)</button>
           </div>
         </div>
 
@@ -1481,28 +1453,8 @@ th { color: var(--muted); font-size: 0.8rem; font-weight: 700; background: var(-
           <p class="policy-note">يُحفظ الحجز قيد المراجعة حتى يؤكد صاحب الملعب استلام التحويل.</p>
         </div>
 
-        <div id="payFieldsCard" class="form-stack hidden">
-          <p class="policy-warning">
-            تنبيه: خيار البطاقة هنا محاكاة تجريبية فقط بدون خصم فعلي — لا تدخل بيانات بطاقة بنكية حقيقية. يُسجل الحجز بانتظار تأكيد الإدارة.
-          </p>
-          <div class="field">
-            <label for="cardNumber">رقم بطاقة تجريبي (16 رقم)</label>
-            <input id="cardNumber" type="text" dir="ltr" placeholder="4111 2222 3333 4444" maxlength="19" />
-          </div>
-          <div class="field-row">
-            <div class="field">
-              <label for="cardExpiry">تاريخ الانتهاء</label>
-              <input id="cardExpiry" type="text" dir="ltr" placeholder="08/28" maxlength="5" />
-            </div>
-            <div class="field">
-              <label for="cardCvv">رمز الأمان (CVV)</label>
-              <input id="cardCvv" type="password" dir="ltr" placeholder="123" maxlength="4" />
-            </div>
-          </div>
-        </div>
-
         <p class="policy-warning">
-          سياسة ضمان الحضور: في حالة عدم الحضور أو الإلغاء المتأخر، لا يُسترد العربون وتُتاح الساعة لحجز آخر.
+          سياسة ضمان الحضور والإلغاء: يُسمح بالإلغاء المباشر قبل الحجز بيوم، أما في نفس اليوم فيتم إرسال طلب إلغاء لصاحب الملعب وله حق القبول أو الرفض.
         </p>
 
         <div id="paymentError" class="inline-alert hidden"></div>
@@ -1515,7 +1467,6 @@ th { color: var(--muted); font-size: 0.8rem; font-weight: 700; background: var(-
     </div>
   </div>
 
-  <!-- نافذة تأكيد الإجراء -->
   <div id="confirmModal" class="modal hidden" role="dialog" aria-modal="true">
     <div class="modal-card">
       <h3 id="confirmTitle">تأكيد الإجراء</h3>
@@ -1527,43 +1478,8 @@ th { color: var(--muted); font-size: 0.8rem; font-weight: 700; background: var(-
     </div>
   </div>
 
-  <!-- تحريك فيديو الخلفية مع الماوس + حركة شخصية أبو تريكة الكرتونية 3D -->
   <script type="module">
     import * as THREE from "https://esm.sh/three@0.170.0";
-
-    const scrubVideo = document.getElementById("mfScrubVideo");
-    if (scrubVideo) {
-      const SENSITIVITY = 0.8;
-      let prevX = null;
-      let targetTime = 0;
-      let isSeeking = false;
-
-      window.addEventListener("mousemove", (e) => {
-        if (!scrubVideo.duration || Number.isNaN(scrubVideo.duration)) return;
-        if (prevX === null) {
-          prevX = e.clientX;
-          return;
-        }
-        const delta = e.clientX - prevX;
-        prevX = e.clientX;
-
-        const offset = (delta / window.innerWidth) * SENSITIVITY * scrubVideo.duration;
-        targetTime = Math.max(0, Math.min(scrubVideo.duration, targetTime + offset));
-
-        if (!isSeeking) {
-          isSeeking = true;
-          scrubVideo.currentTime = targetTime;
-        }
-      }, { passive: true });
-
-      scrubVideo.addEventListener("seeked", () => {
-        if (Math.abs(scrubVideo.currentTime - targetTime) > 0.01) {
-          scrubVideo.currentTime = targetTime;
-        } else {
-          isSeeking = false;
-        }
-      });
-    }
 
     let mouseX = 0;
     let mouseY = 0;
@@ -1640,7 +1556,6 @@ th { color: var(--muted); font-size: 0.8rem; font-weight: 700; background: var(-
     animate();
   </script>
 
-  <!-- كود نظام ساعتي الكامل (مجاني 100% عبر المستمعات المباشرة وإشعارات المتصفح) -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-app.js";
     import {
@@ -1681,12 +1596,10 @@ th { color: var(--muted); font-size: 0.8rem; font-weight: 700; background: var(-
     };
 
     const OWNER_UID = "OYfmilRWKmfXbwYa24TiHAJj9jz2";
-    // من 2:00 مساءً (14) إلى 3:00 صباحاً (27 = 3 صباحاً لليوم التالي)
     const OPEN_HOUR = 14;
     const CLOSE_HOUR = 27;
     const PRICE = 200;
     const DEPOSIT_AMOUNT = 100;
-    const AUTO_BLOCK_THRESHOLD = 3;
 
     const THEME_KEY = "saaty_theme";
     const SOUND_KEY = "saaty_alert_sound";
@@ -1705,7 +1618,7 @@ th { color: var(--muted); font-size: 0.8rem; font-weight: 700; background: var(-
     }
 
     const appState = {
-      settings: { allowSelfSignup: true, autoBlockOnCancels: true },
+      settings: { allowSelfSignup: true },
       payment: { walletNumber: "", instapayHandle: "" },
       currentUser: null,
       userDateSlots: [],
@@ -1733,6 +1646,7 @@ th { color: var(--muted); font-size: 0.8rem; font-weight: 700; background: var(-
 
     let hasLoadedAdminBookingsOnce = false;
     let knownBookingIds = new Set();
+    let knownCancelRequestIds = new Set();
 
     let hasLoadedMyBookingsOnce = false;
     let knownMyBookingsMap = new Map();
@@ -1830,7 +1744,7 @@ th { color: var(--muted); font-size: 0.8rem; font-weight: 700; background: var(-
         el("pushPermissionBanner")?.classList.add("hidden");
         updateNotificationButtonUI();
         if (perm === "granted") {
-          showToast("تم تفعيل إشعارات «ساعتي» المجانية ليصلك كل جديد فوراً.");
+          showToast("تم تفعيل إشعارات «Saaty» المجانية ليصلك كل جديد فوراً.");
         } else if (perm === "denied") {
           showToast("تم رفض الإشعارات من المتصفح.", "error");
         }
@@ -1869,9 +1783,9 @@ th { color: var(--muted); font-size: 0.8rem; font-weight: 700; background: var(-
         if (badgeBtn) badgeBtn.classList.add("hidden");
         return;
       }
-      const pendingCount = bookings.filter((b) => b.status === "pending").length;
-      if (pendingCount > 0) {
-        badgeText.textContent = `حجز جديد (${pendingCount})`;
+      const actionCount = bookings.filter((b) => b.status === "pending" || b.cancelRequested).length;
+      if (actionCount > 0) {
+        badgeText.textContent = `تنبيهات (${actionCount})`;
         badgeBtn.classList.remove("hidden");
       } else {
         badgeBtn.classList.add("hidden");
@@ -1891,6 +1805,21 @@ th { color: var(--muted); font-size: 0.8rem; font-weight: 700; background: var(-
       const d = new Date();
       d.setDate(d.getDate() + offsetDays);
       return d.getFullYear() * 10000 + (d.getMonth() + 1) * 100 + d.getDate();
+    }
+
+    function currentHourFloat() {
+      const now = new Date();
+      const h = now.getHours();
+      const m = now.getMinutes();
+      const effectiveH = h < 4 ? h + 24 : h;
+      return effectiveH + m / 60;
+    }
+
+    function isSlotInPast(dateInt, hour) {
+      const today = todayDateInt(0);
+      if (dateInt < today) return true;
+      if (dateInt > today) return false;
+      return currentHourFloat() >= hour;
     }
 
     function dateIntToInput(dateInt) {
@@ -1982,16 +1911,21 @@ th { color: var(--muted); font-size: 0.8rem; font-weight: 700; background: var(-
     }
 
     function methodLabel(m) {
-      if (m === "card") return "بطاقة (تجريبي)";
       if (m === "wallet") return "فودافون كاش";
       if (m === "instapay") return "إنستاباي";
       return m;
     }
 
-    function statusBadgeHtml(status) {
-      if (status === "paid") return `<span class="badge badge-paid">مدفوع بالكامل</span>`;
-      if (status === "deposit") return `<span class="badge badge-deposit">عربون مدفوع</span>`;
-      return `<span class="badge badge-pending">بانتظار التأكيد</span>`;
+    function statusBadgeHtml(b) {
+      const status = typeof b === "string" ? b : b?.status;
+      const cancelRequested = typeof b === "object" && Boolean(b?.cancelRequested);
+      let base = `<span class="badge badge-pending">بانتظار التأكيد</span>`;
+      if (status === "paid") base = `<span class="badge badge-paid">مدفوع بالكامل</span>`;
+      else if (status === "deposit") base = `<span class="badge badge-deposit">عربون مدفوع</span>`;
+      if (cancelRequested) {
+        return `${base} <span class="badge badge-blocked">طلب إلغاء</span>`;
+      }
+      return base;
     }
 
     function cleanupPrivateListeners() {
@@ -2005,6 +1939,7 @@ th { color: var(--muted); font-size: 0.8rem; font-weight: 700; background: var(-
       unsubAdminUsers = null;
       hasLoadedAdminBookingsOnce = false;
       knownBookingIds = new Set();
+      knownCancelRequestIds = new Set();
       hasLoadedMyBookingsOnce = false;
       knownMyBookingsMap = new Map();
       if (el("newBookingBadgeBtn")) el("newBookingBadgeBtn").classList.add("hidden");
@@ -2018,8 +1953,7 @@ th { color: var(--muted); font-size: 0.8rem; font-weight: 700; background: var(-
         if (snap.exists()) {
           const d = snap.data();
           appState.settings = {
-            allowSelfSignup: d.allowSelfSignup !== undefined ? Boolean(d.allowSelfSignup) : true,
-            autoBlockOnCancels: d.autoBlockOnCancels !== undefined ? Boolean(d.autoBlockOnCancels) : true
+            allowSelfSignup: d.allowSelfSignup !== undefined ? Boolean(d.allowSelfSignup) : true
           };
         }
         if (!appState.currentUser && !el("authScreen").classList.contains("hidden")) {
@@ -2142,7 +2076,7 @@ th { color: var(--muted); font-size: 0.8rem; font-weight: 700; background: var(-
         isSigningUp = false;
         el("signupForm").reset();
         await loadSignedInUser(cred.user);
-        showToast(`أهلاً بك يا ${name} في ساعتي.`);
+        showToast(`أهلاً بك يا ${name} في Saaty.`);
       } catch (err) {
         if (createdUser) {
           try { await deleteUser(createdUser); } catch { try { await signOut(auth); } catch {} }
@@ -2161,7 +2095,7 @@ th { color: var(--muted); font-size: 0.8rem; font-weight: 700; background: var(-
       if (fbUser.uid === OWNER_UID) {
         appState.currentUser = { role: "admin", uid: fbUser.uid, email: fbUser.email || "", name: "صاحب الملعب" };
         renderApp();
-        showToast(`أهلاً بك يا ${appState.currentUser.name} في ساعتي.`);
+        showToast(`أهلاً بك يا ${appState.currentUser.name} في Saaty.`);
         attachAdminListeners();
         return;
       }
@@ -2191,7 +2125,7 @@ th { color: var(--muted); font-size: 0.8rem; font-weight: 700; background: var(-
       };
 
       renderApp();
-      showToast(`أهلاً بك يا ${appState.currentUser.name} في ساعتي.`);
+      showToast(`أهلاً بك يا ${appState.currentUser.name} في Saaty.`);
       attachUserListeners(fbUser.uid);
     }
 
@@ -2237,13 +2171,18 @@ th { color: var(--muted); font-size: 0.8rem; font-weight: 700; background: var(-
             if (!curr) {
               const msg = `تم إلغاء أو تحرير حجز يوم ${formatDate(prev.date)} (${formatHour(prev.hour)}).`;
               showToast(msg, "error");
-              sendBrowserNotification("ساعتي — تحديث الحجز", msg);
+              sendBrowserNotification("Saaty — تحديث الحجز", msg);
               playNewBookingChime();
             } else if (prev.status !== curr.status && curr.status !== "pending") {
               const statusText = curr.status === "paid" ? "تم تأكيد الدفع بالكامل" : "تم تأكيد العربون";
               const msg = `${statusText} لحجز يوم ${formatDate(curr.date)} (${formatHour(curr.hour)})!`;
               showToast(msg, "success");
-              sendBrowserNotification("ساعتي — تأكيد الحجز", msg);
+              sendBrowserNotification("Saaty — تأكيد الحجز", msg);
+              playNewBookingChime();
+            } else if (prev.cancelRequested && !curr.cancelRequested && curr.cancelDecision === "rejected") {
+              const msg = `تم رفض طلب إلغاء حجز يوم ${formatDate(curr.date)} (${formatHour(curr.hour)}) من صاحب الملعب.`;
+              showToast(msg, "error");
+              sendBrowserNotification("Saaty — رد على طلب الإلغاء", msg);
               playNewBookingChime();
             }
           }
@@ -2290,8 +2229,9 @@ th { color: var(--muted); font-size: 0.8rem; font-weight: 700; background: var(-
       for (let h = OPEN_HOUR; h < CLOSE_HOUR; h++) {
         const s = slotMap.get(h);
         const card = document.createElement("div");
+        const isPast = isSlotInPast(dateInt, h);
 
-        if (!s) {
+        if (!s && !isPast) {
           freeCount++;
           card.className = "slot-card available clickable";
           card.innerHTML = `
@@ -2300,12 +2240,18 @@ th { color: var(--muted); font-size: 0.8rem; font-weight: 700; background: var(-
             <div class="slot-action-text">احجز الآن ←</div>
           `;
           card.addEventListener("click", () => openBookingModal(dateInt, h));
+        } else if (!s && isPast) {
+          card.className = "slot-card booked";
+          card.innerHTML = `
+            <div class="slot-top"><span class="slot-hour">${formatHour(h)}</span><span class="badge badge-booked">انتهى وقتها</span></div>
+            <div class="slot-meta">غير متاحة للحجز</div>
+          `;
         } else if (s.userId === appState.currentUser.uid) {
           const bk = myMap.get(h);
           const status = bk ? bk.status : s.status;
           card.className = `slot-card mine ${status === "pending" ? "pending-slot" : ""}`;
           card.innerHTML = `
-            <div class="slot-top"><span class="slot-hour">${formatHour(h)}</span>${statusBadgeHtml(status)}</div>
+            <div class="slot-top"><span class="slot-hour">${formatHour(h)}</span>${statusBadgeHtml(bk || status)}</div>
             <div class="slot-meta">حجزك مسجل</div>
           `;
         } else {
@@ -2319,7 +2265,7 @@ th { color: var(--muted); font-size: 0.8rem; font-weight: 700; background: var(-
       }
 
       const bookedCount = CLOSE_HOUR - OPEN_HOUR - freeCount;
-      el("userScheduleSummary").textContent = `يوم ${formatDate(dateInt)} — المتاح: ${freeCount} ساعات | المحجوز: ${bookedCount} ساعات`;
+      el("userScheduleSummary").textContent = `يوم ${formatDate(dateInt)} — المتاح: ${freeCount} ساعات | المحجوز/المنتهي: ${bookedCount} ساعات`;
     }
 
     function getSelectedPayPlan() {
@@ -2339,22 +2285,21 @@ th { color: var(--muted); font-size: 0.8rem; font-weight: 700; background: var(-
 
     function updateCheckoutButton() {
       const amount = getSelectedPayPlan() === "full" ? PRICE : DEPOSIT_AMOUNT;
-      el("btnConfirmBooking").textContent = selectedMethod === "card"
-        ? `إرسال طلب حجز تجريبي (${amount} جنيه)`
-        : `إرسال بيانات التحويل (${amount} جنيه)`;
+      el("btnConfirmBooking").textContent = `إرسال بيانات التحويل (${amount} جنيه)`;
     }
 
     function setPaymentMethod(method) {
-      selectedMethod = method;
-      document.querySelectorAll(".method-tab").forEach((btn) => btn.classList.toggle("active", btn.dataset.method === method));
-      const isCard = method === "card";
-      el("payFieldsCard").classList.toggle("hidden", !isCard);
-      el("payFieldsTransfer").classList.toggle("hidden", isCard);
-      if (!isCard) updateTransferDestinationBox();
+      selectedMethod = method === "instapay" ? "instapay" : "wallet";
+      document.querySelectorAll(".method-tab").forEach((btn) => btn.classList.toggle("active", btn.dataset.method === selectedMethod));
+      updateTransferDestinationBox();
       updateCheckoutButton();
     }
 
     function openBookingModal(dateInt, hour) {
+      if (isSlotInPast(dateInt, hour)) {
+        showToast("عذراً، لا يمكن حجز ساعة انتهى أو بدأ وقتها.", "error");
+        return;
+      }
       pendingSlot = { dateInt, hour };
       el("paymentForm").reset();
       hideInlineAlert("paymentError");
@@ -2374,25 +2319,15 @@ th { color: var(--muted); font-size: 0.8rem; font-weight: 700; background: var(-
       hideInlineAlert("paymentError");
 
       const { dateInt, hour } = pendingSlot;
+      if (isSlotInPast(dateInt, hour)) {
+        return showInlineAlert("paymentError", "عذراً، بدأ أو انتهى وقت هذه الساعة.");
+      }
+
       const plan = getSelectedPayPlan();
       const paidAmount = plan === "full" ? PRICE : DEPOSIT_AMOUNT;
       const remainingAmount = PRICE - paidAmount;
-
-      let ref = "";
-      let sender = "";
-
-      if (selectedMethod === "card") {
-        const num = el("cardNumber").value.replace(/\s+/g, "");
-        const exp = el("cardExpiry").value.trim();
-        const cvv = el("cardCvv").value.trim();
-        if (!/^[0-9]{16}$/.test(num)) return showInlineAlert("paymentError", "يرجى إدخال 16 رقم (بطاقة تجريبية فقط).");
-        if (!/^(0[1-9]|1[0-2])\/[0-9]{2}$/.test(exp)) return showInlineAlert("paymentError", "يرجى إدخال تاريخ انتهاء صحيح.");
-        if (!/^[0-9]{3,4}$/.test(cvv)) return showInlineAlert("paymentError", "يرجى إدخال رمز أمان صحيح.");
-        ref = `DEMO-${num.slice(-4)}`;
-      } else {
-        sender = el("transferSender").value.trim();
-        if (sender.length < 6) return showInlineAlert("paymentError", "يرجى إدخال رقم المحفظة أو حساب المرسل.");
-      }
+      const sender = el("transferSender").value.trim();
+      if (sender.length < 6) return showInlineAlert("paymentError", "يرجى إدخال رقم المحفظة أو حساب المرسل.");
 
       const slotId = `${dateInt}_${hour}`;
       const btn = el("btnConfirmBooking");
@@ -2420,8 +2355,9 @@ th { color: var(--muted); font-size: 0.8rem; font-weight: 700; background: var(-
             paidAmount,
             remainingAmount,
             status: "pending",
-            ref,
             sender,
+            cancelRequested: false,
+            cancelDecision: null,
             createdAt: Date.now()
           });
         });
@@ -2441,6 +2377,7 @@ th { color: var(--muted); font-size: 0.8rem; font-weight: 700; background: var(-
       const mine = appState.myBookings;
       const totalPaid = mine.reduce((sum, b) => sum + (b.status === "pending" ? 0 : b.paidAmount), 0);
       const totalRem = mine.reduce((sum, b) => sum + b.remainingAmount, 0);
+      const todayInt = todayDateInt(0);
 
       el("userStatCount").textContent = mine.length;
       el("userStatPaid").textContent = `${totalPaid} جنيه`;
@@ -2451,18 +2388,31 @@ th { color: var(--muted); font-size: 0.8rem; font-weight: 700; background: var(-
         return;
       }
 
-      const rows = mine.map((b, i) => `
-        <tr>
-          <td>${i + 1}</td>
-          <td>${formatDate(b.date)}</td>
-          <td>${formatHour(b.hour)}</td>
-          <td>${methodLabel(b.method)}</td>
-          <td>${b.paidAmount} ج</td>
-          <td>${b.remainingAmount} ج</td>
-          <td>${statusBadgeHtml(b.status)}</td>
-          <td><button class="btn btn-sm btn-danger-outline" type="button" onclick="askCancelUserBooking('${escapeHtml(b.id)}')">إلغاء الحجز</button></td>
-        </tr>
-      `).join("");
+      const rows = mine.map((b, i) => {
+        const canDirectCancel = Number(b.date) > todayInt;
+        let actionHtml = "";
+
+        if (canDirectCancel) {
+          actionHtml = `<button class="btn btn-sm btn-danger-outline" type="button" onclick="askCancelUserBooking('${escapeHtml(b.id)}')">إلغاء الحجز</button>`;
+        } else if (b.cancelRequested) {
+          actionHtml = `<span class="muted">طلب الإلغاء قيد المراجعة</span>`;
+        } else {
+          actionHtml = `<button class="btn btn-sm btn-amber-outline" type="button" onclick="askRequestSameDayCancel('${escapeHtml(b.id)}')">طلب إلغاء لصاحب الملعب</button>`;
+        }
+
+        return `
+          <tr>
+            <td>${i + 1}</td>
+            <td>${formatDate(b.date)}</td>
+            <td>${formatHour(b.hour)}</td>
+            <td>${methodLabel(b.method)}</td>
+            <td>${b.paidAmount} ج</td>
+            <td>${b.remainingAmount} ج</td>
+            <td>${statusBadgeHtml(b)}</td>
+            <td>${actionHtml}</td>
+          </tr>
+        `;
+      }).join("");
 
       el("myBookingsList").innerHTML = `<table><thead><tr><th>#</th><th>التاريخ</th><th>الساعة</th><th>وسيلة الدفع</th><th>المدفوع</th><th>المتبقي بالملعب</th><th>الحالة</th><th>إجراء</th></tr></thead><tbody>${rows}</tbody></table>`;
     }
@@ -2477,40 +2427,54 @@ th { color: var(--muted); font-size: 0.8rem; font-weight: 700; background: var(-
     window.askCancelUserBooking = function (bookingId) {
       const bk = appState.myBookings.find((b) => b.id === bookingId);
       if (!bk || !appState.currentUser) return;
+      if (Number(bk.date) <= todayDateInt(0)) {
+        showToast("إلغاء نفس اليوم يتطلب إرسال طلب إلغاء لصاحب الملعب.", "error");
+        return;
+      }
       openConfirmModal("إلغاء الحجز", `هل أنت متأكد من إلغاء حجز ${formatDate(bk.date)} (${formatHour(bk.hour)})؟`, async () => {
-        let wasAutoBlocked = false;
         try {
           await runTransaction(db, async (tx) => {
             const slotRef = doc(db, "slots", bookingId);
             const bkRef = doc(db, "bookings", bookingId);
             const userRef = doc(db, "users", appState.currentUser.uid);
-            const settingsRef = doc(db, "config", "settings");
 
             const bkSnap = await tx.get(bkRef);
             const userSnap = await tx.get(userRef);
-            const settingsSnap = await tx.get(settingsRef);
 
             if (!bkSnap.exists() || !userSnap.exists()) throw new Error("تعذر إتمام الإلغاء.");
-            const autoBlock = settingsSnap.exists() && settingsSnap.data().autoBlockOnCancels !== undefined ? Boolean(settingsSnap.data().autoBlockOnCancels) : true;
             const newCancels = (Number(userSnap.data().cancelCount) || 0) + 1;
-            wasAutoBlocked = autoBlock && newCancels >= AUTO_BLOCK_THRESHOLD;
 
             tx.delete(slotRef);
             tx.delete(bkRef);
-            tx.update(userRef, { cancelCount: newCancels, blocked: wasAutoBlocked });
+            tx.update(userRef, { cancelCount: newCancels });
           });
 
-          if (wasAutoBlocked) {
-            pendingAuthNotice = { msg: "تم حظر حسابك تلقائياً لتكرار الإلغاء 3 مرات.", isSuccess: false };
-            cleanupPrivateListeners();
-            await signOut(auth);
-            return;
-          }
           showToast("تم إلغاء الحجز وإتاحة الساعة.");
         } catch (err) {
           showToast(friendlyError(err), "error");
         }
       });
+    };
+
+    window.askRequestSameDayCancel = function (bookingId) {
+      const bk = appState.myBookings.find((b) => b.id === bookingId);
+      if (!bk || !appState.currentUser) return;
+      openConfirmModal(
+        "طلب إلغاء حجز نفس اليوم",
+        `الحجز في نفس اليوم (${formatDate(bk.date)} | ${formatHour(bk.hour)}). سيتم إرسال طلب إلغاء لصاحب الملعب وله حق القبول أو الرفض. هل تريد المتابعة؟`,
+        async () => {
+          try {
+            await updateDoc(doc(db, "bookings", bookingId), {
+              cancelRequested: true,
+              cancelRequestedAt: Date.now(),
+              cancelDecision: null
+            });
+            showToast("تم إرسال طلب الإلغاء إلى صاحب الملعب.");
+          } catch (err) {
+            showToast(friendlyError(err), "error");
+          }
+        }
+      );
     };
 
     function renderUserProfile() {
@@ -2549,26 +2513,40 @@ th { color: var(--muted); font-size: 0.8rem; font-weight: 700; background: var(-
       unsubAdminBookings = onSnapshot(collection(db, "bookings"), (snap) => {
         const list = [];
         const incomingIds = new Set();
+        const incomingCancelIds = new Set();
         const newlyArrived = [];
+        const newCancelRequests = [];
 
         snap.forEach((d) => {
           const data = d.data();
           list.push(data);
           incomingIds.add(data.id);
+          if (data.cancelRequested) incomingCancelIds.add(data.id);
+
           if (hasLoadedAdminBookingsOnce && !knownBookingIds.has(data.id) && data.status === "pending") {
             newlyArrived.push(data);
+          }
+          if (hasLoadedAdminBookingsOnce && data.cancelRequested && !knownCancelRequestIds.has(data.id)) {
+            newCancelRequests.push(data);
           }
         });
 
         knownBookingIds = incomingIds;
+        knownCancelRequestIds = incomingCancelIds;
         hasLoadedAdminBookingsOnce = true;
 
-        if (newlyArrived.length > 0) {
+        if (newCancelRequests.length > 0) {
+          playNewBookingChime();
+          const req = newCancelRequests[0];
+          const msg = `طلب إلغاء من ${req.userName} لحجز ${formatDate(req.date)} (${formatHour(req.hour)})`;
+          showToast(msg, "error");
+          sendBrowserNotification("Saaty — طلب إلغاء حجز", msg);
+        } else if (newlyArrived.length > 0) {
           playNewBookingChime();
           const first = newlyArrived[0];
           const msg = `حجز جديد من ${first.userName} يوم ${formatDate(first.date)} (${formatHour(first.hour)})`;
           showToast(msg);
-          sendBrowserNotification("ساعتي — حجز جديد", msg);
+          sendBrowserNotification("Saaty — حجز جديد", msg);
         }
 
         list.sort((a, b) => (a.date !== b.date ? a.date - b.date : a.hour - b.hour));
@@ -2597,13 +2575,13 @@ th { color: var(--muted); font-size: 0.8rem; font-weight: 700; background: var(-
       const users = appState.adminUsers;
       const collected = bookings.reduce((s, b) => s + (b.status === "pending" ? 0 : b.paidAmount), 0);
       const remaining = bookings.reduce((s, b) => s + b.remainingAmount, 0);
-      const pendingCount = bookings.filter((b) => b.status === "pending").length;
+      const cancelReqCount = bookings.filter((b) => b.cancelRequested).length;
       const blockedCount = users.filter((u) => u.blocked).length;
 
       el("adminKpis").innerHTML = `
         <div class="kpi-card"><div class="kpi-label">المحصّل فعلياً</div><div class="kpi-value text-emerald">${collected} ج</div></div>
         <div class="kpi-card"><div class="kpi-label">متبقي عند الحضور</div><div class="kpi-value text-amber">${remaining} ج</div></div>
-        <div class="kpi-card"><div class="kpi-label">بانتظار المراجعة</div><div class="kpi-value">${pendingCount}</div></div>
+        <div class="kpi-card"><div class="kpi-label">طلبات إلغاء معلقة</div><div class="kpi-value">${cancelReqCount}</div></div>
         <div class="kpi-card"><div class="kpi-label">العملاء / المحظورين</div><div class="kpi-value">${users.length} / ${blockedCount}</div></div>
       `;
     }
@@ -2611,7 +2589,8 @@ th { color: var(--muted); font-size: 0.8rem; font-weight: 700; background: var(-
     function renderAdminBookingsTable() {
       const q = el("adminSearchInput").value.trim().toLowerCase();
       const list = appState.adminBookings.filter((b) => {
-        if (adminFilter !== "all" && b.status !== adminFilter) return false;
+        if (adminFilter === "cancel_req" && !b.cancelRequested) return false;
+        if (adminFilter !== "all" && adminFilter !== "cancel_req" && b.status !== adminFilter) return false;
         if (!q) return true;
         return String(b.userName || "").toLowerCase().includes(q) || String(b.userPhone || "").includes(q) || formatDate(b.date).includes(q);
       });
@@ -2621,27 +2600,69 @@ th { color: var(--muted); font-size: 0.8rem; font-weight: 700; background: var(-
         return;
       }
 
-      const rows = list.map((b, i) => `
-        <tr>
-          <td>${i + 1}</td>
-          <td>${formatDate(b.date)}</td>
-          <td>${formatHour(b.hour)}</td>
-          <td><strong>${escapeHtml(b.userName)}</strong><br/><span class="muted" dir="ltr">${escapeHtml(b.userPhone)}</span></td>
-          <td>${methodLabel(b.method)}${b.sender ? `<br/><span class="muted" dir="ltr">من: ${escapeHtml(b.sender)}</span>` : ""}</td>
-          <td><strong>${b.paidAmount} ج</strong></td>
-          <td>${b.remainingAmount} ج</td>
-          <td>${statusBadgeHtml(b.status)}</td>
-          <td>
-            <div class="actions-cell">
-              ${(b.status === "pending" || b.status === "deposit") ? `<button class="btn btn-sm btn-verify" type="button" onclick="adminMarkPaid('${escapeHtml(b.id)}')">${b.status === "pending" ? "تأكيد استلام التحويل" : "تحصيل المتبقي"}</button>` : ""}
-              <button class="btn btn-sm btn-danger-outline" type="button" onclick="askAdminCancel('${escapeHtml(b.id)}')">تحرير الساعة</button>
-            </div>
-          </td>
-        </tr>
-      `).join("");
+      const rows = list.map((b, i) => {
+        const cancelActions = b.cancelRequested
+          ? `
+            <button class="btn btn-sm btn-verify" type="button" onclick="approveCancelRequest('${escapeHtml(b.id)}')">قبول الإلغاء</button>
+            <button class="btn btn-sm btn-ghost" type="button" onclick="rejectCancelRequest('${escapeHtml(b.id)}')">رفض الطلب</button>
+          `
+          : `<button class="btn btn-sm btn-danger-outline" type="button" onclick="askAdminCancel('${escapeHtml(b.id)}')">تحرير الساعة</button>`;
+
+        return `
+          <tr>
+            <td>${i + 1}</td>
+            <td>${formatDate(b.date)}</td>
+            <td>${formatHour(b.hour)}</td>
+            <td><strong>${escapeHtml(b.userName)}</strong><br/><span class="muted" dir="ltr">${escapeHtml(b.userPhone)}</span></td>
+            <td>${methodLabel(b.method)}${b.sender ? `<br/><span class="muted" dir="ltr">من: ${escapeHtml(b.sender)}</span>` : ""}</td>
+            <td><strong>${b.paidAmount} ج</strong></td>
+            <td>${b.remainingAmount} ج</td>
+            <td>${statusBadgeHtml(b)}</td>
+            <td>
+              <div class="actions-cell">
+                ${(b.status === "pending" || b.status === "deposit") ? `<button class="btn btn-sm btn-verify" type="button" onclick="adminMarkPaid('${escapeHtml(b.id)}')">${b.status === "pending" ? "تأكيد استلام التحويل" : "تحصيل المتبقي"}</button>` : ""}
+                ${cancelActions}
+              </div>
+            </td>
+          </tr>
+        `;
+      }).join("");
 
       el("adminBookingsTable").innerHTML = `<table><thead><tr><th>#</th><th>التاريخ</th><th>الساعة</th><th>العميل</th><th>وسيلة الدفع</th><th>المدفوع</th><th>المتبقي</th><th>الحالة</th><th>إدارة</th></tr></thead><tbody>${rows}</tbody></table>`;
     }
+
+    window.approveCancelRequest = function (bookingId) {
+      const b = appState.adminBookings.find((x) => x.id === bookingId);
+      if (!b) return;
+      openConfirmModal(
+        "قبول طلب الإلغاء وتحرير الساعة",
+        `هل تريد قبول طلب إلغاء حجز ${b.userName} يوم ${formatDate(b.date)} (${formatHour(b.hour)}) وإتاحة الساعة؟`,
+        async () => {
+          try {
+            const batch = writeBatch(db);
+            batch.delete(doc(db, "bookings", bookingId));
+            batch.delete(doc(db, "slots", bookingId));
+            await batch.commit();
+            showToast("تم قبول طلب الإلغاء وتحرير الساعة.");
+          } catch (err) {
+            showToast(friendlyError(err), "error");
+          }
+        }
+      );
+    };
+
+    window.rejectCancelRequest = async function (bookingId) {
+      try {
+        await updateDoc(doc(db, "bookings", bookingId), {
+          cancelRequested: false,
+          cancelDecision: "rejected",
+          cancelDecidedAt: Date.now()
+        });
+        showToast("تم رفض طلب الإلغاء والإبقاء على الحجز.");
+      } catch (err) {
+        showToast(friendlyError(err), "error");
+      }
+    };
 
     window.adminMarkPaid = async function (bookingId) {
       try {
@@ -2701,8 +2722,8 @@ th { color: var(--muted); font-size: 0.8rem; font-weight: 700; background: var(-
           card.className = "slot-card available";
           card.innerHTML = `<div class="slot-top"><span class="slot-hour">${formatHour(h)}</span><span class="badge badge-free">متاحة</span></div><div class="slot-meta">سعر الساعة: ${PRICE} جنيه</div>`;
         } else {
-          card.className = `slot-card ${b.status === "pending" ? "pending-slot" : "booked"}`;
-          card.innerHTML = `<div class="slot-top"><span class="slot-hour">${formatHour(h)}</span>${statusBadgeHtml(b.status)}</div><div class="slot-meta">${escapeHtml(b.userName)} (${escapeHtml(b.userPhone)})</div>`;
+          card.className = `slot-card ${b.status === "pending" || b.cancelRequested ? "pending-slot" : "booked"}`;
+          card.innerHTML = `<div class="slot-top"><span class="slot-hour">${formatHour(h)}</span>${statusBadgeHtml(b)}</div><div class="slot-meta">${escapeHtml(b.userName)} (${escapeHtml(b.userPhone)})</div>`;
         }
         container.appendChild(card);
       }
@@ -2786,7 +2807,7 @@ th { color: var(--muted); font-size: 0.8rem; font-weight: 700; background: var(-
           showToast(`تم حظر العميل "${u.name}".`);
         });
       } else {
-        updateDoc(doc(db, "users", uid), { blocked: false, cancelCount: 0 }).then(() => showToast(`تم فك الحظر عن "${u.name}".`));
+        updateDoc(doc(db, "users", uid), { blocked: false }).then(() => showToast(`تم فك الحظر عن "${u.name}".`));
       }
     };
 
@@ -2799,7 +2820,6 @@ th { color: var(--muted); font-size: 0.8rem; font-weight: 700; background: var(-
 
     function renderAdminSettings() {
       if (el("toggleSelfSignup")) el("toggleSelfSignup").checked = Boolean(appState.settings.allowSelfSignup);
-      if (el("toggleAutoBlock")) el("toggleAutoBlock").checked = Boolean(appState.settings.autoBlockOnCancels);
       if (el("settingWalletNumber") && document.activeElement !== el("settingWalletNumber")) {
         el("settingWalletNumber").value = appState.payment.walletNumber || "";
       }
@@ -2966,14 +2986,20 @@ th { color: var(--muted); font-size: 0.8rem; font-weight: 700; background: var(-
 
       el("newBookingBadgeBtn")?.addEventListener("click", () => {
         switchAdminTab("allBookings");
-        document.querySelectorAll("[data-filter]").forEach((b) => b.classList.toggle("active", b.dataset.filter === "pending"));
-        adminFilter = "pending";
+        const hasCancelReq = appState.adminBookings.some((b) => b.cancelRequested);
+        const targetFilter = hasCancelReq ? "cancel_req" : "pending";
+        document.querySelectorAll("[data-filter]").forEach((b) => b.classList.toggle("active", b.dataset.filter === targetFilter));
+        adminFilter = targetFilter;
         renderAdminBookingsTable();
       });
 
-      const tomorrow = dateIntToInput(todayDateInt(1));
-      if (el("userDateInput")) el("userDateInput").value = tomorrow;
-      if (el("adminDateInput")) el("adminDateInput").value = tomorrow;
+      const todayStr = dateIntToInput(todayDateInt(0));
+      const tomorrowStr = dateIntToInput(todayDateInt(1));
+      if (el("userDateInput")) {
+        el("userDateInput").min = todayStr;
+        el("userDateInput").value = tomorrowStr;
+      }
+      if (el("adminDateInput")) el("adminDateInput").value = tomorrowStr;
 
       el("tabLogin")?.addEventListener("click", () => switchAuthTab("login"));
       el("tabSignup")?.addEventListener("click", () => switchAuthTab("signup"));
@@ -2991,6 +3017,11 @@ th { color: var(--muted); font-size: 0.8rem; font-weight: 700; background: var(-
       document.querySelectorAll("[data-admin-tab]").forEach((btn) => btn.addEventListener("click", () => switchAdminTab(btn.dataset.adminTab)));
 
       el("userDateInput")?.addEventListener("change", () => {
+        const chosen = inputToDateInt(el("userDateInput").value);
+        if (chosen !== -1 && chosen < todayDateInt(0)) {
+          el("userDateInput").value = todayStr;
+          showToast("لا يمكن اختيار تاريخ سابق لليوم.", "error");
+        }
         document.querySelectorAll("[data-offset]").forEach((b) => b.classList.remove("active"));
         subscribeUserDateSlots();
       });
@@ -3009,15 +3040,6 @@ th { color: var(--muted); font-size: 0.8rem; font-weight: 700; background: var(-
       el("paymentForm")?.addEventListener("submit", handlePaymentSubmit);
       el("btnCancelModal")?.addEventListener("click", () => el("bookingModal").classList.add("hidden"));
       el("btnCancelModal2")?.addEventListener("click", () => el("bookingModal").classList.add("hidden"));
-
-      el("cardNumber")?.addEventListener("input", (e) => {
-        const digits = e.target.value.replace(/\D/g, "").slice(0, 16);
-        e.target.value = digits.replace(/(.{4})/g, "$1 ").trim();
-      });
-      el("cardExpiry")?.addEventListener("input", (e) => {
-        const digits = e.target.value.replace(/\D/g, "").slice(0, 4);
-        e.target.value = digits.length > 2 ? `${digits.slice(0, 2)}/${digits.slice(2)}` : digits;
-      });
 
       document.querySelectorAll("[data-filter]").forEach((btn) => {
         btn.addEventListener("click", () => {
@@ -3047,16 +3069,7 @@ th { color: var(--muted); font-size: 0.8rem; font-weight: 700; background: var(-
 
       el("toggleSelfSignup")?.addEventListener("change", async (e) => {
         try {
-          await setDoc(doc(db, "config", "settings"), { allowSelfSignup: e.target.checked, autoBlockOnCancels: el("toggleAutoBlock").checked }, { merge: true });
-          showToast("تم تحديث البيانات بنجاح.");
-        } catch (err) {
-          showToast(`حدث خطأ أثناء تحديث البيانات: ${friendlyError(err)}`, "error");
-        }
-      });
-
-      el("toggleAutoBlock")?.addEventListener("change", async (e) => {
-        try {
-          await setDoc(doc(db, "config", "settings"), { allowSelfSignup: el("toggleSelfSignup").checked, autoBlockOnCancels: e.target.checked }, { merge: true });
+          await setDoc(doc(db, "config", "settings"), { allowSelfSignup: e.target.checked }, { merge: true });
           showToast("تم تحديث البيانات بنجاح.");
         } catch (err) {
           showToast(`حدث خطأ أثناء تحديث البيانات: ${friendlyError(err)}`, "error");
