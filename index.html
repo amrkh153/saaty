@@ -371,13 +371,29 @@ body {
   color: #ffffff;
 }
 
-/* لاعب كرة القدم الكرتوني 3D بدقنه ولبس الكورة على الجنب التاني */
+/* صورة شخصية أبو تريكة الكرتونية المتحركة */
 .player-3d-stage-clean {
-  width: min(350px, 88vw);
-  height: 370px;
+  width: min(330px, 88vw);
+  min-height: 360px;
   justify-self: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  perspective: 950px;
   position: relative;
   pointer-events: none;
+}
+
+.aboutrika-motion-img {
+  width: 100%;
+  max-height: 390px;
+  height: auto;
+  object-fit: contain;
+  object-position: center;
+  border-radius: 22px;
+  box-shadow: 0 20px 44px rgba(0, 0, 0, 0.45);
+  transform-style: preserve-3d;
+  will-change: transform;
 }
 
 /* ---------- بانر الترحيب الداخلي (مرحباً + اسم الشخص فقط) ---------- */
@@ -860,7 +876,7 @@ th { color: var(--muted); font-size: 0.8rem; font-weight: 700; background: var(-
   </style>
 </head>
 <body>
-  <!-- شاشة الترحيب باللون الأخضر الموحد + أبو تريكة الكرتوني 3D بدقنه ولبس الكورة -->
+  <!-- شاشة الترحيب باللون الأخضر الموحد + صورة أبو تريكة الكرتونية -->
   <section id="welcome3dScreen" class="welcome-3d-gate">
     <video
       id="mfScrubVideo"
@@ -906,7 +922,7 @@ th { color: var(--muted); font-size: 0.8rem; font-weight: 700; background: var(-
         <div class="aboutrika-spotlight">
           <img
             class="aboutrika-photo"
-            src="https://publish.eastleighvoice.co.ke/mugera_lock/uploads/2023/12/gettyimages-158021277-612x612-1.jpg"
+            src="./Gemini_Generated_Image_72n2wm72n2wm72n2.jpeg"
             alt="محمد أبو تريكة في الملعب"
           />
           <div>
@@ -925,8 +941,15 @@ th { color: var(--muted); font-size: 0.8rem; font-weight: 700; background: var(-
         </div>
       </div>
 
-      <!-- شخصية أبو تريكة الكرتونية 3D بدقنه ولبس الكورة على الجنب التاني -->
-      <div id="player3dContainer" class="player-3d-stage-clean" aria-label="شخصية أبو تريكة الكرتونية 3D"></div>
+      <!-- صورة شخصية أبو تريكة الكرتونية المتحركة مع الماوس -->
+      <div id="player3dContainer" class="player-3d-stage-clean" aria-label="شخصية أبو تريكة الكرتونية">
+        <img
+          id="aboutrikaMotionImg"
+          class="aboutrika-motion-img"
+          src="./Gemini_Generated_Image_72n2wm72n2wm72n2.jpeg"
+          alt="محمد أبو تريكة بقميص أخضر وشورت أبيض وكورة قدم"
+        />
+      </div>
     </div>
 
     <div style="position: relative; z-index: 5; font-size: 0.85rem; color: #cbe2d7; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px;">
@@ -1420,7 +1443,7 @@ th { color: var(--muted); font-size: 0.8rem; font-weight: 700; background: var(-
     </div>
   </div>
 
-  <!-- تحريك فيديو الخلفية مع الماوس + شخصية أبو تريكة الكرتونية 3D بدقنه ولبس الكورة -->
+  <!-- تحريك فيديو الخلفية مع الماوس + حركة صورة أبو تريكة الكرتونية -->
   <script type="module">
     import * as THREE from "https://esm.sh/three@0.170.0";
 
@@ -1458,180 +1481,6 @@ th { color: var(--muted); font-size: 0.8rem; font-weight: 700; background: var(-
       });
     }
 
-    function createAboutrikaCartoonRig() {
-      const group = new THREE.Group();
-
-      const jerseyMat = new THREE.MeshStandardMaterial({ color: 0x1f7a5c, roughness: 0.35, metalness: 0.05 });
-      const trimMat = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.3 });
-      const skinMat = new THREE.MeshStandardMaterial({ color: 0xe2a773, roughness: 0.48 });
-      const hairBeardMat = new THREE.MeshStandardMaterial({ color: 0x14171a, roughness: 0.72 });
-      const eyeWhiteMat = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.2 });
-      const pupilMat = new THREE.MeshStandardMaterial({ color: 0x0f172a, roughness: 0.2 });
-      const shortsMat = new THREE.MeshStandardMaterial({ color: 0xf8fafc, roughness: 0.4 });
-      const sockMat = new THREE.MeshStandardMaterial({ color: 0x1f7a5c, roughness: 0.42 });
-      const bootMat = new THREE.MeshStandardMaterial({ color: 0x111827, roughness: 0.28, metalness: 0.18 });
-
-      // تيشيرت كرة قدم أخضر بأكمام وياقة وخطوط بيضاء
-      const torso = new THREE.Mesh(new THREE.CylinderGeometry(0.39, 0.35, 0.98, 28), jerseyMat);
-      torso.position.y = 1.12;
-      group.add(torso);
-
-      const collar = new THREE.Mesh(new THREE.TorusGeometry(0.17, 0.036, 12, 24), trimMat);
-      collar.rotation.x = Math.PI / 2;
-      collar.position.y = 1.61;
-      group.add(collar);
-
-      const leftStripe = new THREE.Mesh(new THREE.BoxGeometry(0.055, 0.96, 0.14), trimMat);
-      leftStripe.position.set(-0.36, 1.12, 0.06);
-      group.add(leftStripe);
-
-      const rightStripe = new THREE.Mesh(new THREE.BoxGeometry(0.055, 0.96, 0.14), trimMat);
-      rightStripe.position.set(0.36, 1.12, 0.06);
-      group.add(rightStripe);
-
-      // الرأس الكرتوني مع الدقن والشنب
-      const headGroup = new THREE.Group();
-      headGroup.position.y = 1.98;
-      group.add(headGroup);
-
-      const head = new THREE.Mesh(new THREE.SphereGeometry(0.34, 32, 32), skinMat);
-      head.scale.set(0.96, 1.08, 0.98);
-      headGroup.add(head);
-
-      const hairTop = new THREE.Mesh(
-        new THREE.SphereGeometry(0.355, 28, 28, 0, Math.PI * 2, 0, Math.PI * 0.52),
-        hairBeardMat
-      );
-      hairTop.position.set(0, 0.05, -0.02);
-      headGroup.add(hairTop);
-
-      const browGeo = new THREE.BoxGeometry(0.11, 0.028, 0.03);
-      const leftBrow = new THREE.Mesh(browGeo, hairBeardMat);
-      leftBrow.position.set(-0.11, 0.1, 0.31);
-      leftBrow.rotation.z = 0.08;
-      headGroup.add(leftBrow);
-
-      const rightBrow = new THREE.Mesh(browGeo, hairBeardMat);
-      rightBrow.position.set(0.11, 0.1, 0.31);
-      rightBrow.rotation.z = -0.08;
-      headGroup.add(rightBrow);
-
-      const eyeGeo = new THREE.SphereGeometry(0.052, 16, 16);
-      const pupilGeo = new THREE.SphereGeometry(0.026, 12, 12);
-
-      [-0.11, 0.11].forEach((xPos) => {
-        const eye = new THREE.Mesh(eyeGeo, eyeWhiteMat);
-        eye.position.set(xPos, 0.03, 0.3);
-        headGroup.add(eye);
-
-        const pupil = new THREE.Mesh(pupilGeo, pupilMat);
-        pupil.position.set(xPos, 0.03, 0.345);
-        headGroup.add(pupil);
-      });
-
-      const nose = new THREE.Mesh(new THREE.SphereGeometry(0.045, 16, 16), skinMat);
-      nose.scale.set(0.9, 1.15, 1.1);
-      nose.position.set(0, -0.03, 0.34);
-      headGroup.add(nose);
-
-      // الذقن والشنب المحددين
-      const jawBeard = new THREE.Mesh(
-        new THREE.SphereGeometry(0.335, 28, 24, 0, Math.PI * 2, Math.PI * 0.54, Math.PI * 0.42),
-        hairBeardMat
-      );
-      jawBeard.scale.set(0.97, 1.06, 0.99);
-      jawBeard.position.set(0, -0.02, 0.015);
-      headGroup.add(jawBeard);
-
-      const chinBeard = new THREE.Mesh(new THREE.SphereGeometry(0.12, 18, 18), hairBeardMat);
-      chinBeard.scale.set(1.2, 0.75, 0.85);
-      chinBeard.position.set(0, -0.25, 0.24);
-      headGroup.add(chinBeard);
-
-      const mustache = new THREE.Mesh(new THREE.TorusGeometry(0.085, 0.022, 10, 20, Math.PI), hairBeardMat);
-      mustache.position.set(0, -0.11, 0.325);
-      headGroup.add(mustache);
-
-      const smile = new THREE.Mesh(new THREE.TorusGeometry(0.075, 0.018, 10, 20, Math.PI), trimMat);
-      smile.rotation.x = Math.PI;
-      smile.position.set(0, -0.135, 0.322);
-      headGroup.add(smile);
-
-      // الذراعان
-      const sleeveGeo = new THREE.CylinderGeometry(0.12, 0.11, 0.25, 18);
-      const armGeo = new THREE.CapsuleGeometry(0.085, 0.36, 8, 16);
-
-      const waveSleeve = new THREE.Mesh(sleeveGeo, jerseyMat);
-      waveSleeve.position.set(-0.46, 1.48, 0.05);
-      waveSleeve.rotation.z = -0.65;
-      group.add(waveSleeve);
-
-      const waveArm = new THREE.Mesh(armGeo, skinMat);
-      waveArm.position.set(-0.66, 1.66, 0.12);
-      waveArm.rotation.z = -0.85;
-      group.add(waveArm);
-
-      const hipSleeve = new THREE.Mesh(sleeveGeo, jerseyMat);
-      hipSleeve.position.set(0.45, 1.44, -0.02);
-      hipSleeve.rotation.z = 0.42;
-      group.add(hipSleeve);
-
-      const hipArm = new THREE.Mesh(armGeo, skinMat);
-      hipArm.position.set(0.54, 1.12, 0.04);
-      hipArm.rotation.z = 0.25;
-      group.add(hipArm);
-
-      // شورت أبيض + جوارب خضراء + حذاء كورة + كورة قدم
-      const shorts = new THREE.Mesh(new THREE.CylinderGeometry(0.36, 0.39, 0.35, 24), shortsMat);
-      shorts.position.y = 0.52;
-      group.add(shorts);
-
-      const legGeo = new THREE.CapsuleGeometry(0.098, 0.5, 8, 16);
-      const sockGeo = new THREE.CylinderGeometry(0.095, 0.085, 0.32, 18);
-      const bootGeo = new THREE.BoxGeometry(0.17, 0.11, 0.33);
-
-      const leftLeg = new THREE.Mesh(legGeo, skinMat);
-      leftLeg.position.set(-0.18, 0.24, 0.02);
-      group.add(leftLeg);
-
-      const leftSock = new THREE.Mesh(sockGeo, sockMat);
-      leftSock.position.set(-0.18, 0.04, 0.03);
-      group.add(leftSock);
-
-      const leftBoot = new THREE.Mesh(bootGeo, bootMat);
-      leftBoot.position.set(-0.18, -0.14, 0.08);
-      group.add(leftBoot);
-
-      const rightLeg = new THREE.Mesh(legGeo, skinMat);
-      rightLeg.position.set(0.18, 0.34, 0.22);
-      rightLeg.rotation.x = -0.55;
-      group.add(rightLeg);
-
-      const rightSock = new THREE.Mesh(sockGeo, sockMat);
-      rightSock.position.set(0.18, 0.18, 0.36);
-      rightSock.rotation.x = -0.25;
-      group.add(rightSock);
-
-      const rightBoot = new THREE.Mesh(bootGeo, bootMat);
-      rightBoot.position.set(0.18, 0.04, 0.44);
-      group.add(rightBoot);
-
-      const ballMesh = new THREE.Mesh(
-        new THREE.IcosahedronGeometry(0.24, 1),
-        new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.22 })
-      );
-      ballMesh.position.set(0.18, -0.16, 0.44);
-      group.add(ballMesh);
-
-      const ballWire = new THREE.Mesh(
-        new THREE.IcosahedronGeometry(0.244, 1),
-        new THREE.MeshStandardMaterial({ color: 0x0f172a, roughness: 0.4, wireframe: true })
-      );
-      ballMesh.add(ballWire);
-
-      return { group, headGroup, waveArm, ballMesh };
-    }
-
     let mouseX = 0;
     let mouseY = 0;
     window.addEventListener("mousemove", (e) => {
@@ -1639,28 +1488,9 @@ th { color: var(--muted); font-size: 0.8rem; font-weight: 700; background: var(-
       mouseY = (e.clientY / window.innerHeight) * 2 - 1;
     }, { passive: true });
 
-    let playerStage = null;
-    const stageBox = document.getElementById("player3dContainer");
-    if (stageBox) {
-      const scene = new THREE.Scene();
-      const w = Math.max(stageBox.clientWidth, 260);
-      const h = Math.max(stageBox.clientHeight, 320);
-      const camera = new THREE.PerspectiveCamera(42, w / h, 0.1, 100);
-      camera.position.set(0, 1.15, 4.7);
-      const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
-      renderer.setSize(w, h);
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-      stageBox.appendChild(renderer.domElement);
-
-      scene.add(new THREE.HemisphereLight(0xa7f3d0, 0x052e16, 1.8));
-      const dirLight = new THREE.DirectionalLight(0xffffff, 2.3);
-      dirLight.position.set(3, 5, 4);
-      scene.add(dirLight);
-
-      const rig = createAboutrikaCartoonRig();
-      scene.add(rig.group);
-      playerStage = { el: stageBox, scene, camera, renderer, rig };
-    }
+    const motionImg = document.getElementById("aboutrikaMotionImg");
+    let currentRotX = 0;
+    let currentRotY = 0;
 
     const bgCanvas = document.getElementById("threeBgCanvas");
     let bgScene = null;
@@ -1687,11 +1517,6 @@ th { color: var(--muted); font-size: 0.8rem; font-weight: 700; background: var(-
     }
 
     window.addEventListener("resize", () => {
-      if (playerStage && playerStage.el.clientWidth > 0 && playerStage.el.clientHeight > 0) {
-        playerStage.camera.aspect = playerStage.el.clientWidth / playerStage.el.clientHeight;
-        playerStage.camera.updateProjectionMatrix();
-        playerStage.renderer.setSize(playerStage.el.clientWidth, playerStage.el.clientHeight);
-      }
       if (bgRenderer && bgCam) {
         bgCam.aspect = window.innerWidth / window.innerHeight;
         bgCam.updateProjectionMatrix();
@@ -1704,15 +1529,15 @@ th { color: var(--muted); font-size: 0.8rem; font-weight: 700; background: var(-
       requestAnimationFrame(animate);
       const t = clock.getElapsedTime();
 
-      if (playerStage) {
-        playerStage.rig.group.rotation.y += (mouseX * 0.75 - playerStage.rig.group.rotation.y) * 0.07;
-        playerStage.rig.headGroup.rotation.y += (mouseX * 0.35 - playerStage.rig.headGroup.rotation.y) * 0.09;
-        playerStage.rig.headGroup.rotation.x += (-mouseY * 0.25 - playerStage.rig.headGroup.rotation.x) * 0.09;
-        playerStage.rig.waveArm.rotation.z = -0.85 + Math.sin(t * 3.2) * 0.14;
-        playerStage.rig.group.position.y = Math.sin(t * 2.2) * 0.05;
-        playerStage.rig.ballMesh.rotation.x = t * 2.2;
-        playerStage.rig.ballMesh.rotation.y = t * 2.8;
-        playerStage.renderer.render(playerStage.scene, playerStage.camera);
+      if (motionImg) {
+        const targetRotY = mouseX * 12;
+        const targetRotX = -mouseY * 9;
+        currentRotX += (targetRotX - currentRotX) * 0.08;
+        currentRotY += (targetRotY - currentRotY) * 0.08;
+        const floatY = Math.sin(t * 2.1) * 5;
+
+        motionImg.style.transform =
+          `translate3d(0px, ${floatY.toFixed(2)}px, 0px) rotateX(${currentRotX.toFixed(2)}deg) rotateY(${currentRotY.toFixed(2)}deg)`;
       }
 
       if (bgRenderer && bgScene && bgCam) {
