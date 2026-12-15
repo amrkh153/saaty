@@ -7,8 +7,12 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://db.onlinewebfonts.com/c/5ac3fe7c6abd2f62067f266d89671492?family=HelveticaNowDisplay-Medium" />
+  <link rel="stylesheet" href="https://db.onlinewebfonts.com/c/1aa3377e489837a26d019bba501e779d?family=HelveticaNowDisplayW01-Rg" />
   <style>
 :root {
+  --font-heading: 'HelveticaNowDisplay-Medium', 'Cairo', sans-serif;
+  --font-body: 'HelveticaNowDisplayW01-Rg', 'Cairo', sans-serif;
   --bg: #f4f7f5;
   --surface: #ffffff;
   --surface-soft: #eef4f0;
@@ -18,8 +22,6 @@
   --primary: #1f7a5c;
   --primary-dark: #165c44;
   --primary-soft: rgba(31, 122, 92, 0.12);
-  --dark: #0f1915;
-  --dark-2: #1c2c25;
   --danger: #c93b3b;
   --danger-soft: rgba(201, 59, 59, 0.12);
   --amber: #c2781d;
@@ -32,36 +34,33 @@
 }
 
 :root[data-theme="dark"] {
-  --bg: #0c1310;
-  --surface: #141f1a;
-  --surface-soft: #101915;
-  --text: #e9f1ed;
+  --bg: #080d0b;
+  --surface: #121b17;
+  --surface-soft: #0d1411;
+  --text: #eef6f2;
   --muted: #8fa69b;
-  --border: rgba(233, 241, 237, 0.11);
+  --border: rgba(238, 246, 242, 0.12);
   --primary: #34a87a;
   --primary-dark: #258760;
-  --primary-soft: rgba(52, 168, 122, 0.15);
+  --primary-soft: rgba(52, 168, 122, 0.16);
   --danger-soft: rgba(201, 59, 59, 0.18);
   --amber-soft: rgba(194, 120, 29, 0.18);
   --blue-soft: rgba(43, 108, 176, 0.18);
-  --shadow: 0 12px 30px rgba(0, 0, 0, 0.36);
+  --shadow: 0 14px 34px rgba(0, 0, 0, 0.45);
 }
 
-*,
-*::before,
-*::after {
+*, *::before, *::after {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
 }
 
 body {
-  font-family: "Cairo", "Segoe UI", Tahoma, sans-serif;
+  font-family: var(--font-body);
   background: var(--bg);
   color: var(--text);
   line-height: 1.6;
   min-height: 100vh;
-  transition: background-color 260ms var(--ease-motion), color 260ms var(--ease-motion);
 }
 
 .hidden {
@@ -73,72 +72,342 @@ body {
   margin: 0 auto;
 }
 
-/* ---------- Light 3D & Motion Keyframes ---------- */
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+@keyframes floatAboutrika {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-5px); }
+}
+
 @keyframes motionReveal {
-  from {
-    opacity: 0;
-    transform: translateY(10px) scale(0.985);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-  }
+  from { opacity: 0; transform: translateY(10px) scale(0.985); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
 }
 
-@keyframes ballRoll3D {
-  0% {
-    transform: perspective(500px) translateY(0) rotate3d(0.35, 1, 0.15, 0deg);
-  }
-  40% {
-    transform: perspective(500px) translateY(-6px) rotate3d(0.35, 1, 0.15, 165deg) scale(1.08);
-  }
-  75% {
-    transform: perspective(500px) translateY(1px) rotate3d(0.35, 1, 0.15, 300deg) scale(0.98);
-  }
-  100% {
-    transform: perspective(500px) translateY(0) rotate3d(0.35, 1, 0.15, 360deg) scale(1);
-  }
+@keyframes ball3dSpin {
+  0% { transform: rotateX(18deg) rotateY(0deg) rotateZ(0deg); }
+  50% { transform: rotateX(-16deg) rotateY(180deg) rotateZ(12deg); }
+  100% { transform: rotateX(18deg) rotateY(360deg) rotateZ(0deg); }
 }
 
-@keyframes pendingSoftPulse {
-  0%, 100% {
-    box-shadow: 0 0 0 0 rgba(194, 120, 29, 0.25);
-  }
-  50% {
-    box-shadow: 0 0 0 6px rgba(194, 120, 29, 0);
-  }
+/* ---------- لودينج كورة 3D بتلف ---------- */
+.ball-3d-loader {
+  width: 54px;
+  height: 54px;
+  perspective: 420px;
+  display: inline-grid;
+  place-items: center;
+  flex-shrink: 0;
 }
 
-.logo-mark,
-.brand {
-  perspective: 700px;
+.ball-3d-loader.sm {
+  width: 24px;
+  height: 24px;
 }
 
-.ball-motion-svg {
-  transform-origin: center;
+.ball-3d-sphere {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 30% 28%, #ffffff 0%, #e5f9f0 32%, #34a87a 75%, #0b2d1f 100%);
+  box-shadow:
+    inset -6px -6px 12px rgba(0, 0, 0, 0.45),
+    inset 4px 4px 10px rgba(255, 255, 255, 0.65),
+    0 8px 18px rgba(52, 168, 122, 0.35);
+  border: 1.5px solid rgba(255, 255, 255, 0.45);
+  position: relative;
   transform-style: preserve-3d;
-  transition: transform 280ms var(--ease-motion);
+  animation: ball3dSpin 2.2s linear infinite;
 }
 
-.ball-motion-svg.is-rolling {
-  animation: ballRoll3D 720ms var(--ease-motion);
+.ball-3d-sphere::before {
+  content: "⚽";
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-size: 0.72em;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.4));
 }
 
-.logo-mark:hover .ball-motion-svg,
-.brand:hover .ball-motion-svg {
-  transform: perspective(500px) rotate3d(0.25, 1, 0.1, 36deg) scale(1.08);
+/* ---------- شاشة الترحيب 3D (أبو تريكة + لاعب 3D) قبل الدخول ---------- */
+.welcome-3d-gate {
+  position: relative;
+  min-height: 100vh;
+  width: 100%;
+  overflow: hidden;
+  background: radial-gradient(circle at 75% 35%, #163729 0%, #09110d 55%, #050807 100%);
+  color: #ffffff;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 24px clamp(20px, 5vw, 56px);
 }
 
-/* ---------- Loading & Auth Screen ---------- */
+#threeBgCanvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.gate-topbar {
+  position: relative;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.gate-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-heading);
+  font-size: clamp(22px, 3vw, 28px);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.gate-grid {
+  position: relative;
+  z-index: 5;
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  align-items: center;
+  gap: 28px;
+  margin: auto 0;
+  padding: 20px 0;
+}
+
+.gate-copy {
+  max-width: 600px;
+}
+
+.gate-intro-blur {
+  font-size: clamp(18px, 3.2vw, 26px);
+  line-height: 1.35;
+  color: #fff;
+  filter: blur(2.5px);
+  opacity: 0.92;
+  margin-bottom: 14px;
+  user-select: none;
+}
+
+.gate-welcome-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(52, 168, 122, 0.18);
+  border: 1px solid rgba(52, 168, 122, 0.5);
+  color: #7ef0bf;
+  font-weight: 800;
+  font-size: 0.9rem;
+  margin-bottom: 12px;
+}
+
+.gate-typewriter {
+  font-size: clamp(20px, 3.6vw, 30px);
+  line-height: 1.35;
+  font-weight: 700;
+  min-height: 76px;
+  margin-bottom: 18px;
+}
+
+.cursor-bar {
+  display: inline-block;
+  width: 2px;
+  height: 1.1em;
+  background: #ffffff;
+  vertical-align: middle;
+  margin-right: 4px;
+  animation: blink 1s step-end infinite;
+}
+
+.aboutrika-spotlight {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 14px 18px;
+  border-radius: 18px;
+  background: rgba(12, 22, 18, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  backdrop-filter: blur(10px);
+  margin-bottom: 22px;
+  animation: floatAboutrika 4.2s ease-in-out infinite;
+}
+
+.aboutrika-avatar {
+  width: 70px;
+  height: 70px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  background: linear-gradient(145deg, #219668, #0f4b34);
+  border: 2px solid #7ef0bf;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45);
+}
+
+.aboutrika-name {
+  font-size: 1.12rem;
+  font-weight: 800;
+  color: #ffffff;
+}
+
+.aboutrika-quote {
+  font-size: 0.94rem;
+  color: #d7ebe2;
+  margin-top: 2px;
+}
+
+.gate-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity 0.4s ease, transform 0.4s ease;
+}
+
+.gate-pills.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.pill-light {
+  background: #ffffff;
+  color: #000000;
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  border-radius: 999px;
+  padding: 8px 18px;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 200ms, color 200ms, transform 180ms;
+}
+
+.pill-light:hover {
+  background: #000000;
+  color: #ffffff;
+  transform: translateY(-2px);
+}
+
+.pill-outline {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: transparent;
+  color: #ffffff;
+  border: 1px solid #ffffff;
+  border-radius: 999px;
+  padding: 8px 18px;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 200ms, color 200ms;
+}
+
+.pill-outline:hover {
+  background: #ffffff;
+  color: #000000;
+}
+
+.player-3d-card {
+  justify-self: center;
+  width: min(360px, 100%);
+  padding: 18px;
+  border-radius: 22px;
+  background: rgba(12, 20, 16, 0.68);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(12px);
+  text-align: center;
+}
+
+.player-3d-stage {
+  height: 290px;
+  width: 100%;
+  border-radius: 16px;
+  background: radial-gradient(circle at 50% 35%, rgba(52, 168, 122, 0.24), rgba(6, 11, 8, 0.85));
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  position: relative;
+}
+
+.player-3d-caption {
+  margin-top: 12px;
+  font-weight: 800;
+  font-size: 1rem;
+  color: #ffffff;
+}
+
+.player-3d-sub {
+  font-size: 0.84rem;
+  color: #9cb8ab;
+}
+
+/* ---------- بانر الترحيب الداخلي (بالاسم + أبو تريكة + 3D من جوا) ---------- */
+.inside-welcome-banner {
+  display: grid;
+  grid-template-columns: 1.35fr 0.65fr;
+  align-items: center;
+  gap: 16px;
+  padding: 16px 20px;
+  border-radius: var(--radius);
+  background: linear-gradient(120deg, var(--surface) 0%, var(--primary-soft) 100%);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+  margin-bottom: 18px;
+  animation: motionReveal 280ms var(--ease-motion) both;
+}
+
+.inside-welcome-top {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.inside-welcome-title {
+  font-size: clamp(1.15rem, 2.2vw, 1.5rem);
+  font-weight: 800;
+  color: var(--text);
+}
+
+.inside-welcome-sub {
+  font-size: 0.92rem;
+  color: var(--muted);
+  margin-top: 2px;
+}
+
+.inside-3d-mini-stage {
+  height: 118px;
+  width: 100%;
+  border-radius: 14px;
+  background: radial-gradient(circle at 50% 40%, rgba(52, 168, 122, 0.22), rgba(8, 13, 11, 0.65));
+  border: 1px solid var(--border);
+  overflow: hidden;
+  position: relative;
+}
+
+/* ---------- باقي واجهة ساعتي ---------- */
 .auth-screen {
   min-height: 100vh;
   display: grid;
   place-items: center;
   padding: 24px 16px;
-  background:
-    radial-gradient(circle at 20% 20%, rgba(52, 168, 122, 0.14), transparent 42%),
-    radial-gradient(circle at 80% 80%, rgba(31, 122, 92, 0.12), transparent 45%),
-    linear-gradient(155deg, #0b120f 0%, #111c17 60%, #14261f 100%);
+  background: linear-gradient(155deg, #0b120f 0%, #111c17 60%, #14261f 100%);
 }
 
 .loading-box {
@@ -150,67 +419,25 @@ body {
   font-weight: 700;
 }
 
-.spinner {
-  width: 38px;
-  height: 38px;
-  border: 3px solid rgba(233, 241, 237, 0.18);
-  border-top-color: var(--primary);
-  border-radius: 50%;
-  animation: spin 0.85s linear infinite;
-}
-
-@keyframes spin {
-  to { transform: rotate(360deg); }
-}
-
 .auth-wrapper {
   width: min(440px, 100%);
   display: flex;
   flex-direction: column;
-  gap: 20px;
+  gap: 18px;
 }
 
 .auth-brand {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 14px;
+  gap: 12px;
   color: #e9f1ed;
-  animation: motionReveal 340ms var(--ease-motion) both;
-}
-
-.logo-mark {
-  width: 50px;
-  height: 50px;
-  border-radius: 14px;
-  background: linear-gradient(145deg, var(--primary), var(--primary-dark));
-  color: #ffffff;
-  display: grid;
-  place-items: center;
-  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.28);
-}
-
-.logo-mark svg {
-  width: 28px;
-  height: 28px;
-}
-
-.logo-mark.sm {
-  width: 38px;
-  height: 38px;
-  border-radius: 11px;
-  box-shadow: none;
-}
-
-.logo-mark.sm svg {
-  width: 21px;
-  height: 21px;
 }
 
 .auth-title {
+  font-family: var(--font-heading);
   font-size: 1.7rem;
   font-weight: 800;
-  line-height: 1.15;
 }
 
 .auth-subtitle {
@@ -223,15 +450,14 @@ body {
   border: 1px solid var(--border);
   border-radius: 18px;
   padding: 26px;
-  box-shadow: 0 24px 48px rgba(0, 0, 0, 0.35);
-  animation: motionReveal 360ms var(--ease-motion) both;
+  box-shadow: var(--shadow);
+  animation: motionReveal 280ms var(--ease-motion) both;
 }
 
 .setup-heading {
   font-size: 1.15rem;
   font-weight: 800;
   color: var(--text);
-  margin-bottom: 6px;
 }
 
 .setting-item {
@@ -245,10 +471,7 @@ body {
   border: 1px solid var(--border);
 }
 
-.setting-item strong {
-  display: block;
-  font-size: 0.92rem;
-}
+.setting-item strong { display: block; font-size: 0.92rem; }
 
 .switch {
   position: relative;
@@ -258,11 +481,7 @@ body {
   flex-shrink: 0;
 }
 
-.switch input {
-  opacity: 0;
-  width: 0;
-  height: 0;
-}
+.switch input { opacity: 0; width: 0; height: 0; }
 
 .slider {
   position: absolute;
@@ -270,7 +489,7 @@ body {
   inset: 0;
   background: #64748b;
   border-radius: 999px;
-  transition: background-color 220ms var(--ease-motion);
+  transition: background-color 220ms;
 }
 
 .slider::before {
@@ -282,16 +501,11 @@ body {
   bottom: 3px;
   background: #fff;
   border-radius: 50%;
-  transition: transform 220ms var(--ease-motion);
+  transition: transform 220ms;
 }
 
-.switch input:checked + .slider {
-  background: var(--primary);
-}
-
-.switch input:checked + .slider::before {
-  transform: translateX(22px);
-}
+.switch input:checked + .slider { background: var(--primary); }
+.switch input:checked + .slider::before { transform: translateX(22px); }
 
 .tabs {
   display: grid;
@@ -313,13 +527,11 @@ body {
   font-size: 0.92rem;
   color: var(--muted);
   cursor: pointer;
-  transition: background-color 200ms var(--ease-motion), color 200ms var(--ease-motion);
 }
 
 .tab-btn.active {
   background: var(--surface);
   color: var(--primary);
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
 }
 
 .link-btn {
@@ -330,15 +542,9 @@ body {
   font-size: 0.85rem;
   font-weight: 700;
   cursor: pointer;
-  padding: 4px;
   align-self: center;
 }
 
-.link-btn:hover {
-  text-decoration: underline;
-}
-
-/* ---------- App Shell ---------- */
 .app-shell {
   min-height: 100vh;
   display: flex;
@@ -351,8 +557,6 @@ body {
   position: sticky;
   top: 0;
   z-index: 25;
-  backdrop-filter: blur(10px);
-  transition: background-color 240ms var(--ease-motion), border-color 240ms var(--ease-motion);
 }
 
 .topbar-inner {
@@ -369,14 +573,13 @@ body {
   display: flex;
   align-items: center;
   gap: 10px;
-  cursor: pointer;
 }
 
 .brand-name {
   display: block;
+  font-family: var(--font-heading);
   font-size: 1.15rem;
   font-weight: 800;
-  line-height: 1.2;
 }
 
 .brand-role {
@@ -402,13 +605,6 @@ body {
   font-weight: 700;
   color: var(--muted);
   cursor: pointer;
-  transition: background-color 180ms var(--ease-motion), color 180ms var(--ease-motion), transform 160ms var(--ease-motion);
-}
-
-.nav-item:hover {
-  background: var(--surface-soft);
-  color: var(--text);
-  transform: translateY(-1px);
 }
 
 .nav-item.active {
@@ -455,10 +651,8 @@ body {
   font-weight: 800;
   font-size: 0.8rem;
   cursor: pointer;
-  animation: motionReveal 260ms var(--ease-motion), pendingSoftPulse 2.2s infinite ease-in-out;
 }
 
-/* ---------- Main Content ---------- */
 .main-content {
   padding: 24px 0 44px;
   flex: 1;
@@ -479,18 +673,10 @@ body {
   display: flex;
   flex-direction: column;
   gap: 2px;
-  animation: motionReveal 280ms var(--ease-motion) both;
 }
 
-.info-label {
-  font-size: 0.78rem;
-  color: var(--muted);
-}
-
-.info-item strong {
-  font-size: 0.95rem;
-  color: var(--text);
-}
+.info-label { font-size: 0.78rem; color: var(--muted); }
+.info-item strong { font-size: 0.95rem; }
 
 .card {
   background: var(--surface);
@@ -498,8 +684,6 @@ body {
   border-radius: var(--radius);
   padding: 22px;
   box-shadow: var(--shadow);
-  animation: motionReveal 300ms var(--ease-motion) both;
-  transition: background-color 240ms var(--ease-motion), border-color 240ms var(--ease-motion);
 }
 
 .card-head {
@@ -510,45 +694,14 @@ body {
   margin-bottom: 18px;
 }
 
-.card-head.wrap {
-  flex-wrap: wrap;
-}
+.card-head.wrap { flex-wrap: wrap; }
+.card-head h2, .card h3 { font-size: 1.15rem; font-weight: 800; }
+.muted { color: var(--muted); font-size: 0.87rem; }
 
-.card-head h2,
-.card h3 {
-  font-size: 1.15rem;
-  font-weight: 800;
-}
-
-.muted {
-  color: var(--muted);
-  font-size: 0.87rem;
-}
-
-/* ---------- Forms & Inputs ---------- */
-.form-stack {
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-}
-
-.field-row {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 10px;
-}
-
-.field {
-  display: flex;
-  flex-direction: column;
-  gap: 5px;
-}
-
-.field label {
-  font-size: 0.84rem;
-  font-weight: 700;
-  color: var(--text);
-}
+.form-stack { display: flex; flex-direction: column; gap: 14px; }
+.field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.field { display: flex; flex-direction: column; gap: 5px; }
+.field label { font-size: 0.84rem; font-weight: 700; }
 
 input[type="text"],
 input[type="email"],
@@ -564,25 +717,11 @@ input[type="search"] {
   font-size: 0.93rem;
   background: var(--surface-soft);
   color: var(--text);
-  transition: border-color 180ms var(--ease-motion), background-color 180ms var(--ease-motion);
 }
 
-input:focus {
-  outline: none;
-  border-color: var(--primary);
-  background: var(--surface);
-}
+.date-input { width: auto !important; min-width: 160px; }
+.search-input { width: 260px !important; }
 
-.date-input {
-  width: auto !important;
-  min-width: 160px;
-}
-
-.search-input {
-  width: 260px !important;
-}
-
-/* ---------- Buttons ---------- */
 .btn {
   border: none;
   border-radius: 10px;
@@ -595,94 +734,21 @@ input:focus {
   align-items: center;
   justify-content: center;
   gap: 6px;
-  transition: transform 160ms var(--ease-motion), background-color 180ms var(--ease-motion), border-color 180ms var(--ease-motion), opacity 150ms;
 }
 
-.btn:disabled {
-  opacity: 0.6;
-  cursor: not-allowed;
-}
-
-.btn:hover:not(:disabled) {
-  transform: translateY(-1px);
-}
-
-.btn:active:not(:disabled) {
-  transform: scale(0.98);
-}
-
-.btn-full {
-  width: 100%;
-}
-
-.btn-primary {
-  background: var(--primary);
-  color: #fff;
-}
-
-.btn-primary:hover:not(:disabled) {
-  background: var(--primary-dark);
-}
-
-.btn-ghost {
-  background: var(--surface-soft);
-  color: var(--text);
-  border: 1px solid var(--border);
-}
-
-.btn-ghost:hover:not(:disabled) {
-  border-color: var(--primary);
-}
-
-.btn-logout {
-  background: var(--danger-soft);
-  color: var(--danger);
-  padding: 7px 14px;
-  font-size: 0.84rem;
-}
-
-.btn-danger {
-  background: var(--danger);
-  color: #fff;
-}
-
-.btn-sm {
-  padding: 6px 11px;
-  font-size: 0.8rem;
-  border-radius: 8px;
-}
-
-.btn-verify {
-  background: var(--primary-soft);
-  color: var(--primary);
-  border: 1px solid var(--primary);
-}
-
-.btn-unblock {
-  background: var(--primary-soft);
-  color: var(--primary);
-  border: 1px solid var(--primary);
-}
-
-.btn-danger-outline {
-  background: var(--danger-soft);
-  color: var(--danger);
-  border: 1px solid var(--danger);
-}
-
-.btn-chip {
-  background: var(--surface-soft);
-  border: 1px solid var(--border);
-  padding: 7px 13px;
-  font-size: 0.84rem;
-  color: var(--text);
-}
-
-.btn-chip.active {
-  background: var(--primary-soft);
-  border-color: var(--primary);
-  color: var(--primary);
-}
+.btn:disabled { opacity: 0.6; cursor: not-allowed; }
+.btn-full { width: 100%; }
+.btn-primary { background: var(--primary); color: #fff; }
+.btn-primary:hover:not(:disabled) { background: var(--primary-dark); }
+.btn-ghost { background: var(--surface-soft); color: var(--text); border: 1px solid var(--border); }
+.btn-logout { background: var(--danger-soft); color: var(--danger); padding: 7px 14px; font-size: 0.84rem; }
+.btn-danger { background: var(--danger); color: #fff; }
+.btn-sm { padding: 6px 11px; font-size: 0.8rem; border-radius: 8px; }
+.btn-verify { background: var(--primary-soft); color: var(--primary); border: 1px solid var(--primary); }
+.btn-unblock { background: var(--primary-soft); color: var(--primary); border: 1px solid var(--primary); }
+.btn-danger-outline { background: var(--danger-soft); color: var(--danger); border: 1px solid var(--danger); }
+.btn-chip { background: var(--surface-soft); border: 1px solid var(--border); padding: 7px 13px; font-size: 0.84rem; color: var(--text); }
+.btn-chip.active { background: var(--primary-soft); border-color: var(--primary); color: var(--primary); }
 
 .btn-icon-close {
   border: none;
@@ -691,27 +757,12 @@ input:focus {
   height: 34px;
   border-radius: 8px;
   font-size: 1.3rem;
-  line-height: 1;
   color: var(--muted);
   cursor: pointer;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
 }
 
-.date-controls {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  flex-wrap: wrap;
-}
-
-/* ---------- Slots Grid & Light 3D Tilt ---------- */
-.slots-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-  gap: 12px;
-}
+.date-controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.slots-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; }
 
 .slot-card {
   border: 1px solid var(--border);
@@ -721,513 +772,178 @@ input:focus {
   display: flex;
   flex-direction: column;
   gap: 10px;
-  animation: motionReveal 280ms var(--ease-motion) both;
-  animation-delay: calc(var(--stagger, 0) * 35ms);
-  transition: border-color 180ms var(--ease-motion), transform 180ms var(--ease-motion), box-shadow 180ms var(--ease-motion), background-color 200ms var(--ease-motion);
-}
-
-.slot-card.available {
-  background: var(--surface);
-  border-color: rgba(52, 168, 122, 0.45);
-}
-
-.slot-card.available.clickable {
-  transform-style: preserve-3d;
-}
-
-.slot-card.available.clickable:hover {
-  border-color: var(--primary);
-  transform: perspective(800px) translateY(-3px) rotateX(3deg) rotateY(-3deg);
-  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.16);
-  cursor: pointer;
-}
-
-.slot-card.booked {
-  background: var(--surface-soft);
-  border-color: var(--border);
-}
-
-.slot-card.mine {
-  background: var(--blue-soft);
-  border-color: var(--blue);
-}
-
-.slot-card.pending-slot {
-  background: var(--amber-soft);
-  border-color: var(--amber);
-}
-
-.slot-top {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-}
-
-.slot-hour {
-  font-weight: 800;
-  font-size: 0.98rem;
-  direction: ltr;
-}
-
-.slot-meta {
-  font-size: 0.82rem;
-  color: var(--muted);
-}
-
-.slot-action-text {
-  font-size: 0.82rem;
-  font-weight: 700;
-  color: var(--primary);
-}
-
-/* ---------- Badges ---------- */
-.badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  font-size: 0.74rem;
-  font-weight: 700;
-  padding: 3px 9px;
-  border-radius: 999px;
-}
-
-.badge-free {
-  background: var(--primary-soft);
-  color: var(--primary);
-}
-
-.badge-booked {
-  background: var(--surface-soft);
-  color: var(--muted);
-  border: 1px solid var(--border);
-}
-
-.badge-paid {
-  background: var(--primary-soft);
-  color: var(--primary);
-}
-
-.badge-deposit {
-  background: var(--blue-soft);
-  color: var(--blue);
-}
-
-.badge-pending {
-  background: var(--amber-soft);
-  color: var(--amber);
-}
-
-.badge-blocked {
-  background: var(--danger-soft);
-  color: var(--danger);
-}
-
-/* ---------- KPI & Settings ---------- */
-.kpi-grid {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 14px;
-  margin-bottom: 18px;
-}
-
-.kpi-grid.three {
-  grid-template-columns: repeat(3, 1fr);
-}
-
-.kpi-card {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  padding: 16px 18px;
-  box-shadow: var(--shadow);
-  animation: motionReveal 280ms var(--ease-motion) both;
   transition: transform 180ms var(--ease-motion), border-color 180ms var(--ease-motion);
 }
 
-.kpi-card:hover {
-  transform: translateY(-2px);
-  border-color: var(--primary);
-}
+.slot-card.available { background: var(--surface); border-color: rgba(52, 168, 122, 0.45); }
+.slot-card.available.clickable:hover { border-color: var(--primary); transform: translateY(-2px); cursor: pointer; }
+.slot-card.mine { background: var(--blue-soft); border-color: var(--blue); }
+.slot-card.pending-slot { background: var(--amber-soft); border-color: var(--amber); }
 
-.kpi-label {
-  font-size: 0.82rem;
-  color: var(--muted);
-}
+.slot-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.slot-hour { font-weight: 800; font-size: 0.98rem; direction: ltr; }
+.slot-meta { font-size: 0.82rem; color: var(--muted); }
+.slot-action-text { font-size: 0.82rem; font-weight: 700; color: var(--primary); }
 
-.kpi-value {
-  font-size: 1.45rem;
-  font-weight: 800;
-  color: var(--text);
-  margin-top: 4px;
-}
+.badge { display: inline-flex; align-items: center; font-size: 0.74rem; font-weight: 700; padding: 3px 9px; border-radius: 999px; }
+.badge-free { background: var(--primary-soft); color: var(--primary); }
+.badge-booked { background: var(--surface-soft); color: var(--muted); border: 1px solid var(--border); }
+.badge-paid { background: var(--primary-soft); color: var(--primary); }
+.badge-deposit { background: var(--blue-soft); color: var(--blue); }
+.badge-pending { background: var(--amber-soft); color: var(--amber); }
+.badge-blocked { background: var(--danger-soft); color: var(--danger); }
 
-.kpi-sub {
-  font-size: 0.78rem;
-  color: var(--muted);
-  margin-top: 2px;
-}
-
+.kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 18px; }
+.kpi-grid.three { grid-template-columns: repeat(3, 1fr); }
+.kpi-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px 18px; box-shadow: var(--shadow); }
+.kpi-label { font-size: 0.82rem; color: var(--muted); }
+.kpi-value { font-size: 1.45rem; font-weight: 800; margin-top: 4px; }
+.kpi-sub { font-size: 0.78rem; color: var(--muted); margin-top: 2px; }
 .text-emerald { color: var(--primary); }
 .text-amber { color: var(--amber); }
 
-.settings-grid {
-  display: grid;
-  grid-template-columns: 1fr 1.2fr;
-  gap: 18px;
-  align-items: start;
-}
+.settings-grid { display: grid; grid-template-columns: 1fr 1.2fr; gap: 18px; align-items: start; }
+.settings-stack { display: flex; flex-direction: column; gap: 18px; }
+.profile-list { margin-top: 14px; display: flex; flex-direction: column; gap: 10px; }
+.profile-row { display: flex; justify-content: space-between; gap: 12px; padding: 10px 12px; border-radius: 10px; background: var(--surface-soft); border: 1px solid var(--border); font-size: 0.9rem; }
 
-.settings-stack {
-  display: flex;
-  flex-direction: column;
-  gap: 18px;
-}
+.filter-bar { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.filter-pills { display: flex; gap: 6px; flex-wrap: wrap; }
+.filter-pill { border: 1px solid var(--border); background: var(--surface-soft); color: var(--muted); padding: 6px 12px; border-radius: 999px; font-family: inherit; font-size: 0.82rem; font-weight: 700; cursor: pointer; }
+.filter-pill.active { background: var(--primary); color: #fff; border-color: var(--primary); }
 
-.profile-list {
-  margin-top: 14px;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
+.table-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+th, td { text-align: right; padding: 12px 10px; border-bottom: 1px solid var(--border); white-space: nowrap; }
+th { color: var(--muted); font-size: 0.8rem; font-weight: 700; background: var(--surface-soft); }
+.actions-cell { display: flex; gap: 6px; }
 
-.profile-row {
-  display: flex;
-  justify-content: space-between;
-  gap: 12px;
-  padding: 10px 12px;
-  border-radius: 10px;
-  background: var(--surface-soft);
-  border: 1px solid var(--border);
-  font-size: 0.9rem;
-}
+.toast { padding: 12px 16px; border-radius: 12px; margin-bottom: 18px; font-weight: 700; font-size: 0.9rem; }
+.toast.success { background: var(--primary-soft); color: var(--primary); border: 1px solid var(--primary); }
+.toast.error { background: var(--danger-soft); color: var(--danger); border: 1px solid var(--danger); }
 
-/* ---------- Filters & Tables ---------- */
-.filter-bar {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  flex-wrap: wrap;
-}
+.inline-alert { padding: 10px 12px; border-radius: 10px; background: var(--danger-soft); color: var(--danger); border: 1px solid var(--danger); font-size: 0.85rem; font-weight: 700; margin-bottom: 12px; }
+.inline-alert.success { background: var(--primary-soft); color: var(--primary); border-color: var(--primary); }
 
-.filter-pills {
-  display: flex;
-  gap: 6px;
-  flex-wrap: wrap;
-}
+.modal { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.65); display: grid; place-items: center; padding: 16px; z-index: 50; }
+.modal-card { background: var(--surface); color: var(--text); border: 1px solid var(--border); border-radius: 16px; padding: 22px; width: min(440px, 100%); max-height: 90vh; overflow-y: auto; }
+.modal-card.modal-md { width: min(540px, 100%); }
+.modal-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; margin-bottom: 14px; }
+.receipt-box { background: var(--surface-soft); border: 1px solid var(--border); border-radius: 12px; padding: 12px 14px; margin-bottom: 16px; display: flex; flex-direction: column; gap: 6px; }
+.receipt-row { display: flex; justify-content: space-between; font-size: 0.9rem; }
+.pay-plan-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.radio-card { border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; display: flex; align-items: flex-start; gap: 8px; cursor: pointer; background: var(--surface-soft); }
+.radio-card:has(input:checked) { border-color: var(--primary); background: var(--primary-soft); }
+.radio-card strong { display: block; font-size: 0.86rem; }
+.radio-card span { display: block; font-size: 0.76rem; color: var(--muted); }
+.method-tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.method-tab { border: 1px solid var(--border); background: var(--surface-soft); padding: 9px 8px; border-radius: 10px; font-family: inherit; font-size: 0.84rem; font-weight: 700; color: var(--muted); cursor: pointer; }
+.method-tab.active { border-color: var(--primary); background: var(--primary-soft); color: var(--primary); }
+.transfer-box { background: var(--blue-soft); border: 1px solid var(--blue); border-radius: 10px; padding: 10px 12px; display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 0.86rem; color: var(--blue); flex-wrap: wrap; }
+.policy-note { font-size: 0.8rem; color: var(--primary); }
+.policy-warning { font-size: 0.78rem; color: var(--amber); background: var(--amber-soft); border: 1px solid var(--amber); padding: 8px 10px; border-radius: 8px; }
+.modal-actions { display: flex; gap: 10px; justify-content: flex-end; margin-top: 14px; }
+.empty-state { text-align: center; padding: 28px 12px; color: var(--muted); }
 
-.filter-pill {
-  border: 1px solid var(--border);
-  background: var(--surface-soft);
-  color: var(--muted);
-  padding: 6px 12px;
-  border-radius: 999px;
-  font-family: inherit;
-  font-size: 0.82rem;
-  font-weight: 700;
-  cursor: pointer;
-  transition: background-color 180ms var(--ease-motion), color 180ms var(--ease-motion);
-}
-
-.filter-pill.active {
-  background: var(--primary);
-  color: #fff;
-  border-color: var(--primary);
-}
-
-.table-wrap {
-  overflow-x: auto;
-}
-
-table {
-  width: 100%;
-  border-collapse: collapse;
-  font-size: 0.9rem;
-}
-
-th, td {
-  text-align: right;
-  padding: 12px 10px;
-  border-bottom: 1px solid var(--border);
-  white-space: nowrap;
-}
-
-th {
-  color: var(--muted);
-  font-size: 0.8rem;
-  font-weight: 700;
-  background: var(--surface-soft);
-}
-
-.actions-cell {
-  display: flex;
-  gap: 6px;
-}
-
-/* ---------- Alerts & Toast ---------- */
-.toast {
-  padding: 12px 16px;
-  border-radius: 12px;
-  margin-bottom: 18px;
-  font-weight: 700;
-  font-size: 0.9rem;
-  animation: motionReveal 240ms var(--ease-motion) both;
-}
-
-.toast.success {
-  background: var(--primary-soft);
-  color: var(--primary);
-  border: 1px solid var(--primary);
-}
-
-.toast.error {
-  background: var(--danger-soft);
-  color: var(--danger);
-  border: 1px solid var(--danger);
-}
-
-.inline-alert {
-  padding: 10px 12px;
-  border-radius: 10px;
-  background: var(--danger-soft);
-  color: var(--danger);
-  border: 1px solid var(--danger);
-  font-size: 0.85rem;
-  font-weight: 700;
-  margin-bottom: 12px;
-}
-
-.inline-alert.success {
-  background: var(--primary-soft);
-  color: var(--primary);
-  border-color: var(--primary);
-}
-
-/* ---------- Modals & Checkout ---------- */
-.modal {
-  position: fixed;
-  inset: 0;
-  background: rgba(8, 13, 11, 0.68);
-  backdrop-filter: blur(4px);
-  display: grid;
-  place-items: center;
-  padding: 16px;
-  z-index: 50;
-}
-
-.modal-card {
-  background: var(--surface);
-  color: var(--text);
-  border: 1px solid var(--border);
-  border-radius: 16px;
-  padding: 22px;
-  width: min(440px, 100%);
-  box-shadow: 0 24px 48px rgba(0, 0, 0, 0.35);
-  max-height: 90vh;
-  overflow-y: auto;
-  animation: motionReveal 260ms var(--ease-motion) both;
-}
-
-.modal-card.modal-md {
-  width: min(540px, 100%);
-}
-
-.modal-head {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  gap: 12px;
-  margin-bottom: 14px;
-}
-
-.receipt-box {
-  background: var(--surface-soft);
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  padding: 12px 14px;
-  margin-bottom: 16px;
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-}
-
-.receipt-row {
-  display: flex;
-  justify-content: space-between;
-  font-size: 0.9rem;
-}
-
-.pay-plan-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 10px;
-}
-
-.radio-card {
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  padding: 10px 12px;
-  display: flex;
-  align-items: flex-start;
-  gap: 8px;
-  cursor: pointer;
-  background: var(--surface-soft);
-  transition: border-color 180ms var(--ease-motion), background-color 180ms var(--ease-motion);
-}
-
-.radio-card:has(input:checked) {
-  border-color: var(--primary);
-  background: var(--primary-soft);
-}
-
-.radio-card strong {
-  display: block;
-  font-size: 0.86rem;
-}
-
-.radio-card span {
-  display: block;
-  font-size: 0.76rem;
-  color: var(--muted);
-}
-
-.method-tabs {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 8px;
-}
-
-.method-tab {
-  border: 1px solid var(--border);
-  background: var(--surface-soft);
-  padding: 9px 8px;
-  border-radius: 10px;
-  font-family: inherit;
-  font-size: 0.84rem;
-  font-weight: 700;
-  color: var(--muted);
-  cursor: pointer;
-  transition: border-color 180ms var(--ease-motion), background-color 180ms var(--ease-motion), color 180ms var(--ease-motion);
-}
-
-.method-tab.active {
-  border-color: var(--primary);
-  background: var(--primary-soft);
-  color: var(--primary);
-}
-
-.transfer-box {
-  background: var(--blue-soft);
-  border: 1px solid var(--blue);
-  border-radius: 10px;
-  padding: 10px 12px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 8px;
-  font-size: 0.86rem;
-  color: var(--blue);
-  flex-wrap: wrap;
-}
-
-.policy-note {
-  font-size: 0.8rem;
-  color: var(--primary);
-}
-
-.policy-warning {
-  font-size: 0.78rem;
-  color: var(--amber);
-  background: var(--amber-soft);
-  border: 1px solid var(--amber);
-  padding: 8px 10px;
-  border-radius: 8px;
-}
-
-.modal-actions {
-  display: flex;
-  gap: 10px;
-  justify-content: flex-end;
-  margin-top: 14px;
-}
-
-.empty-state {
-  text-align: center;
-  padding: 28px 12px;
-  color: var(--muted);
-}
-
-.footer {
-  background: var(--surface);
-  border-top: 1px solid var(--border);
-  padding: 14px 0;
-  font-size: 0.82rem;
-  color: var(--muted);
-  transition: background-color 240ms var(--ease-motion), border-color 240ms var(--ease-motion);
-}
-
-.footer-inner {
-  display: flex;
-  justify-content: space-between;
-  gap: 12px;
-  flex-wrap: wrap;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-  }
-}
+.footer { background: var(--surface); border-top: 1px solid var(--border); padding: 14px 0; font-size: 0.82rem; color: var(--muted); }
+.footer-inner { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
 
 @media (max-width: 900px) {
-  .kpi-grid,
-  .kpi-grid.three,
-  .info-strip,
-  .settings-grid {
-    grid-template-columns: 1fr 1fr;
-  }
+  .gate-grid, .inside-welcome-banner { grid-template-columns: 1fr; }
+  .kpi-grid, .kpi-grid.three, .info-strip, .settings-grid { grid-template-columns: 1fr 1fr; }
 }
 
 @media (max-width: 600px) {
-  .kpi-grid,
-  .kpi-grid.three,
-  .info-strip,
-  .settings-grid,
-  .field-row,
-  .pay-plan-grid {
-    grid-template-columns: 1fr;
-  }
-  .search-input {
-    width: 100% !important;
-  }
-  .topbar-inner {
-    justify-content: center;
-  }
+  .kpi-grid, .kpi-grid.three, .info-strip, .settings-grid, .field-row, .pay-plan-grid { grid-template-columns: 1fr; }
+  .search-input { width: 100% !important; }
+  .topbar-inner { justify-content: center; }
 }
   </style>
 </head>
 <body>
-  <section id="loadingScreen" class="auth-screen">
+  <!-- شاشة الترحيب 3D (أبو تريكة + لاعب 3D) قبل الدخول -->
+  <section id="welcome3dScreen" class="welcome-3d-gate">
+    <canvas id="threeBgCanvas"></canvas>
+
+    <header class="gate-topbar">
+      <div class="gate-brand">
+        <span>Mainframe®</span>
+        <span aria-hidden="true">✳︎</span>
+        <span style="font-size: 0.95rem; opacity: 0.8;">ساعتي</span>
+      </div>
+      <div style="display: flex; gap: 10px; align-items: center;">
+        <button id="btnGoToAuthTop" class="pill-light" type="button">تسجيل الدخول / إنشاء حساب</button>
+      </div>
+    </header>
+
+    <div class="gate-grid">
+      <div class="gate-copy">
+        <div class="gate-welcome-badge">Welcome • أهلاً بك في ساعتي</div>
+
+        <div class="gate-intro-blur">
+          Hey there, meet A.R.I.A,<br />
+          Mainframe&apos;s Adaptive Response Interface Agent
+        </div>
+
+        <p id="gateTypewriterText" class="gate-typewriter"></p>
+
+        <div class="aboutrika-spotlight">
+          <div class="aboutrika-avatar" aria-hidden="true">
+            <svg viewBox="0 0 64 64" width="44" height="44" fill="none">
+              <circle cx="32" cy="21" r="10" fill="#ffffff" />
+              <path d="M14 53c0-10 8-17 18-17s18 7 18 17" fill="#ffffff" />
+              <text x="32" y="49" text-anchor="middle" fill="#0f4b34" font-size="11" font-weight="900">22</text>
+            </svg>
+          </div>
+          <div>
+            <div class="aboutrika-name">محمد أبو تريكة — مرحباً بك في ساعتي</div>
+            <div class="aboutrika-quote">«Welcome! اختار ساعتك بدري وانزل العب كورة في وقتك على مزاجك.»</div>
+          </div>
+        </div>
+
+        <div id="gatePillsBox" class="gate-pills">
+          <button id="btnEnterLoginPill" type="button" class="pill-light">دخول اللاعبين</button>
+          <button id="btnEnterSignupPill" type="button" class="pill-light">إنشاء حساب جديد</button>
+          <button id="btnEnterAdminPill" type="button" class="pill-light">دخول صاحب الملعب</button>
+          <button id="btnCopyMainframeEmail" type="button" class="pill-outline">
+            <span id="copyEmailLabel">Reach us: <span style="text-decoration: underline;">hello@mainframe.co</span></span>
+            <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.25">
+              <rect x="4" y="4" width="6.5" height="6.5" rx="1" />
+              <path d="M8 4V2.5A1 1 0 0 0 7 1.5H2.5A1 1 0 0 0 1.5 2.5V7A1 1 0 0 0 2.5 8H4" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <aside class="player-3d-card">
+        <div id="player3dContainer" class="player-3d-stage" aria-label="3D Star Player"></div>
+        <div class="player-3d-caption">3D Legend Striker • حرّك الماوس حول المشهد</div>
+        <div class="player-3d-sub">شخصية لاعب كرة قدم ثلاثية الأبعاد مع كورة تدور وتتفاعل مع حركتك</div>
+      </aside>
+    </div>
+
+    <div style="position: relative; z-index: 5; font-size: 0.85rem; opacity: 0.75; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px;">
+      <span>ساعتي — حجز وإدارة ملاعب كرة القدم</span>
+      <span>حرك الماوس لمشاهدة الدوران ثلاثي الأبعاد</span>
+    </div>
+  </section>
+
+  <!-- شاشة التحميل المبدئية بكورة 3D بتلف -->
+  <section id="loadingScreen" class="auth-screen hidden">
     <div class="loading-box">
-      <div class="spinner" aria-hidden="true"></div>
+      <div class="ball-3d-loader" aria-hidden="true">
+        <div class="ball-3d-sphere"></div>
+      </div>
       <span>جاري تشغيل نظام ساعتي...</span>
     </div>
   </section>
 
+  <!-- شاشة تسجيل الدخول وإنشاء حساب لاعب -->
   <section id="authScreen" class="auth-screen hidden">
     <div class="auth-wrapper">
       <div class="auth-brand">
-        <div class="logo-mark" aria-hidden="true">
-          <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="20" cy="20" r="16.5"></circle>
-            <path d="M20 7.5V11.5M20 28.5V32.5M7.5 20H11.5M28.5 20H32.5"></path>
-            <g class="ball-motion-svg">
-              <circle cx="20" cy="20" r="6.2" fill="rgba(12, 19, 16, 0.35)"></circle>
-              <path d="M20 16.2L22.6 18.1L21.6 21.2H18.4L17.4 18.1L20 16.2Z"></path>
-            </g>
-          </svg>
+        <div class="ball-3d-loader sm" aria-hidden="true">
+          <div class="ball-3d-sphere"></div>
         </div>
         <div>
           <h1 class="auth-title">ساعتي</h1>
@@ -1256,6 +972,7 @@ th {
           </div>
           <button id="btnLoginSubmit" class="btn btn-primary btn-full" type="submit">دخول</button>
           <button id="btnForgotPass" class="link-btn" type="button">نسيت كلمة المرور؟</button>
+          <button id="btnBackToWelcome" class="link-btn" type="button">← العودة لشاشة الترحيب (أبو تريكة و 3D)</button>
         </form>
 
         <form id="signupForm" class="form-stack hidden">
@@ -1287,19 +1004,13 @@ th {
     </div>
   </section>
 
+  <!-- واجهة التطبيق الرئيسية -->
   <div id="appShell" class="app-shell hidden">
     <header class="topbar">
       <div class="container topbar-inner">
-        <div class="brand" id="brandLogoTrigger">
-          <div class="logo-mark sm" aria-hidden="true">
-            <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <circle cx="20" cy="20" r="16.5"></circle>
-              <path d="M20 7.5V11.5M20 28.5V32.5M7.5 20H11.5M28.5 20H32.5"></path>
-              <g class="ball-motion-svg">
-                <circle cx="20" cy="20" r="6.2" fill="rgba(12, 19, 16, 0.35)"></circle>
-                <path d="M20 16.2L22.6 18.1L21.6 21.2H18.4L17.4 18.1L20 16.2Z"></path>
-              </g>
-            </svg>
+        <div class="brand">
+          <div class="ball-3d-loader sm" aria-hidden="true">
+            <div class="ball-3d-sphere"></div>
           </div>
           <div>
             <span class="brand-name">ساعتي</span>
@@ -1321,38 +1032,19 @@ th {
         </nav>
 
         <div class="topbar-user">
-          <button id="newBookingBadgeBtn" class="new-booking-badge hidden" type="button" title="انتقل إلى الحجوزات الجديدة">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
-              <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
-            </svg>
+          <button id="newBookingBadgeBtn" class="new-booking-badge hidden" type="button">
             <span id="newBookingBadgeText">حجز جديد</span>
           </button>
 
-          <button id="notifyPermBtn" class="btn btn-ghost btn-sm hidden" type="button" title="تفعيل إشعارات المتصفح">
+          <button id="notifyPermBtn" class="btn btn-ghost btn-sm hidden" type="button">
             <span id="notifyPermLabel">Notifications: Off</span>
           </button>
 
-          <button id="soundToggleBtn" class="btn btn-ghost btn-sm hidden" type="button" title="تشغيل أو كتم صوت التنبيه">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
-              <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
-            </svg>
+          <button id="soundToggleBtn" class="btn btn-ghost btn-sm hidden" type="button">
             <span id="soundToggleLabel">Sound: On</span>
           </button>
 
-          <button id="themeToggleBtn" class="btn btn-ghost btn-sm" type="button" aria-label="Toggle Dark or Light mode">
-            <svg id="themeIconSvg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <circle cx="12" cy="12" r="5"></circle>
-              <line x1="12" y1="1" x2="12" y2="3"></line>
-              <line x1="12" y1="21" x2="12" y2="23"></line>
-              <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
-              <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
-              <line x1="1" y1="12" x2="3" y2="12"></line>
-              <line x1="21" y1="12" x2="23" y2="12"></line>
-              <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
-              <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
-            </svg>
+          <button id="themeToggleBtn" class="btn btn-ghost btn-sm" type="button">
             <span id="themeToggleLabel">Light</span>
           </button>
 
@@ -1367,6 +1059,25 @@ th {
 
     <main class="container main-content">
       <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+      <!-- بانر الترحيب بالاسم + أبو تريكة + مشهد 3D من جوا -->
+      <section class="inside-welcome-banner" aria-label="ترحيب داخل ساعتي">
+        <div class="inside-welcome-top">
+          <div class="aboutrika-avatar" aria-hidden="true">
+            <svg viewBox="0 0 64 64" width="44" height="44" fill="none">
+              <circle cx="32" cy="21" r="10" fill="#ffffff" />
+              <path d="M14 53c0-10 8-17 18-17s18 7 18 17" fill="#ffffff" />
+              <text x="32" y="49" text-anchor="middle" fill="#0f4b34" font-size="11" font-weight="900">22</text>
+            </svg>
+          </div>
+          <div>
+            <h2 id="insideWelcomeHeading" class="inside-welcome-title">Welcome!</h2>
+            <p class="inside-welcome-sub">أبو تريكة معاك في ساعتي: «نورت الملعب! اختار ساعتك واستمتع بالماتش.»</p>
+          </div>
+        </div>
+
+        <div id="inside3dStage" class="inside-3d-mini-stage" aria-label="3D Inside Scene"></div>
+      </section>
 
       <section id="userSection" class="hidden">
         <div id="userTabSchedule">
@@ -1579,6 +1290,7 @@ th {
     </footer>
   </div>
 
+  <!-- نافذة إنشاء حساب عميل -->
   <div id="createUserModal" class="modal hidden" role="dialog" aria-modal="true">
     <div class="modal-card">
       <div class="modal-head">
@@ -1588,9 +1300,7 @@ th {
         </div>
         <button id="btnCloseCreateUser" class="btn-icon-close" type="button" aria-label="إغلاق">×</button>
       </div>
-
       <div id="createUserAlert" class="inline-alert hidden"></div>
-
       <form id="createUserForm" class="form-stack">
         <div class="field">
           <label for="adminNewUserName">اسم العميل (3+ أحرف)</label>
@@ -1616,6 +1326,7 @@ th {
     </div>
   </div>
 
+  <!-- نافذة الحجز والدفع -->
   <div id="bookingModal" class="modal hidden" role="dialog" aria-modal="true">
     <div class="modal-card modal-md">
       <div class="modal-head">
@@ -1704,6 +1415,7 @@ th {
     </div>
   </div>
 
+  <!-- نافذة تأكيد الإجراء -->
   <div id="confirmModal" class="modal hidden" role="dialog" aria-modal="true">
     <div class="modal-card">
       <h3 id="confirmTitle">تأكيد الإجراء</h3>
@@ -1715,6 +1427,191 @@ th {
     </div>
   </div>
 
+  <!-- مشهد 3D للاعب والكورة في الترحيب وداخل التطبيق -->
+  <script type="module">
+    import * as THREE from "https://esm.sh/three@0.170.0";
+
+    function createPlayerRig(withRing = true) {
+      const group = new THREE.Group();
+      const jerseyMat = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.35, metalness: 0.1 });
+      const accentMat = new THREE.MeshStandardMaterial({ color: 0x10b981, roughness: 0.35 });
+      const skinMat = new THREE.MeshStandardMaterial({ color: 0xf1c27d, roughness: 0.5 });
+      const shortsMat = new THREE.MeshStandardMaterial({ color: 0x0f172a, roughness: 0.4 });
+
+      const torso = new THREE.Mesh(new THREE.CylinderGeometry(0.36, 0.32, 0.95, 24), jerseyMat);
+      torso.position.y = 1.05;
+      group.add(torso);
+
+      const stripe = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.96, 0.68), accentMat);
+      stripe.position.y = 1.05;
+      group.add(stripe);
+
+      const head = new THREE.Mesh(new THREE.SphereGeometry(0.3, 28, 28), skinMat);
+      head.position.y = 1.85;
+      group.add(head);
+
+      const hair = new THREE.Mesh(new THREE.SphereGeometry(0.31, 24, 24, 0, Math.PI * 2, 0, Math.PI * 0.55), shortsMat);
+      hair.position.set(0, 1.89, -0.02);
+      group.add(hair);
+
+      const armGeo = new THREE.CapsuleGeometry(0.09, 0.52, 8, 16);
+      const leftArm = new THREE.Mesh(armGeo, skinMat);
+      leftArm.position.set(-0.48, 1.1, 0.08);
+      leftArm.rotation.z = -0.25;
+      group.add(leftArm);
+
+      const rightArm = new THREE.Mesh(armGeo, skinMat);
+      rightArm.position.set(0.48, 1.1, -0.08);
+      rightArm.rotation.z = 0.25;
+      group.add(rightArm);
+
+      const legGeo = new THREE.CapsuleGeometry(0.11, 0.55, 8, 16);
+      const leftLeg = new THREE.Mesh(legGeo, shortsMat);
+      leftLeg.position.set(-0.18, 0.32, 0.06);
+      group.add(leftLeg);
+
+      const rightLeg = new THREE.Mesh(legGeo, shortsMat);
+      rightLeg.position.set(0.18, 0.32, -0.06);
+      group.add(rightLeg);
+
+      const ballMesh = new THREE.Mesh(
+        new THREE.IcosahedronGeometry(0.24, 1),
+        new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.25 })
+      );
+      ballMesh.position.set(0.42, 0.22, 0.65);
+      group.add(ballMesh);
+
+      if (withRing) {
+        const ringFloor = new THREE.Mesh(
+          new THREE.RingGeometry(0.6, 1.35, 36),
+          new THREE.MeshBasicMaterial({ color: 0x34d399, side: THREE.DoubleSide, transparent: true, opacity: 0.22 })
+        );
+        ringFloor.rotation.x = -Math.PI / 2;
+        ringFloor.position.y = -0.15;
+        group.add(ringFloor);
+      }
+
+      return { group, ballMesh };
+    }
+
+    let mouseX = 0;
+    let mouseY = 0;
+    window.addEventListener("mousemove", (e) => {
+      mouseX = (e.clientX / window.innerWidth) * 2 - 1;
+      mouseY = (e.clientY / window.innerHeight) * 2 - 1;
+    }, { passive: true });
+
+    const stages = [];
+
+    const stageBox = document.getElementById("player3dContainer");
+    if (stageBox) {
+      const scene = new THREE.Scene();
+      const camera = new THREE.PerspectiveCamera(42, stageBox.clientWidth / stageBox.clientHeight, 0.1, 100);
+      camera.position.set(0, 1.35, 4.4);
+      const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
+      renderer.setSize(stageBox.clientWidth, stageBox.clientHeight);
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+      stageBox.appendChild(renderer.domElement);
+
+      scene.add(new THREE.HemisphereLight(0xa7f3d0, 0x052e16, 1.6));
+      const dirLight = new THREE.DirectionalLight(0xffffff, 2.2);
+      dirLight.position.set(3, 5, 4);
+      scene.add(dirLight);
+
+      const rig = createPlayerRig(true);
+      scene.add(rig.group);
+      stages.push({ el: stageBox, scene, camera, renderer, rig, isMini: false });
+    }
+
+    const insideStageBox = document.getElementById("inside3dStage");
+    if (insideStageBox) {
+      const scene = new THREE.Scene();
+      const w = Math.max(insideStageBox.clientWidth, 240);
+      const h = Math.max(insideStageBox.clientHeight, 118);
+      const camera = new THREE.PerspectiveCamera(42, w / h, 0.1, 100);
+      camera.position.set(0, 1.25, 4.8);
+      const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
+      renderer.setSize(w, h);
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+      insideStageBox.appendChild(renderer.domElement);
+
+      scene.add(new THREE.HemisphereLight(0xa7f3d0, 0x052e16, 1.7));
+      const dirLight = new THREE.DirectionalLight(0xffffff, 2.1);
+      dirLight.position.set(2, 4, 4);
+      scene.add(dirLight);
+
+      const rig = createPlayerRig(false);
+      scene.add(rig.group);
+      stages.push({ el: insideStageBox, scene, camera, renderer, rig, isMini: true });
+    }
+
+    const bgCanvas = document.getElementById("threeBgCanvas");
+    let bgScene = null;
+    let bgCam = null;
+    let bgRenderer = null;
+    const floatingBalls = [];
+    if (bgCanvas) {
+      bgScene = new THREE.Scene();
+      bgCam = new THREE.PerspectiveCamera(50, window.innerWidth / window.innerHeight, 0.1, 100);
+      bgCam.position.set(0, 1.2, 6);
+      bgRenderer = new THREE.WebGLRenderer({ canvas: bgCanvas, alpha: true, antialias: true });
+      bgRenderer.setSize(window.innerWidth, window.innerHeight);
+      bgRenderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+      bgScene.add(new THREE.AmbientLight(0x6ee7b7, 0.7));
+      for (let i = 0; i < 6; i++) {
+        const m = new THREE.Mesh(
+          new THREE.IcosahedronGeometry(0.22 + (i % 3) * 0.08, 1),
+          new THREE.MeshStandardMaterial({ color: 0x34d399, wireframe: true, transparent: true, opacity: 0.28 })
+        );
+        m.position.set((i - 2.5) * 1.4, ((i % 2) - 0.5) * 1.6, -2 - (i % 3));
+        bgScene.add(m);
+        floatingBalls.push(m);
+      }
+    }
+
+    window.addEventListener("resize", () => {
+      stages.forEach((st) => {
+        if (st.el.clientWidth > 0 && st.el.clientHeight > 0) {
+          st.camera.aspect = st.el.clientWidth / st.el.clientHeight;
+          st.camera.updateProjectionMatrix();
+          st.renderer.setSize(st.el.clientWidth, st.el.clientHeight);
+        }
+      });
+      if (bgRenderer && bgCam) {
+        bgCam.aspect = window.innerWidth / window.innerHeight;
+        bgCam.updateProjectionMatrix();
+        bgRenderer.setSize(window.innerWidth, window.innerHeight);
+      }
+    });
+
+    const clock = new THREE.Clock();
+    function animate() {
+      requestAnimationFrame(animate);
+      const t = clock.getElapsedTime();
+
+      stages.forEach((st) => {
+        st.rig.group.rotation.y += (mouseX * 0.95 - st.rig.group.rotation.y) * 0.06;
+        st.rig.group.rotation.x += (-mouseY * 0.25 - st.rig.group.rotation.x) * 0.06;
+        st.rig.group.position.y = Math.sin(t * 2.2) * (st.isMini ? 0.04 : 0.07);
+        st.rig.ballMesh.rotation.x = t * 2.6;
+        st.rig.ballMesh.rotation.y = t * 3.1;
+        st.rig.ballMesh.position.y = 0.22 + Math.abs(Math.sin(t * 3.4)) * 0.22;
+        st.renderer.render(st.scene, st.camera);
+      });
+
+      if (bgRenderer && bgScene && bgCam) {
+        floatingBalls.forEach((fb, idx) => {
+          fb.rotation.x += 0.008;
+          fb.rotation.y += 0.011;
+          fb.position.y += Math.sin(t * 1.5 + idx) * 0.003;
+        });
+        bgRenderer.render(bgScene, bgCam);
+      }
+    }
+    animate();
+  </script>
+
+  <!-- كود نظام ساعتي الكامل -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-app.js";
     import {
@@ -1802,36 +1699,49 @@ th {
     let selectedMethod = "wallet";
     let adminFilter = "all";
     let confirmCallback = null;
+    let welcomeDismissed = false;
 
     let hasLoadedAdminBookingsOnce = false;
     let knownBookingIds = new Set();
 
     const el = (id) => document.getElementById(id);
 
-    function triggerBallMotion() {
-      document.querySelectorAll(".ball-motion-svg").forEach((ball) => {
-        ball.classList.remove("is-rolling");
-        void ball.offsetWidth;
-        ball.classList.add("is-rolling");
-        setTimeout(() => ball.classList.remove("is-rolling"), 750);
-      });
+    function startWelcomeTypewriter() {
+      const target = el("gateTypewriterText");
+      const pillsBox = el("gatePillsBox");
+      const text = "Glad you stopped in. Good taste tends to find us. Now, what are we building?";
+      if (!target) return;
+
+      setTimeout(() => {
+        if (pillsBox) pillsBox.classList.add("visible");
+      }, 400);
+
+      setTimeout(() => {
+        let idx = 0;
+        const timer = setInterval(() => {
+          idx += 1;
+          target.innerHTML = escapeHtml(text.slice(0, idx)) + (idx < text.length ? `<span class="cursor-bar"></span>` : "");
+          if (idx >= text.length) clearInterval(timer);
+        }, 38);
+      }, 600);
+    }
+
+    function enterAuthFromWelcome(preferredTab = "login") {
+      welcomeDismissed = true;
+      el("welcome3dScreen").classList.add("hidden");
+      if (!appState.currentUser) {
+        el("authScreen").classList.remove("hidden");
+        updateAuthSignupVisibility();
+        switchAuthTab(preferredTab);
+      }
     }
 
     function applySaatyTheme(mode) {
       const theme = mode === "light" ? "light" : "dark";
       document.documentElement.setAttribute("data-theme", theme);
       localStorage.setItem(THEME_KEY, theme);
-
       const label = el("themeToggleLabel");
-      const icon = el("themeIconSvg");
-      if (label) {
-        label.textContent = theme === "dark" ? "Light" : "Dark";
-      }
-      if (icon) {
-        icon.innerHTML = theme === "dark"
-          ? `<circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>`
-          : `<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>`;
-      }
+      if (label) label.textContent = theme === "dark" ? "Light" : "Dark";
     }
 
     function isSoundEnabled() {
@@ -1844,14 +1754,11 @@ th {
     }
 
     function updateNotificationButtonUI() {
-      const btn = el("notifyPermBtn");
       const label = el("notifyPermLabel");
-      if (!btn || !label) return;
+      if (!label) return;
       if (!("Notification" in window)) {
         label.textContent = "Notifications: Unsupported";
-        return;
-      }
-      if (Notification.permission === "granted") {
+      } else if (Notification.permission === "granted") {
         label.textContent = "Notifications: On";
       } else if (Notification.permission === "denied") {
         label.textContent = "Notifications: Blocked";
@@ -1862,9 +1769,7 @@ th {
 
     async function registerServiceWorkerSafe() {
       if (!("serviceWorker" in navigator)) return;
-      try {
-        await navigator.serviceWorker.register("./sw.js");
-      } catch (_) {}
+      try { await navigator.serviceWorker.register("./sw.js"); } catch (_) {}
     }
 
     async function requestBrowserNotificationPermission() {
@@ -1875,11 +1780,8 @@ th {
       try {
         const perm = await Notification.requestPermission();
         updateNotificationButtonUI();
-        if (perm === "granted") {
-          showToast("تم تفعيل إشعارات المتصفح بنجاح.");
-        } else if (perm === "denied") {
-          showToast("تم رفض الإشعارات من المتصفح. يمكنك تفعيلها من إعدادات الموقع في المتصفح.", "error");
-        }
+        if (perm === "granted") showToast("تم تفعيل إشعارات المتصفح بنجاح.");
+        else if (perm === "denied") showToast("تم رفض الإشعارات من المتصفح.", "error");
       } catch (_) {}
     }
 
@@ -1888,15 +1790,8 @@ th {
       try {
         if ("serviceWorker" in navigator && navigator.serviceWorker.controller) {
           navigator.serviceWorker.ready.then((reg) => {
-            reg.showNotification(title, {
-              body,
-              icon: "https://amrkh153.github.io/saaty/favicon.ico",
-              tag: "saaty-new-booking",
-              renotify: true
-            });
-          }).catch(() => {
-            new Notification(title, { body });
-          });
+            reg.showNotification(title, { body, tag: "saaty-new-booking", renotify: true });
+          }).catch(() => new Notification(title, { body }));
         } else {
           new Notification(title, { body });
         }
@@ -2002,27 +1897,13 @@ th {
       if (code === "auth/invalid-credential" || code === "auth/wrong-password" || code === "auth/user-not-found") {
         return "البريد الإلكتروني أو كلمة المرور غير صحيحة.";
       }
-      if (code === "auth/email-already-in-use") {
-        return "هذا البريد الإلكتروني مسجل بالفعل.";
-      }
-      if (code === "auth/weak-password") {
-        return "كلمة المرور ضعيفة، يجب أن تكون 6 أحرف على الأقل.";
-      }
-      if (code === "auth/invalid-email") {
-        return "يرجى إدخال بريد إلكتروني صحيح.";
-      }
-      if (code === "auth/too-many-requests") {
-        return "تم إيقاف المحاولات مؤقتاً لكثرتها. حاول بعد قليل.";
-      }
-      if (code === "auth/network-request-failed") {
-        return "تعذر الاتصال بالإنترنت. تأكد من الشبكة وحاول مرة أخرى.";
-      }
-      if (code === "auth/requires-recent-login") {
-        return "لتنفيذ هذا الإجراء، يرجى تسجيل الخروج والدخول مرة أخرى.";
-      }
-      if (code === "permission-denied") {
-        return "غير مصرح لك بهذا الإجراء أو قد يكون الحساب محظوراً.";
-      }
+      if (code === "auth/email-already-in-use") return "هذا البريد الإلكتروني مسجل بالفعل.";
+      if (code === "auth/weak-password") return "كلمة المرور ضعيفة، يجب أن تكون 6 أحرف على الأقل.";
+      if (code === "auth/invalid-email") return "يرجى إدخال بريد إلكتروني صحيح.";
+      if (code === "auth/too-many-requests") return "تم إيقاف المحاولات مؤقتاً لكثرتها. حاول بعد قليل.";
+      if (code === "auth/network-request-failed") return "تعذر الاتصال بالإنترنت.";
+      if (code === "auth/requires-recent-login") return "يرجى تسجيل الخروج والدخول مرة أخرى.";
+      if (code === "permission-denied") return "غير مصرح لك بهذا الإجراء.";
       return err?.message || "حدث خطأ غير متوقع.";
     }
 
@@ -2077,57 +1958,45 @@ th {
 
     function startSettingsListener() {
       if (unsubSettings) return;
-      unsubSettings = onSnapshot(
-        doc(db, "config", "settings"),
-        (snap) => {
-          if (snap.exists()) {
-            const d = snap.data();
-            appState.settings = {
-              allowSelfSignup: d.allowSelfSignup !== undefined ? Boolean(d.allowSelfSignup) : true,
-              autoBlockOnCancels: d.autoBlockOnCancels !== undefined ? Boolean(d.autoBlockOnCancels) : true
-            };
-          } else {
-            appState.settings = { allowSelfSignup: true, autoBlockOnCancels: true };
-          }
-          if (!appState.currentUser && !el("authScreen").classList.contains("hidden")) {
-            updateAuthSignupVisibility();
-          }
-          if (appState.currentUser?.role === "admin") {
-            renderAdminSettings();
-          }
-        },
-        () => {}
-      );
+      unsubSettings = onSnapshot(doc(db, "config", "settings"), (snap) => {
+        if (snap.exists()) {
+          const d = snap.data();
+          appState.settings = {
+            allowSelfSignup: d.allowSelfSignup !== undefined ? Boolean(d.allowSelfSignup) : true,
+            autoBlockOnCancels: d.autoBlockOnCancels !== undefined ? Boolean(d.autoBlockOnCancels) : true
+          };
+        }
+        if (!appState.currentUser && !el("authScreen").classList.contains("hidden")) {
+          updateAuthSignupVisibility();
+        }
+        if (appState.currentUser?.role === "admin") {
+          renderAdminSettings();
+        }
+      }, () => {});
     }
 
     function startPaymentListener() {
       if (unsubPayment) unsubPayment();
-      unsubPayment = onSnapshot(
-        doc(db, "config", "payment"),
-        (snap) => {
-          if (snap.exists()) {
-            const d = snap.data();
-            appState.payment = {
-              walletNumber: String(d.walletNumber || ""),
-              instapayHandle: String(d.instapayHandle || "")
-            };
-          } else {
-            appState.payment = { walletNumber: "", instapayHandle: "" };
+      unsubPayment = onSnapshot(doc(db, "config", "payment"), (snap) => {
+        if (snap.exists()) {
+          const d = snap.data();
+          appState.payment = {
+            walletNumber: String(d.walletNumber || ""),
+            instapayHandle: String(d.instapayHandle || "")
+          };
+        }
+        if (appState.currentUser?.role === "admin") {
+          if (document.activeElement !== el("settingWalletNumber")) {
+            el("settingWalletNumber").value = appState.payment.walletNumber;
           }
-          if (appState.currentUser?.role === "admin") {
-            if (document.activeElement !== el("settingWalletNumber")) {
-              el("settingWalletNumber").value = appState.payment.walletNumber;
-            }
-            if (document.activeElement !== el("settingInstapayHandle")) {
-              el("settingInstapayHandle").value = appState.payment.instapayHandle;
-            }
+          if (document.activeElement !== el("settingInstapayHandle")) {
+            el("settingInstapayHandle").value = appState.payment.instapayHandle;
           }
-          if (!el("bookingModal").classList.contains("hidden")) {
-            updateTransferDestinationBox();
-          }
-        },
-        () => {}
-      );
+        }
+        if (!el("bookingModal").classList.contains("hidden")) {
+          updateTransferDestinationBox();
+        }
+      }, () => {});
     }
 
     function updateAuthSignupVisibility() {
@@ -2144,7 +2013,6 @@ th {
       el("tabSignup").classList.toggle("active", !isLogin);
       el("loginForm").classList.toggle("hidden", !isLogin);
       el("signupForm").classList.toggle("hidden", isLogin);
-      triggerBallMotion();
     }
 
     async function handleLogin(e) {
@@ -2168,12 +2036,12 @@ th {
       hideInlineAlert("authAlert");
       const email = el("loginEmail").value.trim();
       if (!email) {
-        showInlineAlert("authAlert", "اكتب بريدك الإلكتروني في الخانة بالأعلى أولاً ثم اضغط «نسيت كلمة المرور؟».");
+        showInlineAlert("authAlert", "اكتب بريدك الإلكتروني أولاً ثم اضغط «نسيت كلمة المرور؟».");
         return;
       }
       try {
         await sendPasswordResetEmail(auth, email);
-        showInlineAlert("authAlert", "تم إرسال رابط إعادة تعيين كلمة المرور إلى بريدك الإلكتروني (تفقد البريد الوارد أو الرسائل غير المرغوب فيها).", true);
+        showInlineAlert("authAlert", "تم إرسال رابط إعادة تعيين كلمة المرور إلى بريدك الإلكتروني.", true);
       } catch (err) {
         showInlineAlert("authAlert", friendlyError(err));
       }
@@ -2182,34 +2050,20 @@ th {
     async function handleSelfSignup(e) {
       e.preventDefault();
       hideInlineAlert("authAlert");
-
       if (!appState.settings.allowSelfSignup) {
         showInlineAlert("authAlert", "التسجيل الذاتي مغلق حالياً من قبل الإدارة.");
         return;
       }
-
       const name = el("signupName").value.trim();
       const phone = el("signupPhone").value.trim();
       const email = el("signupEmail").value.trim();
       const pass = el("signupPass").value;
       const pass2 = el("signupPass2").value;
 
-      if (name.length < 3) {
-        showInlineAlert("authAlert", "الاسم يجب أن يكون 3 أحرف على الأقل.");
-        return;
-      }
-      if (!isValidPhone(phone)) {
-        showInlineAlert("authAlert", "يرجى إدخال رقم موبايل مصري صحيح (11 رقم يبدأ بـ 01).");
-        return;
-      }
-      if (pass.length < 6) {
-        showInlineAlert("authAlert", "كلمة المرور يجب أن تكون 6 أحرف على الأقل.");
-        return;
-      }
-      if (pass !== pass2) {
-        showInlineAlert("authAlert", "كلمتا المرور غير متطابقتين.");
-        return;
-      }
+      if (name.length < 3) return showInlineAlert("authAlert", "الاسم يجب أن يكون 3 أحرف على الأقل.");
+      if (!isValidPhone(phone)) return showInlineAlert("authAlert", "يرجى إدخال رقم موبايل مصري صحيح (11 رقم).");
+      if (pass.length < 6) return showInlineAlert("authAlert", "كلمة المرور يجب أن تكون 6 أحرف على الأقل.");
+      if (pass !== pass2) return showInlineAlert("authAlert", "كلمتا المرور غير متطابقتين.");
 
       const btn = el("btnSignupSubmit");
       btn.disabled = true;
@@ -2231,7 +2085,7 @@ th {
         isSigningUp = false;
         el("signupForm").reset();
         await loadSignedInUser(cred.user);
-        showToast(`أهلاً بك يا ${name}! تم إنشاء حسابك بنجاح.`);
+        showToast(`Welcome, ${name}! أهلاً بك في ساعتي.`);
       } catch (err) {
         if (createdUser) {
           try { await deleteUser(createdUser); } catch { try { await signOut(auth); } catch {} }
@@ -2245,39 +2099,27 @@ th {
 
     async function loadSignedInUser(fbUser) {
       cleanupPrivateListeners();
+      welcomeDismissed = true;
 
       if (fbUser.uid === OWNER_UID) {
-        appState.currentUser = {
-          role: "admin",
-          uid: fbUser.uid,
-          email: fbUser.email || "",
-          name: "صاحب الملعب"
-        };
+        appState.currentUser = { role: "admin", uid: fbUser.uid, email: fbUser.email || "", name: "صاحب الملعب" };
         renderApp();
+        showToast(`Welcome, ${appState.currentUser.name}! أهلاً بك في ساعتي.`);
         startPaymentListener();
         attachAdminListeners();
         return;
       }
 
-      const userRef = doc(db, "users", fbUser.uid);
-      let snap;
-      try {
-        snap = await getDoc(userRef);
-      } catch (err) {
-        pendingAuthNotice = { msg: friendlyError(err), isSuccess: false };
-        await signOut(auth);
-        return;
-      }
-
+      const snap = await getDoc(doc(db, "users", fbUser.uid));
       if (!snap.exists()) {
-        pendingAuthNotice = { msg: "لم يتم العثور على ملف هذا الحساب. يرجى التواصل مع صاحب الملعب.", isSuccess: false };
+        pendingAuthNotice = { msg: "لم يتم العثور على ملف هذا الحساب.", isSuccess: false };
         await signOut(auth);
         return;
       }
 
       const data = snap.data();
       if (data.blocked) {
-        pendingAuthNotice = { msg: "هذا الحساب محظور بواسطة إدارة الملعب. يرجى التواصل مع صاحب الملعب.", isSuccess: false };
+        pendingAuthNotice = { msg: "هذا الحساب محظور بواسطة إدارة الملعب.", isSuccess: false };
         await signOut(auth);
         return;
       }
@@ -2293,72 +2135,54 @@ th {
       };
 
       renderApp();
+      showToast(`Welcome, ${appState.currentUser.name}! أهلاً بك في ساعتي.`);
       startPaymentListener();
       attachUserListeners(fbUser.uid);
     }
 
     function attachUserListeners(uid) {
-      unsubUserDoc = onSnapshot(
-        doc(db, "users", uid),
-        async (snap) => {
-          if (!snap.exists()) return;
-          const d = snap.data();
-          if (d.blocked) {
-            pendingAuthNotice = { msg: "تم حظر حسابك بواسطة إدارة الملعب.", isSuccess: false };
-            cleanupPrivateListeners();
-            await signOut(auth);
-            return;
-          }
-          appState.currentUser = {
-            ...appState.currentUser,
-            name: d.name || appState.currentUser.name,
-            phone: d.phone || appState.currentUser.phone,
-            cancelCount: Number(d.cancelCount) || 0,
-            blocked: Boolean(d.blocked)
-          };
-          el("userBadgeName").textContent = appState.currentUser.name;
-          renderUserProfile();
-        },
-        () => {}
-      );
+      unsubUserDoc = onSnapshot(doc(db, "users", uid), async (snap) => {
+        if (!snap.exists()) return;
+        const d = snap.data();
+        if (d.blocked) {
+          pendingAuthNotice = { msg: "تم حظر حسابك بواسطة إدارة الملعب.", isSuccess: false };
+          cleanupPrivateListeners();
+          await signOut(auth);
+          return;
+        }
+        appState.currentUser = {
+          ...appState.currentUser,
+          name: d.name || appState.currentUser.name,
+          phone: d.phone || appState.currentUser.phone,
+          cancelCount: Number(d.cancelCount) || 0
+        };
+        el("userBadgeName").textContent = appState.currentUser.name;
+        el("insideWelcomeHeading").textContent = `Welcome, ${appState.currentUser.name}!`;
+        renderUserProfile();
+      }, () => {});
 
-      unsubMyBookings = onSnapshot(
-        query(collection(db, "bookings"), where("userId", "==", uid)),
-        (snap) => {
-          const list = [];
-          snap.forEach((d) => list.push(d.data()));
-          list.sort((a, b) => (a.date !== b.date ? a.date - b.date : a.hour - b.hour));
-          appState.myBookings = list;
-          renderMyBookings();
-          renderUserSchedule();
-        },
-        (err) => showToast(friendlyError(err), "error")
-      );
+      unsubMyBookings = onSnapshot(query(collection(db, "bookings"), where("userId", "==", uid)), (snap) => {
+        const list = [];
+        snap.forEach((d) => list.push(d.data()));
+        list.sort((a, b) => (a.date !== b.date ? a.date - b.date : a.hour - b.hour));
+        appState.myBookings = list;
+        renderMyBookings();
+        renderUserSchedule();
+      }, (err) => showToast(friendlyError(err), "error"));
 
       subscribeUserDateSlots();
     }
 
     function subscribeUserDateSlots() {
-      if (unsubUserSlots) {
-        unsubUserSlots();
-        unsubUserSlots = null;
-      }
+      if (unsubUserSlots) { unsubUserSlots(); unsubUserSlots = null; }
       const dateInt = inputToDateInt(el("userDateInput").value);
-      if (dateInt === -1) {
-        el("userScheduleSummary").textContent = "يرجى اختيار تاريخ صحيح (2026–2030).";
-        el("userScheduleGrid").innerHTML = "";
-        return;
-      }
-      unsubUserSlots = onSnapshot(
-        query(collection(db, "slots"), where("date", "==", dateInt)),
-        (snap) => {
-          const slots = [];
-          snap.forEach((d) => slots.push(d.data()));
-          appState.userDateSlots = slots;
-          renderUserSchedule();
-        },
-        (err) => showToast(friendlyError(err), "error")
-      );
+      if (dateInt === -1) return;
+      unsubUserSlots = onSnapshot(query(collection(db, "slots"), where("date", "==", dateInt)), (snap) => {
+        const slots = [];
+        snap.forEach((d) => slots.push(d.data()));
+        appState.userDateSlots = slots;
+        renderUserSchedule();
+      }, (err) => showToast(friendlyError(err), "error"));
     }
 
     function renderUserSchedule() {
@@ -2367,82 +2191,47 @@ th {
       if (dateInt === -1) return;
 
       const slotMap = new Map();
-      appState.userDateSlots.forEach((s) => {
-        if (Number(s.date) === dateInt) slotMap.set(Number(s.hour), s);
-      });
+      appState.userDateSlots.forEach((s) => { if (Number(s.date) === dateInt) slotMap.set(Number(s.hour), s); });
       const myMap = new Map();
-      appState.myBookings.forEach((b) => {
-        if (Number(b.date) === dateInt) myMap.set(Number(b.hour), b);
-      });
+      appState.myBookings.forEach((b) => { if (Number(b.date) === dateInt) myMap.set(Number(b.hour), b); });
 
       const container = el("userScheduleGrid");
       container.innerHTML = "";
       let freeCount = 0;
-      let idx = 0;
 
       for (let h = OPEN_HOUR; h < CLOSE_HOUR; h++) {
         const s = slotMap.get(h);
         const card = document.createElement("div");
-        card.style.setProperty("--stagger", String(idx++));
 
         if (!s) {
           freeCount++;
           card.className = "slot-card available clickable";
           card.innerHTML = `
-            <div class="slot-top">
-              <span class="slot-hour">${formatHour(h)}</span>
-              <span class="badge badge-free">متاحة</span>
-            </div>
+            <div class="slot-top"><span class="slot-hour">${formatHour(h)}</span><span class="badge badge-free">متاحة</span></div>
             <div class="slot-meta">سعر الساعة: ${PRICE} جنيه</div>
             <div class="slot-action-text">احجز الآن ←</div>
           `;
-          card.addEventListener("mousemove", (e) => {
-            const rect = card.getBoundingClientRect();
-            const px = (e.clientX - rect.left) / rect.width - 0.5;
-            const py = (e.clientY - rect.top) / rect.height - 0.5;
-            card.style.transform = `perspective(800px) translateY(-3px) rotateX(${(-py * 7).toFixed(2)}deg) rotateY(${(px * 7).toFixed(2)}deg)`;
-          });
-          card.addEventListener("mouseleave", () => {
-            card.style.transform = "";
-          });
           card.addEventListener("click", () => openBookingModal(dateInt, h));
         } else if (s.userId === appState.currentUser.uid) {
           const bk = myMap.get(h);
           const status = bk ? bk.status : s.status;
-          const paid = bk ? bk.paidAmount : 0;
-          const rem = bk ? bk.remainingAmount : 0;
           card.className = `slot-card mine ${status === "pending" ? "pending-slot" : ""}`;
-          const metaText = bk
-            ? (status === "pending"
-                ? `حجزك · بانتظار تأكيد تحويل ${paid} ج`
-                : rem > 0
-                  ? `حجزك · مدفوع ${paid} ج (متبقي ${rem} ج)`
-                  : `حجزك · مدفوع بالكامل (${paid} ج)`)
-            : "حجزك مسجل";
           card.innerHTML = `
-            <div class="slot-top">
-              <span class="slot-hour">${formatHour(h)}</span>
-              ${statusBadgeHtml(status)}
-            </div>
-            <div class="slot-meta">${metaText}</div>
+            <div class="slot-top"><span class="slot-hour">${formatHour(h)}</span>${statusBadgeHtml(status)}</div>
+            <div class="slot-meta">حجزك مسجل</div>
           `;
         } else {
-          const isPending = s.status === "pending";
-          card.className = `slot-card ${isPending ? "pending-slot" : "booked"}`;
+          card.className = `slot-card ${s.status === "pending" ? "pending-slot" : "booked"}`;
           card.innerHTML = `
-            <div class="slot-top">
-              <span class="slot-hour">${formatHour(h)}</span>
-              <span class="badge badge-booked">محجوزة</span>
-            </div>
-            <div class="slot-meta">${isPending ? "محجوزة مؤقتاً (بانتظار تأكيد السداد)" : "غير متاحة للحجز"}</div>
+            <div class="slot-top"><span class="slot-hour">${formatHour(h)}</span><span class="badge badge-booked">محجوزة</span></div>
+            <div class="slot-meta">غير متاحة للحجز</div>
           `;
         }
         container.appendChild(card);
       }
 
       const bookedCount = CLOSE_HOUR - OPEN_HOUR - freeCount;
-      el("userScheduleSummary").textContent =
-        `يوم ${formatDate(dateInt)} — المتاح: ${freeCount} ساعات | المحجوز: ${bookedCount} ساعات`;
+      el("userScheduleSummary").textContent = `يوم ${formatDate(dateInt)} — المتاح: ${freeCount} ساعات | المحجوز: ${bookedCount} ساعات`;
     }
 
     function getSelectedPayPlan() {
@@ -2453,26 +2242,23 @@ th {
     function updateTransferDestinationBox() {
       if (selectedMethod === "wallet") {
         el("transferDestinationLabel").textContent = "رقم فودافون كاش الخاص بالملعب:";
-        el("transferDestinationValue").textContent = appState.payment.walletNumber || "لم يُضف بعد (تواصل مع صاحب الملعب)";
+        el("transferDestinationValue").textContent = appState.payment.walletNumber || "لم يُضف بعد";
       } else if (selectedMethod === "instapay") {
         el("transferDestinationLabel").textContent = "حساب إنستاباي الخاص بالملعب:";
-        el("transferDestinationValue").textContent = appState.payment.instapayHandle || "لم يُضف بعد (تواصل مع صاحب الملعب)";
+        el("transferDestinationValue").textContent = appState.payment.instapayHandle || "لم يُضف بعد";
       }
     }
 
     function updateCheckoutButton() {
       const amount = getSelectedPayPlan() === "full" ? PRICE : DEPOSIT_AMOUNT;
-      el("btnConfirmBooking").textContent =
-        selectedMethod === "card"
-          ? `إرسال طلب حجز تجريبي (${amount} جنيه)`
-          : `إرسال بيانات التحويل (${amount} جنيه)`;
+      el("btnConfirmBooking").textContent = selectedMethod === "card"
+        ? `إرسال طلب حجز تجريبي (${amount} جنيه)`
+        : `إرسال بيانات التحويل (${amount} جنيه)`;
     }
 
     function setPaymentMethod(method) {
       selectedMethod = method;
-      document.querySelectorAll(".method-tab").forEach((btn) => {
-        btn.classList.toggle("active", btn.dataset.method === method);
-      });
+      document.querySelectorAll(".method-tab").forEach((btn) => btn.classList.toggle("active", btn.dataset.method === method));
       const isCard = method === "card";
       el("payFieldsCard").classList.toggle("hidden", !isCard);
       el("payFieldsTransfer").classList.toggle("hidden", isCard);
@@ -2485,8 +2271,6 @@ th {
       el("paymentForm").reset();
       hideInlineAlert("paymentError");
       setPaymentMethod("wallet");
-      triggerBallMotion();
-
       el("bookingModalSummary").innerHTML = `
         <div class="receipt-row"><span>اسم اللاعب</span><strong>${escapeHtml(appState.currentUser.name)}</strong></div>
         <div class="receipt-row"><span>التاريخ</span><strong>${formatDate(dateInt)}</strong></div>
@@ -2499,8 +2283,8 @@ th {
     async function handlePaymentSubmit(e) {
       e.preventDefault();
       if (!pendingSlot || !appState.currentUser || appState.currentUser.role !== "user" || isSubmittingBooking) return;
-
       hideInlineAlert("paymentError");
+
       const { dateInt, hour } = pendingSlot;
       const plan = getSelectedPayPlan();
       const paidAmount = plan === "full" ? PRICE : DEPOSIT_AMOUNT;
@@ -2513,27 +2297,13 @@ th {
         const num = el("cardNumber").value.replace(/\s+/g, "");
         const exp = el("cardExpiry").value.trim();
         const cvv = el("cardCvv").value.trim();
-        if (!/^[0-9]{16}$/.test(num)) {
-          showInlineAlert("paymentError", "يرجى إدخال 16 رقم (بطاقة تجريبية فقط).");
-          return;
-        }
-        if (!/^(0[1-9]|1[0-2])\/[0-9]{2}$/.test(exp)) {
-          showInlineAlert("paymentError", "يرجى إدخال تاريخ انتهاء صحيح (مثال: 08/28).");
-          return;
-        }
-        if (!/^[0-9]{3,4}$/.test(cvv)) {
-          showInlineAlert("paymentError", "يرجى إدخال رمز أمان صحيح.");
-          return;
-        }
+        if (!/^[0-9]{16}$/.test(num)) return showInlineAlert("paymentError", "يرجى إدخال 16 رقم (بطاقة تجريبية فقط).");
+        if (!/^(0[1-9]|1[0-2])\/[0-9]{2}$/.test(exp)) return showInlineAlert("paymentError", "يرجى إدخال تاريخ انتهاء صحيح.");
+        if (!/^[0-9]{3,4}$/.test(cvv)) return showInlineAlert("paymentError", "يرجى إدخال رمز أمان صحيح.");
         ref = `DEMO-${num.slice(-4)}`;
-        sender = "";
       } else {
         sender = el("transferSender").value.trim();
-        ref = "";
-        if (sender.length < 6) {
-          showInlineAlert("paymentError", "يرجى إدخال رقم المحفظة أو حساب المرسل.");
-          return;
-        }
+        if (sender.length < 6) return showInlineAlert("paymentError", "يرجى إدخال رقم المحفظة أو حساب المرسل.");
       }
 
       const slotId = `${dateInt}_${hour}`;
@@ -2546,15 +2316,9 @@ th {
           const slotRef = doc(db, "slots", slotId);
           const bkRef = doc(db, "bookings", slotId);
           const slotSnap = await tx.get(slotRef);
-          if (slotSnap.exists()) {
-            throw new Error("عذراً، تم حجز هذه الساعة للتو.");
-          }
-          tx.set(slotRef, {
-            date: dateInt,
-            hour,
-            userId: appState.currentUser.uid,
-            status: "pending"
-          });
+          if (slotSnap.exists()) throw new Error("عذراً، تم حجز هذه الساعة للتو.");
+
+          tx.set(slotRef, { date: dateInt, hour, userId: appState.currentUser.uid, status: "pending" });
           tx.set(bkRef, {
             id: slotId,
             date: dateInt,
@@ -2576,7 +2340,6 @@ th {
 
         el("bookingModal").classList.add("hidden");
         pendingSlot = null;
-        triggerBallMotion();
         showToast(`تم تسجيل الحجز (${formatDate(dateInt)} | ${formatHour(hour)}) بانتظار تأكيد صاحب الملعب.`);
       } catch (err) {
         showInlineAlert("paymentError", friendlyError(err));
@@ -2600,43 +2363,20 @@ th {
         return;
       }
 
-      const rows = mine
-        .map(
-          (b, i) => `
-          <tr>
-            <td>${i + 1}</td>
-            <td>${formatDate(b.date)}</td>
-            <td dir="ltr">${formatHour(b.hour)}</td>
-            <td>${methodLabel(b.method)}</td>
-            <td>${b.paidAmount} ج</td>
-            <td>${b.remainingAmount} ج</td>
-            <td>${statusBadgeHtml(b.status)}</td>
-            <td>
-              <button class="btn btn-sm btn-danger-outline" type="button" onclick="askCancelUserBooking('${escapeHtml(b.id)}')">
-                إلغاء الحجز
-              </button>
-            </td>
-          </tr>`
-        )
-        .join("");
+      const rows = mine.map((b, i) => `
+        <tr>
+          <td>${i + 1}</td>
+          <td>${formatDate(b.date)}</td>
+          <td dir="ltr">${formatHour(b.hour)}</td>
+          <td>${methodLabel(b.method)}</td>
+          <td>${b.paidAmount} ج</td>
+          <td>${b.remainingAmount} ج</td>
+          <td>${statusBadgeHtml(b.status)}</td>
+          <td><button class="btn btn-sm btn-danger-outline" type="button" onclick="askCancelUserBooking('${escapeHtml(b.id)}')">إلغاء الحجز</button></td>
+        </tr>
+      `).join("");
 
-      el("myBookingsList").innerHTML = `
-        <table>
-          <thead>
-            <tr>
-              <th>#</th>
-              <th>التاريخ</th>
-              <th>الساعة</th>
-              <th>وسيلة الدفع</th>
-              <th>المدفوع</th>
-              <th>المتبقي بالملعب</th>
-              <th>الحالة</th>
-              <th>إجراء</th>
-            </tr>
-          </thead>
-          <tbody>${rows}</tbody>
-        </table>
-      `;
+      el("myBookingsList").innerHTML = `<table><thead><tr><th>#</th><th>التاريخ</th><th>الساعة</th><th>وسيلة الدفع</th><th>المدفوع</th><th>المتبقي بالملعب</th><th>الحالة</th><th>إجراء</th></tr></thead><tbody>${rows}</tbody></table>`;
     }
 
     function openConfirmModal(title, message, onConfirm) {
@@ -2649,12 +2389,7 @@ th {
     window.askCancelUserBooking = function (bookingId) {
       const bk = appState.myBookings.find((b) => b.id === bookingId);
       if (!bk || !appState.currentUser) return;
-      const cancels = appState.currentUser.cancelCount || 0;
-      const msg =
-        `هل أنت متأكد من إلغاء حجز ${formatDate(bk.date)} (${formatHour(bk.hour)})؟ ` +
-        `عدد مرات الإلغاء المسجلة عليك حتى الآن: ${cancels}. تكرار الإلغاء قد يؤدي لحظر الحساب.`;
-
-      openConfirmModal("إلغاء الحجز", msg, async () => {
+      openConfirmModal("إلغاء الحجز", `هل أنت متأكد من إلغاء حجز ${formatDate(bk.date)} (${formatHour(bk.hour)})؟`, async () => {
         let wasAutoBlocked = false;
         try {
           await runTransaction(db, async (tx) => {
@@ -2667,26 +2402,18 @@ th {
             const userSnap = await tx.get(userRef);
             const settingsSnap = await tx.get(settingsRef);
 
-            if (!bkSnap.exists()) throw new Error("الحجز غير موجود.");
-            if (!userSnap.exists()) throw new Error("تعذر قراءة بيانات الحساب.");
-
-            const autoBlock = settingsSnap.exists() && settingsSnap.data().autoBlockOnCancels !== undefined
-              ? Boolean(settingsSnap.data().autoBlockOnCancels)
-              : true;
+            if (!bkSnap.exists() || !userSnap.exists()) throw new Error("تعذر إتمام الإلغاء.");
+            const autoBlock = settingsSnap.exists() && settingsSnap.data().autoBlockOnCancels !== undefined ? Boolean(settingsSnap.data().autoBlockOnCancels) : true;
             const newCancels = (Number(userSnap.data().cancelCount) || 0) + 1;
-            const shouldBlock = autoBlock && newCancels >= AUTO_BLOCK_THRESHOLD;
-            wasAutoBlocked = shouldBlock;
+            wasAutoBlocked = autoBlock && newCancels >= AUTO_BLOCK_THRESHOLD;
 
             tx.delete(slotRef);
             tx.delete(bkRef);
-            tx.update(userRef, { cancelCount: newCancels, blocked: shouldBlock });
+            tx.update(userRef, { cancelCount: newCancels, blocked: wasAutoBlocked });
           });
 
           if (wasAutoBlocked) {
-            pendingAuthNotice = {
-              msg: "تم إلغاء الحجز، وتم حظر حسابك تلقائياً لتكرار الإلغاء 3 مرات.",
-              isSuccess: false
-            };
+            pendingAuthNotice = { msg: "تم حظر حسابك تلقائياً لتكرار الإلغاء 3 مرات.", isSuccess: false };
             cleanupPrivateListeners();
             await signOut(auth);
             return;
@@ -2706,19 +2433,12 @@ th {
         <div class="profile-row"><span>البريد الإلكتروني</span><strong dir="ltr">${escapeHtml(u.email)}</strong></div>
         <div class="profile-row"><span>رقم الموبايل</span><strong dir="ltr">${escapeHtml(u.phone)}</strong></div>
         <div class="profile-row"><span>مرات إلغاء الحجز</span><strong>${u.cancelCount || 0}</strong></div>
-        <div class="profile-row"><span>حالة الحساب</span><strong class="text-emerald">نشط</strong></div>
       `;
     }
 
     async function handleOwnPasswordChange(oldPass, newPass, confPass, formEl) {
-      if (newPass.length < 6) {
-        showToast("كلمة المرور الجديدة يجب أن تكون 6 أحرف على الأقل.", "error");
-        return;
-      }
-      if (newPass !== confPass) {
-        showToast("كلمتا المرور غير متطابقتين.", "error");
-        return;
-      }
+      if (newPass.length < 6) return showToast("كلمة المرور الجديدة يجب أن تكون 6 أحرف على الأقل.", "error");
+      if (newPass !== confPass) return showToast("كلمتا المرور غير متطابقتين.", "error");
       const user = auth.currentUser;
       if (!user || !user.email) return;
       try {
@@ -2738,57 +2458,48 @@ th {
       updateSoundButtonUI();
       updateNotificationButtonUI();
 
-      unsubAdminBookings = onSnapshot(
-        collection(db, "bookings"),
-        (snap) => {
-          const list = [];
-          const incomingIds = new Set();
-          const newlyArrived = [];
+      unsubAdminBookings = onSnapshot(collection(db, "bookings"), (snap) => {
+        const list = [];
+        const incomingIds = new Set();
+        const newlyArrived = [];
 
-          snap.forEach((d) => {
-            const data = d.data();
-            list.push(data);
-            incomingIds.add(data.id);
-            if (hasLoadedAdminBookingsOnce && !knownBookingIds.has(data.id) && data.status === "pending") {
-              newlyArrived.push(data);
-            }
-          });
-
-          knownBookingIds = incomingIds;
-          hasLoadedAdminBookingsOnce = true;
-
-          if (newlyArrived.length > 0) {
-            playNewBookingChime();
-            triggerBallMotion();
-            const first = newlyArrived[0];
-            const msg = `حجز جديد من ${first.userName} يوم ${formatDate(first.date)} (${formatHour(first.hour)})`;
-            showToast(msg);
-            sendBrowserNotification("ساعتي — حجز جديد", msg);
+        snap.forEach((d) => {
+          const data = d.data();
+          list.push(data);
+          incomingIds.add(data.id);
+          if (hasLoadedAdminBookingsOnce && !knownBookingIds.has(data.id) && data.status === "pending") {
+            newlyArrived.push(data);
           }
+        });
 
-          list.sort((a, b) => (a.date !== b.date ? a.date - b.date : a.hour - b.hour));
-          appState.adminBookings = list;
-          updateNewBookingBadge(list);
-          renderAdminKpis();
-          renderAdminBookingsTable();
-          renderAdminDayReport();
-          renderAdminUsersTable();
-        },
-        (err) => showToast(friendlyError(err), "error")
-      );
+        knownBookingIds = incomingIds;
+        hasLoadedAdminBookingsOnce = true;
 
-      unsubAdminUsers = onSnapshot(
-        collection(db, "users"),
-        (snap) => {
-          const list = [];
-          snap.forEach((d) => list.push(d.data()));
-          list.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
-          appState.adminUsers = list;
-          renderAdminKpis();
-          renderAdminUsersTable();
-        },
-        (err) => showToast(friendlyError(err), "error")
-      );
+        if (newlyArrived.length > 0) {
+          playNewBookingChime();
+          const first = newlyArrived[0];
+          const msg = `حجز جديد من ${first.userName} يوم ${formatDate(first.date)} (${formatHour(first.hour)})`;
+          showToast(msg);
+          sendBrowserNotification("ساعتي — حجز جديد", msg);
+        }
+
+        list.sort((a, b) => (a.date !== b.date ? a.date - b.date : a.hour - b.hour));
+        appState.adminBookings = list;
+        updateNewBookingBadge(list);
+        renderAdminKpis();
+        renderAdminBookingsTable();
+        renderAdminDayReport();
+        renderAdminUsersTable();
+      }, (err) => showToast(friendlyError(err), "error"));
+
+      unsubAdminUsers = onSnapshot(collection(db, "users"), (snap) => {
+        const list = [];
+        snap.forEach((d) => list.push(d.data()));
+        list.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+        appState.adminUsers = list;
+        renderAdminKpis();
+        renderAdminUsersTable();
+      }, (err) => showToast(friendlyError(err), "error"));
 
       renderAdminSettings();
     }
@@ -2802,26 +2513,10 @@ th {
       const blockedCount = users.filter((u) => u.blocked).length;
 
       el("adminKpis").innerHTML = `
-        <div class="kpi-card" style="--stagger:0">
-          <div class="kpi-label">المحصّل فعلياً (مضمون)</div>
-          <div class="kpi-value text-emerald">${collected} ج</div>
-          <div class="kpi-sub">مدفوع ومؤكد</div>
-        </div>
-        <div class="kpi-card" style="--stagger:1">
-          <div class="kpi-label">متبقي عند الحضور</div>
-          <div class="kpi-value text-amber">${remaining} ج</div>
-          <div class="kpi-sub">باقي حجوزات العربون</div>
-        </div>
-        <div class="kpi-card" style="--stagger:2">
-          <div class="kpi-label">حجوزات جديدة / بانتظار المراجعة</div>
-          <div class="kpi-value">${pendingCount}</div>
-          <div class="kpi-sub">تحتاج مراجعة التحويل</div>
-        </div>
-        <div class="kpi-card" style="--stagger:3">
-          <div class="kpi-label">العملاء / المحظورين</div>
-          <div class="kpi-value">${users.length} <span class="muted" style="font-size:0.9rem">/ ${blockedCount} محظور</span></div>
-          <div class="kpi-sub">إجمالي الحجوزات: ${bookings.length}</div>
-        </div>
+        <div class="kpi-card"><div class="kpi-label">المحصّل فعلياً</div><div class="kpi-value text-emerald">${collected} ج</div></div>
+        <div class="kpi-card"><div class="kpi-label">متبقي عند الحضور</div><div class="kpi-value text-amber">${remaining} ج</div></div>
+        <div class="kpi-card"><div class="kpi-label">بانتظار المراجعة</div><div class="kpi-value">${pendingCount}</div></div>
+        <div class="kpi-card"><div class="kpi-label">العملاء / المحظورين</div><div class="kpi-value">${users.length} / ${blockedCount}</div></div>
       `;
     }
 
@@ -2830,12 +2525,7 @@ th {
       const list = appState.adminBookings.filter((b) => {
         if (adminFilter !== "all" && b.status !== adminFilter) return false;
         if (!q) return true;
-        return (
-          String(b.userName || "").toLowerCase().includes(q) ||
-          String(b.userPhone || "").includes(q) ||
-          String(b.sender || "").toLowerCase().includes(q) ||
-          formatDate(b.date).includes(q)
-        );
+        return String(b.userName || "").toLowerCase().includes(q) || String(b.userPhone || "").includes(q) || formatDate(b.date).includes(q);
       });
 
       if (list.length === 0) {
@@ -2843,56 +2533,26 @@ th {
         return;
       }
 
-      const rows = list
-        .map((b, i) => {
-          const canConfirm = b.status === "pending" || b.status === "deposit";
-          const confirmBtnLabel = b.status === "pending" ? "تأكيد استلام التحويل" : "تحصيل المتبقي";
-          const senderHtml = b.sender ? `<br/><span class="muted" dir="ltr">من: ${escapeHtml(b.sender)}</span>` : "";
+      const rows = list.map((b, i) => `
+        <tr>
+          <td>${i + 1}</td>
+          <td>${formatDate(b.date)}</td>
+          <td dir="ltr">${formatHour(b.hour)}</td>
+          <td><strong>${escapeHtml(b.userName)}</strong><br/><span class="muted" dir="ltr">${escapeHtml(b.userPhone)}</span></td>
+          <td>${methodLabel(b.method)}${b.sender ? `<br/><span class="muted" dir="ltr">من: ${escapeHtml(b.sender)}</span>` : ""}</td>
+          <td><strong>${b.paidAmount} ج</strong></td>
+          <td>${b.remainingAmount} ج</td>
+          <td>${statusBadgeHtml(b.status)}</td>
+          <td>
+            <div class="actions-cell">
+              ${(b.status === "pending" || b.status === "deposit") ? `<button class="btn btn-sm btn-verify" type="button" onclick="adminMarkPaid('${escapeHtml(b.id)}')">${b.status === "pending" ? "تأكيد استلام التحويل" : "تحصيل المتبقي"}</button>` : ""}
+              <button class="btn btn-sm btn-danger-outline" type="button" onclick="askAdminCancel('${escapeHtml(b.id)}')">تحرير الساعة</button>
+            </div>
+          </td>
+        </tr>
+      `).join("");
 
-          return `
-            <tr>
-              <td>${i + 1}</td>
-              <td>${formatDate(b.date)}</td>
-              <td dir="ltr">${formatHour(b.hour)}</td>
-              <td><strong>${escapeHtml(b.userName)}</strong><br/><span class="muted" dir="ltr">${escapeHtml(b.userPhone)}</span></td>
-              <td>${methodLabel(b.method)}${senderHtml}</td>
-              <td><strong>${b.paidAmount} ج</strong></td>
-              <td>${b.remainingAmount > 0 ? `<span class="text-amber">${b.remainingAmount} ج</span>` : "0 ج"}</td>
-              <td>${statusBadgeHtml(b.status)}</td>
-              <td>
-                <div class="actions-cell">
-                  ${
-                    canConfirm
-                      ? `<button class="btn btn-sm btn-verify" type="button" onclick="adminMarkPaid('${escapeHtml(b.id)}')">${confirmBtnLabel}</button>`
-                      : ""
-                  }
-                  <button class="btn btn-sm btn-danger-outline" type="button" onclick="askAdminCancel('${escapeHtml(b.id)}')">
-                    تحرير الساعة
-                  </button>
-                </div>
-              </td>
-            </tr>`;
-        })
-        .join("");
-
-      el("adminBookingsTable").innerHTML = `
-        <table>
-          <thead>
-            <tr>
-              <th>#</th>
-              <th>التاريخ</th>
-              <th>الساعة</th>
-              <th>العميل</th>
-              <th>وسيلة الدفع</th>
-              <th>المدفوع</th>
-              <th>المتبقي</th>
-              <th>الحالة</th>
-              <th>إدارة</th>
-            </tr>
-          </thead>
-          <tbody>${rows}</tbody>
-        </table>
-      `;
+      el("adminBookingsTable").innerHTML = `<table><thead><tr><th>#</th><th>التاريخ</th><th>الساعة</th><th>العميل</th><th>وسيلة الدفع</th><th>المدفوع</th><th>المتبقي</th><th>الحالة</th><th>إدارة</th></tr></thead><tbody>${rows}</tbody></table>`;
     }
 
     window.adminMarkPaid = async function (bookingId) {
@@ -2903,7 +2563,6 @@ th {
           const bkSnap = await tx.get(bkRef);
           if (!bkSnap.exists()) throw new Error("الحجز غير موجود.");
           const b = bkSnap.data();
-
           if (b.status === "pending") {
             const nextStatus = b.payPlan === "full" ? "paid" : "deposit";
             tx.update(bkRef, { status: nextStatus });
@@ -2922,27 +2581,22 @@ th {
     window.askAdminCancel = function (bookingId) {
       const b = appState.adminBookings.find((x) => x.id === bookingId);
       if (!b) return;
-      openConfirmModal(
-        "إلغاء الحجز وتحرير الساعة",
-        `هل تريد إلغاء حجز ${b.userName} يوم ${formatDate(b.date)} (${formatHour(b.hour)}) وإتاحة الساعة فوراً للآخرين؟`,
-        async () => {
-          try {
-            const batch = writeBatch(db);
-            batch.delete(doc(db, "bookings", bookingId));
-            batch.delete(doc(db, "slots", bookingId));
-            await batch.commit();
-            showToast("تم إلغاء الحجز وتحرير الساعة.");
-          } catch (err) {
-            showToast(friendlyError(err), "error");
-          }
+      openConfirmModal("إلغاء الحجز وتحرير الساعة", `هل تريد إلغاء حجز ${b.userName} يوم ${formatDate(b.date)} (${formatHour(b.hour)})؟`, async () => {
+        try {
+          const batch = writeBatch(db);
+          batch.delete(doc(db, "bookings", bookingId));
+          batch.delete(doc(db, "slots", bookingId));
+          await batch.commit();
+          showToast("تم إلغاء الحجز وتحرير الساعة.");
+        } catch (err) {
+          showToast(friendlyError(err), "error");
         }
-      );
+      });
     };
 
     function renderAdminDayReport() {
       const dateInt = inputToDateInt(el("adminDateInput").value);
       if (dateInt === -1) return;
-
       const dayBookings = appState.adminBookings.filter((b) => Number(b.date) === dateInt);
       const map = new Map();
       dayBookings.forEach((b) => map.set(Number(b.hour), b));
@@ -2950,119 +2604,62 @@ th {
       const container = el("adminScheduleGrid");
       container.innerHTML = "";
       let freeCount = 0;
-      let idx = 0;
 
       for (let h = OPEN_HOUR; h < CLOSE_HOUR; h++) {
         const b = map.get(h);
         const card = document.createElement("div");
-        card.style.setProperty("--stagger", String(idx++));
         if (!b) {
           freeCount++;
           card.className = "slot-card available";
-          card.innerHTML = `
-            <div class="slot-top">
-              <span class="slot-hour">${formatHour(h)}</span>
-              <span class="badge badge-free">متاحة</span>
-            </div>
-            <div class="slot-meta">سعر الساعة: ${PRICE} جنيه</div>
-          `;
+          card.innerHTML = `<div class="slot-top"><span class="slot-hour">${formatHour(h)}</span><span class="badge badge-free">متاحة</span></div><div class="slot-meta">سعر الساعة: ${PRICE} جنيه</div>`;
         } else {
           card.className = `slot-card ${b.status === "pending" ? "pending-slot" : "booked"}`;
-          card.innerHTML = `
-            <div class="slot-top">
-              <span class="slot-hour">${formatHour(h)}</span>
-              ${statusBadgeHtml(b.status)}
-            </div>
-            <div class="slot-meta">${escapeHtml(b.userName)} (${escapeHtml(b.userPhone)}) — ${methodLabel(b.method)}</div>
-          `;
+          card.innerHTML = `<div class="slot-top"><span class="slot-hour">${formatHour(h)}</span>${statusBadgeHtml(b.status)}</div><div class="slot-meta">${escapeHtml(b.userName)} (${escapeHtml(b.userPhone)})</div>`;
         }
         container.appendChild(card);
       }
 
       const collected = dayBookings.reduce((s, b) => s + (b.status === "pending" ? 0 : b.paidAmount), 0);
-      const rem = dayBookings.reduce((s, b) => s + b.remainingAmount, 0);
-      el("adminDayRevenueText").textContent =
-        `يوم ${formatDate(dateInt)} — المحجوز: ${dayBookings.length} ساعات | المتاح: ${freeCount} | المحصّل: ${collected} ج (متبقي: ${rem} ج)`;
+      el("adminDayRevenueText").textContent = `يوم ${formatDate(dateInt)} — المحجوز: ${dayBookings.length} | المتاح: ${freeCount} | المحصّل: ${collected} ج`;
     }
 
     function renderAdminUsersTable() {
       const users = appState.adminUsers;
       if (users.length === 0) {
-        el("adminUsersTable").innerHTML = `<div class="empty-state">لا يوجد عملاء بعد. اضغط على "+ إنشاء حساب عميل جديد" أو اسمح بالتسجيل الذاتي.</div>`;
+        el("adminUsersTable").innerHTML = `<div class="empty-state">لا يوجد عملاء بعد.</div>`;
         return;
       }
 
-      const rows = users
-        .map((u, idx) => {
-          const uBookings = appState.adminBookings.filter((b) => b.userId === u.uid);
-          const uPaid = uBookings.reduce((s, b) => s + (b.status === "pending" ? 0 : b.paidAmount), 0);
-          const cancels = u.cancelCount || 0;
-          const cancelBadge = cancels >= 2 ? `<span class="badge badge-pending">${cancels} مرات</span>` : `<span>${cancels}</span>`;
-          const statusBadge = u.blocked ? `<span class="badge badge-blocked">محظور</span>` : `<span class="badge badge-paid">نشط</span>`;
+      const rows = users.map((u, idx) => `
+        <tr>
+          <td>${idx + 1}</td>
+          <td><strong>${escapeHtml(u.name)}</strong><br/><span class="muted" dir="ltr">${escapeHtml(u.email)}</span></td>
+          <td dir="ltr">${escapeHtml(u.phone)}</td>
+          <td>${u.cancelCount || 0}</td>
+          <td>${u.blocked ? `<span class="badge badge-blocked">محظور</span>` : `<span class="badge badge-paid">نشط</span>`}</td>
+          <td>
+            <div class="actions-cell">
+              <button class="btn btn-sm ${u.blocked ? "btn-unblock" : "btn-danger-outline"}" type="button" onclick="toggleBlockUser('${escapeHtml(u.uid)}')">${u.blocked ? "فك الحظر" : "حظر العميل"}</button>
+              <button class="btn btn-sm btn-ghost" type="button" onclick="sendUserResetEmail('${escapeHtml(u.uid)}')">إرسال رابط باسورد</button>
+            </div>
+          </td>
+        </tr>
+      `).join("");
 
-          return `
-            <tr>
-              <td>${idx + 1}</td>
-              <td><strong>${escapeHtml(u.name)}</strong><br/><span class="muted" dir="ltr">${escapeHtml(u.email)}</span></td>
-              <td dir="ltr">${escapeHtml(u.phone)}</td>
-              <td>${uBookings.length}</td>
-              <td class="text-emerald">${uPaid} ج</td>
-              <td>${cancelBadge}</td>
-              <td>${statusBadge}</td>
-              <td>
-                <div class="actions-cell">
-                  <button class="btn btn-sm ${u.blocked ? "btn-unblock" : "btn-danger-outline"}" type="button" onclick="toggleBlockUser('${escapeHtml(u.uid)}')">
-                    ${u.blocked ? "فك الحظر" : "حظر العميل"}
-                  </button>
-                  <button class="btn btn-sm btn-ghost" type="button" onclick="sendUserResetEmail('${escapeHtml(u.uid)}')">
-                    إرسال رابط باسورد
-                  </button>
-                </div>
-              </td>
-            </tr>`;
-        })
-        .join("");
-
-      el("adminUsersTable").innerHTML = `
-        <table>
-          <thead>
-            <tr>
-              <th>#</th>
-              <th>العميل</th>
-              <th>الموبايل</th>
-              <th>الحجوزات</th>
-              <th>المدفوع</th>
-              <th>مرات الإلغاء</th>
-              <th>الحالة</th>
-              <th>إدارة الحساب</th>
-            </tr>
-          </thead>
-          <tbody>${rows}</tbody>
-        </table>
-      `;
+      el("adminUsersTable").innerHTML = `<table><thead><tr><th>#</th><th>العميل</th><th>الموبايل</th><th>الإلغاء</th><th>الحالة</th><th>إدارة</th></tr></thead><tbody>${rows}</tbody></table>`;
     }
 
     async function handleAdminCreateUser(e) {
       e.preventDefault();
       hideInlineAlert("createUserAlert");
-
       const name = el("adminNewUserName").value.trim();
       const phone = el("adminNewUserPhone").value.trim();
       const email = el("adminNewUserEmail").value.trim();
       const pass = el("adminNewUserPass").value;
 
-      if (name.length < 3) {
-        showInlineAlert("createUserAlert", "الاسم يجب أن يكون 3 أحرف على الأقل.");
-        return;
-      }
-      if (!isValidPhone(phone)) {
-        showInlineAlert("createUserAlert", "يرجى إدخال رقم موبايل صحيح (11 رقم يبدأ بـ 01).");
-        return;
-      }
-      if (pass.length < 6) {
-        showInlineAlert("createUserAlert", "كلمة المرور يجب أن تكون 6 أحرف على الأقل.");
-        return;
-      }
+      if (name.length < 3) return showInlineAlert("createUserAlert", "الاسم يجب أن يكون 3 أحرف على الأقل.");
+      if (!isValidPhone(phone)) return showInlineAlert("createUserAlert", "يرجى إدخال رقم موبايل صحيح.");
+      if (pass.length < 6) return showInlineAlert("createUserAlert", "كلمة المرور يجب أن تكون 6 أحرف على الأقل.");
 
       const btn = el("btnCreateUserSubmit");
       btn.disabled = true;
@@ -3085,9 +2682,7 @@ th {
         el("createUserModal").classList.add("hidden");
         showToast(`تم إنشاء حساب العميل "${name}" بنجاح.`);
       } catch (err) {
-        if (sAuth?.currentUser) {
-          try { await signOut(sAuth); } catch {}
-        }
+        if (sAuth?.currentUser) { try { await signOut(sAuth); } catch {} }
         showInlineAlert("createUserAlert", friendlyError(err));
       } finally {
         btn.disabled = false;
@@ -3097,41 +2692,21 @@ th {
     window.toggleBlockUser = function (uid) {
       const u = appState.adminUsers.find((x) => x.uid === uid);
       if (!u) return;
-
       if (!u.blocked) {
-        openConfirmModal(
-          "حظر العميل",
-          `هل تريد حظر حساب "${u.name}" (عدد مرات الإلغاء: ${u.cancelCount || 0}) ومنعه من الحجز؟`,
-          async () => {
-            try {
-              await updateDoc(doc(db, "users", uid), { blocked: true });
-              showToast(`تم حظر العميل "${u.name}".`);
-            } catch (err) {
-              showToast(friendlyError(err), "error");
-            }
-          }
-        );
+        openConfirmModal("حظر العميل", `هل تريد حظر حساب "${u.name}"؟`, async () => {
+          await updateDoc(doc(db, "users", uid), { blocked: true });
+          showToast(`تم حظر العميل "${u.name}".`);
+        });
       } else {
-        (async () => {
-          try {
-            await updateDoc(doc(db, "users", uid), { blocked: false, cancelCount: 0 });
-            showToast(`تم فك الحظر عن "${u.name}" وتصفير عداد الإلغاء.`);
-          } catch (err) {
-            showToast(friendlyError(err), "error");
-          }
-        })();
+        updateDoc(doc(db, "users", uid), { blocked: false, cancelCount: 0 }).then(() => showToast(`تم فك الحظر عن "${u.name}".`));
       }
     };
 
     window.sendUserResetEmail = async function (uid) {
       const u = appState.adminUsers.find((x) => x.uid === uid);
       if (!u || !u.email) return;
-      try {
-        await sendPasswordResetEmail(auth, u.email);
-        showToast(`تم إرسال رابط تغيير كلمة المرور إلى ${u.email}.`);
-      } catch (err) {
-        showToast(friendlyError(err), "error");
-      }
+      await sendPasswordResetEmail(auth, u.email);
+      showToast(`تم إرسال رابط تغيير كلمة المرور إلى ${u.email}.`);
     };
 
     function renderAdminSettings() {
@@ -3145,41 +2720,28 @@ th {
       e.preventDefault();
       const walletNumber = el("settingWalletNumber").value.trim();
       const instapayHandle = el("settingInstapayHandle").value.trim();
-
       if (walletNumber && !isValidPhone(walletNumber)) {
-        showToast("يرجى إدخال رقم فودافون كاش صحيح (11 رقم يبدأ بـ 01) أو اتركه فارغاً.", "error");
-        return;
+        return showToast("يرجى إدخال رقم فودافون كاش صحيح أو تركه فارغاً.", "error");
       }
-
-      try {
-        await setDoc(doc(db, "config", "payment"), { walletNumber, instapayHandle }, { merge: true });
-        showToast("تم حفظ بيانات الدفع والتحويل وتثبيتها على كل الأجهزة.");
-      } catch (err) {
-        showToast(friendlyError(err), "error");
-      }
+      await setDoc(doc(db, "config", "payment"), { walletNumber, instapayHandle }, { merge: true });
+      showToast("تم حفظ بيانات الدفع والتحويل.");
     }
 
     function switchUserTab(tab) {
-      document.querySelectorAll("[data-user-tab]").forEach((b) => {
-        b.classList.toggle("active", b.dataset.userTab === tab);
-      });
+      document.querySelectorAll("[data-user-tab]").forEach((b) => b.classList.toggle("active", b.dataset.userTab === tab));
       el("userTabSchedule").classList.toggle("hidden", tab !== "schedule");
       el("userTabMyBookings").classList.toggle("hidden", tab !== "myBookings");
       el("userTabSecurity").classList.toggle("hidden", tab !== "security");
-      triggerBallMotion();
       if (tab === "myBookings") renderMyBookings();
       if (tab === "security") renderUserProfile();
     }
 
     function switchAdminTab(tab) {
-      document.querySelectorAll("[data-admin-tab]").forEach((b) => {
-        b.classList.toggle("active", b.dataset.adminTab === tab);
-      });
+      document.querySelectorAll("[data-admin-tab]").forEach((b) => b.classList.toggle("active", b.dataset.adminTab === tab));
       el("adminTabAllBookings").classList.toggle("hidden", tab !== "allBookings");
       el("adminTabDayReport").classList.toggle("hidden", tab !== "dayReport");
       el("adminTabUsers").classList.toggle("hidden", tab !== "users");
       el("adminTabSettings").classList.toggle("hidden", tab !== "settings");
-      triggerBallMotion();
       if (tab === "settings") renderAdminSettings();
     }
 
@@ -3189,19 +2751,29 @@ th {
       const isUser = appState.currentUser?.role === "user";
       const isAdmin = appState.currentUser?.role === "admin";
 
-      el("authScreen").classList.toggle("hidden", !isLoggedOut);
-      el("appShell").classList.toggle("hidden", isLoggedOut);
-
       if (isLoggedOut) {
-        updateAuthSignupVisibility();
-        if (pendingAuthNotice) {
-          showInlineAlert("authAlert", pendingAuthNotice.msg, pendingAuthNotice.isSuccess);
-          pendingAuthNotice = null;
+        el("appShell").classList.add("hidden");
+        if (!welcomeDismissed) {
+          el("welcome3dScreen").classList.remove("hidden");
+          el("authScreen").classList.add("hidden");
         } else {
-          hideInlineAlert("authAlert");
+          el("welcome3dScreen").classList.add("hidden");
+          el("authScreen").classList.remove("hidden");
+          updateAuthSignupVisibility();
+          if (pendingAuthNotice) {
+            showInlineAlert("authAlert", pendingAuthNotice.msg, pendingAuthNotice.isSuccess);
+            pendingAuthNotice = null;
+          } else {
+            hideInlineAlert("authAlert");
+          }
         }
         return;
       }
+
+      el("welcome3dScreen").classList.add("hidden");
+      el("authScreen").classList.add("hidden");
+      el("appShell").classList.remove("hidden");
+      el("insideWelcomeHeading").textContent = `Welcome, ${appState.currentUser.name}!`;
 
       el("userSection").classList.toggle("hidden", !isUser);
       el("userNav").classList.toggle("hidden", !isUser);
@@ -3226,17 +2798,33 @@ th {
       updateSoundButtonUI();
       updateNotificationButtonUI();
       registerServiceWorkerSafe();
+      startWelcomeTypewriter();
 
-      el("brandLogoTrigger").addEventListener("click", triggerBallMotion);
+      el("btnGoToAuthTop").addEventListener("click", () => enterAuthFromWelcome("login"));
+      el("btnEnterLoginPill").addEventListener("click", () => enterAuthFromWelcome("login"));
+      el("btnEnterSignupPill").addEventListener("click", () => enterAuthFromWelcome("signup"));
+      el("btnEnterAdminPill").addEventListener("click", () => enterAuthFromWelcome("login"));
+      el("btnBackToWelcome").addEventListener("click", () => {
+        welcomeDismissed = false;
+        renderApp();
+      });
+
+      el("btnCopyMainframeEmail").addEventListener("click", async () => {
+        try {
+          await navigator.clipboard.writeText("hello@mainframe.co");
+          el("copyEmailLabel").innerHTML = "Copied: <strong>hello@mainframe.co</strong>";
+          setTimeout(() => {
+            el("copyEmailLabel").innerHTML = `Reach us: <span style="text-decoration: underline;">hello@mainframe.co</span>`;
+          }, 1800);
+        } catch (_) {}
+      });
 
       el("themeToggleBtn").addEventListener("click", () => {
         const current = document.documentElement.getAttribute("data-theme") === "light" ? "light" : "dark";
         applySaatyTheme(current === "dark" ? "light" : "dark");
-        triggerBallMotion();
       });
 
       el("notifyPermBtn").addEventListener("click", requestBrowserNotificationPermission);
-
       el("soundToggleBtn").addEventListener("click", () => {
         const next = !isSoundEnabled();
         localStorage.setItem(SOUND_KEY, next ? "on" : "off");
@@ -3245,11 +2833,8 @@ th {
       });
 
       el("newBookingBadgeBtn").addEventListener("click", () => {
-        if (appState.currentUser?.role !== "admin") return;
         switchAdminTab("allBookings");
-        document.querySelectorAll("[data-filter]").forEach((b) => {
-          b.classList.toggle("active", b.dataset.filter === "pending");
-        });
+        document.querySelectorAll("[data-filter]").forEach((b) => b.classList.toggle("active", b.dataset.filter === "pending"));
         adminFilter = "pending";
         renderAdminBookingsTable();
       });
@@ -3269,16 +2854,11 @@ th {
         try { await signOut(auth); } catch {}
       });
 
-      document.querySelectorAll("[data-user-tab]").forEach((btn) => {
-        btn.addEventListener("click", () => switchUserTab(btn.dataset.userTab));
-      });
-      document.querySelectorAll("[data-admin-tab]").forEach((btn) => {
-        btn.addEventListener("click", () => switchAdminTab(btn.dataset.adminTab));
-      });
+      document.querySelectorAll("[data-user-tab]").forEach((btn) => btn.addEventListener("click", () => switchUserTab(btn.dataset.userTab)));
+      document.querySelectorAll("[data-admin-tab]").forEach((btn) => btn.addEventListener("click", () => switchAdminTab(btn.dataset.adminTab)));
 
       el("userDateInput").addEventListener("change", () => {
         document.querySelectorAll("[data-offset]").forEach((b) => b.classList.remove("active"));
-        triggerBallMotion();
         subscribeUserDateSlots();
       });
 
@@ -3287,17 +2867,12 @@ th {
           document.querySelectorAll("[data-offset]").forEach((b) => b.classList.remove("active"));
           btn.classList.add("active");
           el("userDateInput").value = dateIntToInput(todayDateInt(Number(btn.dataset.offset)));
-          triggerBallMotion();
           subscribeUserDateSlots();
         });
       });
 
-      document.querySelectorAll('input[name="payPlan"]').forEach((r) => {
-        r.addEventListener("change", updateCheckoutButton);
-      });
-      document.querySelectorAll(".method-tab").forEach((btn) => {
-        btn.addEventListener("click", () => setPaymentMethod(btn.dataset.method));
-      });
+      document.querySelectorAll('input[name="payPlan"]').forEach((r) => r.addEventListener("change", updateCheckoutButton));
+      document.querySelectorAll(".method-tab").forEach((btn) => btn.addEventListener("click", () => setPaymentMethod(btn.dataset.method)));
       el("paymentForm").addEventListener("submit", handlePaymentSubmit);
       el("btnCancelModal").addEventListener("click", () => el("bookingModal").classList.add("hidden"));
       el("btnCancelModal2").addEventListener("click", () => el("bookingModal").classList.add("hidden"));
@@ -3321,19 +2896,11 @@ th {
       });
 
       el("adminSearchInput").addEventListener("input", renderAdminBookingsTable);
-      el("adminDateInput").addEventListener("change", () => {
-        triggerBallMotion();
-        renderAdminDayReport();
-      });
+      el("adminDateInput").addEventListener("change", renderAdminDayReport);
 
       el("changePassForm").addEventListener("submit", (e) => {
         e.preventDefault();
-        handleOwnPasswordChange(
-          el("oldPassInput").value,
-          el("newPassInput").value,
-          el("confirmNewPassInput").value,
-          el("changePassForm")
-        );
+        handleOwnPasswordChange(el("oldPassInput").value, el("newPassInput").value, el("confirmNewPassInput").value, el("changePassForm"));
       });
 
       el("btnOpenCreateUser").addEventListener("click", () => {
@@ -3346,47 +2913,23 @@ th {
       el("createUserForm").addEventListener("submit", handleAdminCreateUser);
 
       el("toggleSelfSignup").addEventListener("change", async (e) => {
-        try {
-          await setDoc(doc(db, "config", "settings"), {
-            allowSelfSignup: e.target.checked,
-            autoBlockOnCancels: el("toggleAutoBlock").checked
-          }, { merge: true });
-          showToast(e.target.checked ? "تم تفعيل التسجيل الذاتي للعملاء." : "تم قصر إنشاء الحسابات على الإدارة فقط.");
-        } catch (err) {
-          e.target.checked = !e.target.checked;
-          showToast(friendlyError(err), "error");
-        }
+        await setDoc(doc(db, "config", "settings"), { allowSelfSignup: e.target.checked, autoBlockOnCancels: el("toggleAutoBlock").checked }, { merge: true });
+        showToast("تم تحديث إعدادات التسجيل.");
       });
 
       el("toggleAutoBlock").addEventListener("change", async (e) => {
-        try {
-          await setDoc(doc(db, "config", "settings"), {
-            allowSelfSignup: el("toggleSelfSignup").checked,
-            autoBlockOnCancels: e.target.checked
-          }, { merge: true });
-          showToast(e.target.checked ? "تم تفعيل الحظر التلقائي عند تكرار الإلغاء." : "تم إيقاف الحظر التلقائي.");
-        } catch (err) {
-          e.target.checked = !e.target.checked;
-          showToast(friendlyError(err), "error");
-        }
+        await setDoc(doc(db, "config", "settings"), { allowSelfSignup: el("toggleSelfSignup").checked, autoBlockOnCancels: e.target.checked }, { merge: true });
+        showToast("تم تحديث إعدادات الحظر التلقائي.");
       });
 
       el("paymentSettingsForm").addEventListener("submit", handleSavePaymentSettings);
 
       el("adminChangePassForm").addEventListener("submit", (e) => {
         e.preventDefault();
-        handleOwnPasswordChange(
-          el("adminOldPass").value,
-          el("adminNewPass").value,
-          el("adminNewPass2").value,
-          el("adminChangePassForm")
-        );
+        handleOwnPasswordChange(el("adminOldPass").value, el("adminNewPass").value, el("adminNewPass2").value, el("adminChangePassForm"));
       });
 
-      el("btnCancelConfirm").addEventListener("click", () => {
-        el("confirmModal").classList.add("hidden");
-        confirmCallback = null;
-      });
+      el("btnCancelConfirm").addEventListener("click", () => { el("confirmModal").classList.add("hidden"); confirmCallback = null; });
       el("btnConfirmAction").addEventListener("click", () => {
         const cb = confirmCallback;
         el("confirmModal").classList.add("hidden");
@@ -3401,10 +2944,6 @@ th {
         if (!fbUser) {
           cleanupPrivateListeners();
           appState.currentUser = null;
-          appState.userDateSlots = [];
-          appState.myBookings = [];
-          appState.adminBookings = [];
-          appState.adminUsers = [];
           renderApp();
           return;
         }
