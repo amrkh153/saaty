@@ -53,7 +53,6 @@ body {
   margin: 0 auto;
 }
 
-/* ---------- Auth Screen (Login First) ---------- */
 .auth-screen {
   min-height: 100vh;
   display: grid;
@@ -231,41 +230,6 @@ body {
   box-shadow: 0 2px 8px rgba(15, 23, 42, 0.07);
 }
 
-.quick-access {
-  margin-top: 6px;
-  padding-top: 14px;
-  border-top: 1px solid var(--border);
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  font-size: 0.8rem;
-  color: var(--muted);
-}
-
-.quick-links {
-  display: flex;
-  gap: 8px;
-  flex-wrap: wrap;
-}
-
-.link-chip {
-  border: 1px solid var(--border);
-  background: var(--surface-soft);
-  color: var(--dark-2);
-  padding: 6px 11px;
-  border-radius: 8px;
-  font-family: inherit;
-  font-size: 0.8rem;
-  font-weight: 700;
-  cursor: pointer;
-}
-
-.link-chip:hover {
-  border-color: var(--primary);
-  color: var(--primary-dark);
-}
-
-/* ---------- App Shell ---------- */
 .app-shell {
   min-height: 100vh;
   display: flex;
@@ -364,7 +328,6 @@ body {
   background: var(--primary);
 }
 
-/* ---------- Main Content ---------- */
 .main-content {
   padding: 24px 0 44px;
   flex: 1;
@@ -428,7 +391,6 @@ body {
   font-size: 0.87rem;
 }
 
-/* ---------- Forms & Inputs ---------- */
 .form-stack {
   display: flex;
   flex-direction: column;
@@ -484,7 +446,6 @@ input:focus {
   width: 260px !important;
 }
 
-/* ---------- Buttons ---------- */
 .btn {
   border: none;
   border-radius: 10px;
@@ -582,7 +543,6 @@ input:focus {
   flex-wrap: wrap;
 }
 
-/* ---------- Slots Grid ---------- */
 .slots-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
@@ -636,8 +596,7 @@ input:focus {
 
 .slot-hour {
   font-weight: 800;
-  font-size: 0.98rem;
-  direction: ltr;
+  font-size: 0.95rem;
 }
 
 .slot-meta {
@@ -651,7 +610,6 @@ input:focus {
   color: var(--primary-dark);
 }
 
-/* ---------- Badges ---------- */
 .badge {
   display: inline-block;
   font-size: 0.74rem;
@@ -670,11 +628,6 @@ input:focus {
   color: #475569;
 }
 
-.badge-mine {
-  background: #dbeafe;
-  color: #1d4ed8;
-}
-
 .badge-paid {
   background: var(--primary-soft);
   color: var(--primary-dark);
@@ -690,7 +643,6 @@ input:focus {
   color: var(--amber);
 }
 
-/* ---------- KPI & Settings ---------- */
 .kpi-grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
@@ -755,7 +707,6 @@ input:focus {
   font-size: 0.9rem;
 }
 
-/* ---------- Filters & Tables ---------- */
 .filter-bar {
   display: flex;
   align-items: center;
@@ -814,9 +765,9 @@ th {
 .actions-cell {
   display: flex;
   gap: 6px;
+  flex-wrap: wrap;
 }
 
-/* ---------- Alerts & Toast ---------- */
 .toast {
   padding: 12px 16px;
   border-radius: 12px;
@@ -854,7 +805,6 @@ th {
   border-color: #a7f3d0;
 }
 
-/* ---------- Modals & Checkout ---------- */
 .modal {
   position: fixed;
   inset: 0;
@@ -1037,11 +987,9 @@ th {
     width: 100% !important;
   }
 }
-
-</style>
+  </style>
 </head>
 <body>
-  <!-- شاشة الإعداد الأولي (تظهر مرة واحدة فقط عند عدم وجود حساب أدمن) -->
   <section id="setupScreen" class="auth-screen hidden">
     <div class="auth-wrapper">
       <div class="auth-brand">
@@ -1090,7 +1038,6 @@ th {
     </div>
   </section>
 
-  <!-- شاشة تسجيل الدخول -->
   <section id="authScreen" class="auth-screen hidden">
     <div class="auth-wrapper">
       <div class="auth-brand">
@@ -1116,7 +1063,6 @@ th {
 
         <div id="authAlert" class="inline-alert hidden" role="alert"></div>
 
-        <!-- تسجيل الدخول -->
         <form id="loginForm" class="form-stack">
           <div class="field">
             <label for="loginName">اسم المستخدم</label>
@@ -1129,7 +1075,6 @@ th {
           <button class="btn btn-primary btn-full" type="submit">دخول</button>
         </form>
 
-        <!-- إنشاء حساب (يظهر فقط إذا فعّل الأدمن التسجيل الذاتي) -->
         <form id="signupForm" class="form-stack hidden">
           <div class="field">
             <label for="signupName">اسم المستخدم (3 أحرف على الأقل، بدون مسافات)</label>
@@ -1155,7 +1100,6 @@ th {
     </div>
   </section>
 
-  <!-- واجهة التطبيق الرئيسية (تظهر فقط بعد تسجيل الدخول) -->
   <div id="appShell" class="app-shell hidden">
     <header class="topbar">
       <div class="container topbar-inner">
@@ -1172,16 +1116,14 @@ th {
           </div>
         </div>
 
-        <!-- قائمة اللاعب -->
         <nav id="userNav" class="top-nav hidden" aria-label="قائمة اللاعب">
           <button class="nav-item active" data-user-tab="schedule" type="button">جدول الساعات</button>
           <button class="nav-item" data-user-tab="myBookings" type="button">حجوزاتي والمدفوعات</button>
           <button class="nav-item" data-user-tab="security" type="button">حسابي</button>
         </nav>
 
-        <!-- قائمة الإدارة -->
         <nav id="adminNav" class="top-nav hidden" aria-label="قائمة الإدارة">
-          <button class="nav-item active" data-admin-tab="allBookings" type="button">الحجوزات والمدفوعات</button>
+          <button class="nav-item active" data-admin-tab="allBookings" type="button">الحجوزات وطلبات الإلغاء</button>
           <button class="nav-item" data-admin-tab="dayReport" type="button">جدول اليوم</button>
           <button class="nav-item" data-admin-tab="users" type="button">العملاء والحسابات</button>
           <button class="nav-item" data-admin-tab="settings" type="button">الإعدادات</button>
@@ -1200,22 +1142,20 @@ th {
     <main class="container main-content">
       <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
 
-      <!-- واجهة اللاعب -->
       <section id="userSection" class="hidden">
-        <!-- جدول الساعات والحجز -->
         <div id="userTabSchedule">
           <div class="info-strip">
             <div class="info-item">
-              <span class="info-label">مواعيد الملعب</span>
-              <strong>04:00 م — 12:00 ص</strong>
+              <span class="info-label">مواعيد الملعب (نظام 12 ساعة)</span>
+              <strong>2:00 م — 3:00 ص</strong>
             </div>
             <div class="info-item">
               <span class="info-label">سعر الساعة</span>
               <strong>200 جنيه</strong>
             </div>
             <div class="info-item">
-              <span class="info-label">تأكيد الحجز</span>
-              <strong>بدفع مسبق (كامل أو عربون 100 ج)</strong>
+              <span class="info-label">إلغاء الحجز</span>
+              <strong>بطلب إلغاء يراجعه صاحب الملعب</strong>
             </div>
           </div>
 
@@ -1236,7 +1176,6 @@ th {
           </div>
         </div>
 
-        <!-- حجوزاتي والمدفوعات -->
         <div id="userTabMyBookings" class="hidden">
           <div class="kpi-grid three">
             <div class="kpi-card">
@@ -1257,14 +1196,13 @@ th {
             <div class="card-head">
               <div>
                 <h2>سجل حجوزاتي</h2>
-                <p class="muted">الحجوزات المؤكدة والمدفوعة مرتبة حسب التاريخ</p>
+                <p class="muted">يمكنك إرسال طلب إلغاء لأي ساعة ليراجعه صاحب الملعب</p>
               </div>
             </div>
             <div id="myBookingsList" class="table-wrap"></div>
           </div>
         </div>
 
-        <!-- حسابي وتغيير كلمة المرور -->
         <div id="userTabSecurity" class="hidden">
           <div class="settings-grid">
             <div class="card">
@@ -1293,20 +1231,19 @@ th {
         </div>
       </section>
 
-      <!-- لوحة صاحب الملعب -->
       <section id="adminSection" class="hidden">
         <div class="kpi-grid" id="adminKpis"></div>
 
-        <!-- الحجوزات والمدفوعات -->
         <div id="adminTabAllBookings" class="card">
           <div class="card-head wrap">
             <div>
-              <h2>الحجوزات وضمان السداد</h2>
-              <p class="muted">راجع المدفوعات وأكد التحويلات، أو حرر أي ساعة لم يتم سدادها</p>
+              <h2>الحجوزات وطلبات الإلغاء</h2>
+              <p class="muted">وافق أو ارفض طلبات الإلغاء، وأكد التحويلات، أو حرر أي ساعة</p>
             </div>
             <div class="filter-bar">
               <div class="filter-pills">
                 <button type="button" class="filter-pill active" data-filter="all">الكل</button>
+                <button type="button" class="filter-pill" data-filter="cancel_req">طلبات إلغاء</button>
                 <button type="button" class="filter-pill" data-filter="paid">مدفوع بالكامل</button>
                 <button type="button" class="filter-pill" data-filter="deposit">عربون</button>
                 <button type="button" class="filter-pill" data-filter="pending">بانتظار التأكيد</button>
@@ -1317,7 +1254,6 @@ th {
           <div id="adminBookingsTable" class="table-wrap"></div>
         </div>
 
-        <!-- جدول اليوم -->
         <div id="adminTabDayReport" class="card hidden">
           <div class="card-head wrap">
             <div>
@@ -1329,7 +1265,6 @@ th {
           <div id="adminScheduleGrid" class="slots-grid"></div>
         </div>
 
-        <!-- العملاء وإنشاء الحسابات والحظر -->
         <div id="adminTabUsers" class="hidden">
           <div class="card" style="margin-bottom: 18px;">
             <div class="card-head wrap">
@@ -1343,7 +1278,6 @@ th {
           </div>
         </div>
 
-        <!-- إعدادات النظام للأدمن -->
         <div id="adminTabSettings" class="hidden">
           <div class="settings-grid">
             <div class="card">
@@ -1397,12 +1331,11 @@ th {
     <footer class="footer">
       <div class="container footer-inner">
         <span>© 2026 ساعتي — نظام إدارة وحجز ملاعب كرة القدم</span>
-        <span>ساعات العمل: 04:00 م – 12:00 ص</span>
+        <span>ساعات العمل: 2:00 م – 3:00 ص</span>
       </div>
     </footer>
   </div>
 
-  <!-- نافذة إنشاء حساب عميل (من لوحة الإدارة) -->
   <div id="createUserModal" class="modal hidden" role="dialog" aria-modal="true">
     <div class="modal-card">
       <div class="modal-head">
@@ -1436,7 +1369,6 @@ th {
     </div>
   </div>
 
-  <!-- نافذة تغيير كلمة مرور عميل (من لوحة الإدارة) -->
   <div id="resetPassModal" class="modal hidden" role="dialog" aria-modal="true">
     <div class="modal-card">
       <div class="modal-head">
@@ -1459,7 +1391,6 @@ th {
     </div>
   </div>
 
-  <!-- نافذة الحجز والدفع الإلكتروني -->
   <div id="bookingModal" class="modal hidden" role="dialog" aria-modal="true">
     <div class="modal-card modal-md">
       <div class="modal-head">
@@ -1502,7 +1433,6 @@ th {
           </div>
         </div>
 
-        <!-- حقول البطاقة -->
         <div id="payFieldsCard" class="form-stack">
           <div class="field">
             <label for="cardNumber">رقم البطاقة (16 رقم)</label>
@@ -1521,7 +1451,6 @@ th {
           <p class="policy-note">يتم خصم المبلغ وتأكيد الساعة فوراً.</p>
         </div>
 
-        <!-- حقول المحفظة / إنستاباي -->
         <div id="payFieldsTransfer" class="form-stack hidden">
           <div class="transfer-box">
             <span id="transferDestinationLabel"></span>
@@ -1539,7 +1468,7 @@ th {
         </div>
 
         <p class="policy-warning">
-          سياسة ضمان الحضور: في حالة عدم الحضور أو الإلغاء المتأخر، لا يُسترد العربون وتُتاح الساعة لحجز آخر.
+          سياسة ضمان الحضور: إرسال طلب الإلغاء لا يحرر الساعة تلقائياً إلا بعد موافقة صاحب الملعب.
         </p>
 
         <div id="paymentError" class="inline-alert hidden"></div>
@@ -1552,7 +1481,6 @@ th {
     </div>
   </div>
 
-  <!-- نافذة تأكيد الإجراء -->
   <div id="confirmModal" class="modal hidden" role="dialog" aria-modal="true">
     <div class="modal-card">
       <h3 id="confirmTitle">تأكيد الإجراء</h3>
@@ -1565,34 +1493,32 @@ th {
   </div>
 
   <script>
-// ساعتي - نظام حجز وإدارة ملاعب كرة القدم
 const MAX_USERS = 200;
 const MAX_BOOKINGS = 1000;
-const OPEN_HOUR = 16;
-const CLOSE_HOUR = 24;
+const OPEN_HOUR = 14;
+const CLOSE_HOUR = 27;
 const PRICE = 200;
 const DEPOSIT_AMOUNT = 100;
 const AUTO_BLOCK_THRESHOLD = 3;
-const STORAGE_KEY = "saaty_prod_system_v2";
+const STORAGE_KEY = "saaty_prod_system_v3_12h";
 
 let state = {
-  admin: null, // { name, passHash, phone }
+  admin: null,
   settings: {
     allowSelfSignup: true,
     autoBlockOnCancels: true
   },
-  users: [],   // { name, passHash, phone, cancelCount, blocked }
-  bookings: [] // { date, hour, userIdx, payPlan, method, paidAmount, remainingAmount, status, ref }
+  users: [],
+  bookings: []
 };
 
-let currentUser = null; // null | { role: "admin" } | { role: "user", idx: number }
+let currentUser = null;
 let pendingSlot = null;
 let selectedMethod = "card";
 let adminFilter = "all";
 let confirmCallback = null;
 let resetTargetUserIdx = -1;
 
-// ---------- تشفير مبسط لكلمات المرور ----------
 function hashPassword(str) {
   let h1 = 0x811c9dc5;
   let h2 = 0x1000193;
@@ -1605,7 +1531,6 @@ function hashPassword(str) {
   return (h1 >>> 0).toString(16).padStart(8, "0") + (h2 >>> 0).toString(16).padStart(8, "0");
 }
 
-// ---------- أدوات التاريخ والتحقق ----------
 function todayDateInt(offsetDays = 0) {
   const d = new Date();
   d.setDate(d.getDate() + offsetDays);
@@ -1648,9 +1573,16 @@ function formatDate(dateInt) {
   return `${d}/${m}/${y}`;
 }
 
+function formatSingle12Hour(h24) {
+  const mod = ((h24 % 24) + 24) % 24;
+  const period = mod >= 12 ? "م" : "ص";
+  let hour12 = mod % 12;
+  if (hour12 === 0) hour12 = 12;
+  return `${hour12}:00 ${period}`;
+}
+
 function formatHour(h) {
-  const next = (h + 1) % 24;
-  return `${String(h).padStart(2, "0")}:00 - ${String(next).padStart(2, "0")}:00`;
+  return `${formatSingle12Hour(h)} - ${formatSingle12Hour(h + 1)}`;
 }
 
 function isValidPhone(phone) {
@@ -1690,7 +1622,9 @@ function loadState() {
           : true
       };
       state.users = Array.isArray(parsed.users) ? parsed.users : [];
-      state.bookings = Array.isArray(parsed.bookings) ? parsed.bookings : [];
+      state.bookings = Array.isArray(parsed.bookings)
+        ? parsed.bookings.map((b) => ({ ...b, cancelRequested: Boolean(b.cancelRequested) }))
+        : [];
     }
   } catch {
     // keep fresh state
@@ -1734,12 +1668,12 @@ function methodLabel(m) {
 }
 
 function statusBadgeHtml(b) {
+  if (b.cancelRequested) return `<span class="badge badge-pending">طلب إلغاء قيد المراجعة</span>`;
   if (b.status === "paid") return `<span class="badge badge-paid">مدفوع بالكامل</span>`;
   if (b.status === "deposit") return `<span class="badge badge-deposit">عربون مدفوع</span>`;
   return `<span class="badge badge-pending">بانتظار التأكيد</span>`;
 }
 
-// ---------- الإعداد الأولي لحساب الأدمن ----------
 function handleAdminSetup(e) {
   e.preventDefault();
   hideInlineAlert("setupAlert");
@@ -1774,7 +1708,6 @@ function handleAdminSetup(e) {
   showToast("تم إنشاء حساب الإدارة بنجاح وتفعيل نظام ساعتي.");
 }
 
-// ---------- المصادقة وتسجيل الدخول ----------
 function switchAuthTab(tab) {
   hideInlineAlert("authAlert");
   const isLogin = tab === "login";
@@ -1874,7 +1807,6 @@ function handleSelfSignup(e) {
   showInlineAlert("authAlert", "تم إنشاء الحساب بنجاح! سجل دخولك الآن.", true);
 }
 
-// ---------- شبكة جدول الساعات ----------
 function renderScheduleGrid(container, dateInt, mode) {
   container.innerHTML = "";
   let freeCount = 0;
@@ -1903,8 +1835,8 @@ function renderScheduleGrid(container, dateInt, mode) {
       const isMine = currentUser && currentUser.role === "user" && b.userIdx === currentUser.idx;
 
       let cardClass = "booked";
-      if (isMine) cardClass = "mine";
-      else if (b.status === "pending") cardClass = "pending-slot";
+      if (b.cancelRequested || b.status === "pending") cardClass = "pending-slot";
+      else if (isMine) cardClass = "mine";
 
       card.className = `slot-card ${cardClass}`;
 
@@ -1913,12 +1845,16 @@ function renderScheduleGrid(container, dateInt, mode) {
 
       if (isMine) {
         badgeHtml = statusBadgeHtml(b);
-        metaText = b.remainingAmount > 0
-          ? `حجزك · مدفوع ${b.paidAmount} ج (متبقي ${b.remainingAmount} ج)`
-          : `حجزك · مدفوع بالكامل (${b.paidAmount} ج)`;
+        metaText = b.cancelRequested
+          ? "تم إرسال طلب الإلغاء لصاحب الملعب"
+          : b.remainingAmount > 0
+            ? `حجزك · مدفوع ${b.paidAmount} ج (متبقي ${b.remainingAmount} ج)`
+            : `حجزك · مدفوع بالكامل (${b.paidAmount} ج)`;
       } else if (mode === "admin" && owner) {
         badgeHtml = statusBadgeHtml(b);
         metaText = `${owner.name} (${owner.phone}) — ${methodLabel(b.method)}`;
+      } else if (b.cancelRequested) {
+        metaText = "يوجد طلب إلغاء قيد مراجعة صاحب الملعب";
       } else if (b.status === "pending") {
         metaText = "محجوزة مؤقتاً (بانتظار تأكيد السداد)";
       }
@@ -1938,7 +1874,6 @@ function renderScheduleGrid(container, dateInt, mode) {
   return freeCount;
 }
 
-// ---------- واجهة اللاعب ----------
 function renderUserSchedule() {
   const dateInt = inputToDateInt(el("userDateInput").value);
   if (dateInt === -1) {
@@ -1997,7 +1932,7 @@ function openBookingModal(dateInt, hour) {
   el("bookingModalSummary").innerHTML = `
     <div class="receipt-row"><span>اسم اللاعب</span><strong>${user.name}</strong></div>
     <div class="receipt-row"><span>التاريخ</span><strong>${formatDate(dateInt)}</strong></div>
-    <div class="receipt-row"><span>الميعاد</span><strong dir="ltr">${formatHour(hour)}</strong></div>
+    <div class="receipt-row"><span>الميعاد</span><strong>${formatHour(hour)}</strong></div>
     <div class="receipt-row"><span>سعر الساعة</span><strong>${PRICE} جنيه</strong></div>
   `;
   el("bookingModal").classList.remove("hidden");
@@ -2078,7 +2013,8 @@ function handlePaymentSubmit(e) {
     paidAmount,
     remainingAmount,
     status,
-    ref
+    ref,
+    cancelRequested: false
   });
 
   sortBookings();
@@ -2117,15 +2053,17 @@ function renderMyBookings() {
       <tr>
         <td>${i + 1}</td>
         <td>${formatDate(b.date)}</td>
-        <td dir="ltr">${formatHour(b.hour)}</td>
+        <td>${formatHour(b.hour)}</td>
         <td>${methodLabel(b.method)} <span class="muted">(${b.ref})</span></td>
         <td>${b.paidAmount} ج</td>
         <td>${b.remainingAmount} ج</td>
         <td>${statusBadgeHtml(b)}</td>
         <td>
-          <button class="btn btn-sm btn-danger-outline" type="button" onclick="askCancelUserBooking(${b.date}, ${b.hour})">
-            إلغاء الحجز
-          </button>
+          ${
+            b.cancelRequested
+              ? `<span class="muted">بانتظار قرار صاحب الملعب</span>`
+              : `<button class="btn btn-sm btn-danger-outline" type="button" onclick="askCancelUserBooking(${b.date}, ${b.hour})">طلب إلغاء</button>`
+          }
         </td>
       </tr>`
     )
@@ -2150,9 +2088,12 @@ function renderMyBookings() {
   `;
 }
 
-function openConfirmModal(title, message, onConfirm) {
+function openConfirmModal(title, message, onConfirm, confirmBtnClass = "btn-danger", confirmLabel = "تأكيد") {
   el("confirmTitle").textContent = title;
   el("confirmMessage").textContent = message;
+  const btn = el("btnConfirmAction");
+  btn.className = `btn ${confirmBtnClass}`;
+  btn.textContent = confirmLabel;
   confirmCallback = onConfirm;
   el("confirmModal").classList.remove("hidden");
 }
@@ -2160,34 +2101,32 @@ function openConfirmModal(title, message, onConfirm) {
 window.askCancelUserBooking = function (dateInt, hour) {
   const idx = findBooking(dateInt, hour);
   if (idx === -1 || state.bookings[idx].userIdx !== currentUser.idx) return;
-  const user = state.users[currentUser.idx];
+  const b = state.bookings[idx];
+  if (b.cancelRequested) {
+    showToast("تم إرسال طلب الإلغاء مسبقاً وهو قيد مراجعة صاحب الملعب.");
+    return;
+  }
 
   const msg =
-    `هل أنت متأكد من إلغاء حجز ${formatDate(dateInt)} (${formatHour(hour)})؟ ` +
-    `عدد مرات الإلغاء المسجلة عليك حتى الآن: ${user.cancelCount}. تكرار الإلغاء قد يؤدي لحظر الحساب.`;
+    `هل تريد إرسال طلب إلغاء لحجز ${formatDate(dateInt)} (${formatHour(hour)}) إلى صاحب الملعب؟ ` +
+    `لن يتم تحرير الساعة إلا بعد موافقة الإدارة.`;
 
-  openConfirmModal("إلغاء الحجز", msg, () => {
-    const currentIdx = findBooking(dateInt, hour);
-    if (currentIdx !== -1) {
-      state.bookings.splice(currentIdx, 1);
-      user.cancelCount = (user.cancelCount || 0) + 1;
-
-      if (state.settings.autoBlockOnCancels && user.cancelCount >= AUTO_BLOCK_THRESHOLD) {
-        user.blocked = true;
+  openConfirmModal(
+    "إرسال طلب إلغاء",
+    msg,
+    () => {
+      const currentIdx = findBooking(dateInt, hour);
+      if (currentIdx !== -1 && state.bookings[currentIdx].userIdx === currentUser.idx) {
+        state.bookings[currentIdx].cancelRequested = true;
         saveState();
-        currentUser = null;
-        renderApp();
-        showInlineAlert("authAlert", "تم إلغاء الحجز، وتم حظر حسابك تلقائياً لتكرار الإلغاء 3 مرات.");
-        return;
+        showToast("تم إرسال طلب الإلغاء لصاحب الملعب.");
+        renderMyBookings();
+        renderUserSchedule();
       }
-
-      saveState();
-      showToast("تم إلغاء الحجز وإتاحة الساعة.");
-      renderMyBookings();
-      renderUserSchedule();
-      renderUserProfile();
-    }
-  });
+    },
+    "btn-primary",
+    "إرسال طلب الإلغاء"
+  );
 };
 
 function renderUserProfile() {
@@ -2225,13 +2164,12 @@ function handleChangePassword(e) {
   showToast("تم تحديث كلمة المرور بنجاح.");
 }
 
-// ---------- لوحة صاحب الملعب (Admin) ----------
 function renderAdminDashboard() {
   sortBookings();
 
   const collected = state.bookings.reduce((s, b) => s + (b.status === "pending" ? 0 : b.paidAmount), 0);
   const remaining = state.bookings.reduce((s, b) => s + b.remainingAmount, 0);
-  const pendingCount = state.bookings.filter((b) => b.status === "pending").length;
+  const cancelReqCount = state.bookings.filter((b) => b.cancelRequested).length;
   const blockedCount = state.users.filter((u) => u.blocked).length;
 
   el("adminKpis").innerHTML = `
@@ -2246,9 +2184,9 @@ function renderAdminDashboard() {
       <div class="kpi-sub">باقي حجوزات العربون</div>
     </div>
     <div class="kpi-card">
-      <div class="kpi-label">تحويلات بانتظار التأكيد</div>
-      <div class="kpi-value">${pendingCount}</div>
-      <div class="kpi-sub">تحتاج مراجعة التحويل</div>
+      <div class="kpi-label">طلبات إلغاء معلقة</div>
+      <div class="kpi-value text-amber">${cancelReqCount}</div>
+      <div class="kpi-sub">تحتاج موافقة أو رفض</div>
     </div>
     <div class="kpi-card">
       <div class="kpi-label">العملاء / المحظورين</div>
@@ -2266,7 +2204,8 @@ function renderAdminDashboard() {
 function renderAdminBookingsTable() {
   const q = el("adminSearchInput").value.trim().toLowerCase();
   const list = state.bookings.filter((b) => {
-    if (adminFilter !== "all" && b.status !== adminFilter) return false;
+    if (adminFilter === "cancel_req" && !b.cancelRequested) return false;
+    if (adminFilter !== "all" && adminFilter !== "cancel_req" && b.status !== adminFilter) return false;
     if (!q) return true;
     const u = state.users[b.userIdx];
     return (
@@ -2285,30 +2224,34 @@ function renderAdminBookingsTable() {
   const rows = list
     .map((b, i) => {
       const u = state.users[b.userIdx] || { name: "غير معروف", phone: "-" };
-      const canConfirm = b.status === "pending" || b.status === "deposit";
+      const canConfirm = !b.cancelRequested && (b.status === "pending" || b.status === "deposit");
       const confirmBtnLabel = b.status === "pending" ? "تأكيد استلام التحويل" : "تحصيل المتبقي";
+
+      let actionButtons = "";
+      if (b.cancelRequested) {
+        actionButtons += `
+          <button class="btn btn-sm btn-verify" type="button" onclick="adminApproveCancel(${b.date}, ${b.hour})">موافقة وتحرير</button>
+          <button class="btn btn-sm btn-ghost" type="button" onclick="adminRejectCancel(${b.date}, ${b.hour})">رفض الإلغاء</button>
+        `;
+      } else {
+        if (canConfirm) {
+          actionButtons += `<button class="btn btn-sm btn-verify" type="button" onclick="adminMarkPaid(${b.date}, ${b.hour})">${confirmBtnLabel}</button>`;
+        }
+        actionButtons += `<button class="btn btn-sm btn-danger-outline" type="button" onclick="askAdminCancel(${b.date}, ${b.hour})">تحرير الساعة</button>`;
+      }
 
       return `
         <tr>
           <td>${i + 1}</td>
           <td>${formatDate(b.date)}</td>
-          <td dir="ltr">${formatHour(b.hour)}</td>
+          <td>${formatHour(b.hour)}</td>
           <td><strong>${u.name}</strong><br/><span class="muted" dir="ltr">${u.phone}</span></td>
           <td>${methodLabel(b.method)}<br/><span class="muted" dir="ltr">${b.ref}</span></td>
           <td><strong>${b.paidAmount} ج</strong></td>
           <td>${b.remainingAmount > 0 ? `<span class="text-amber">${b.remainingAmount} ج</span>` : "0 ج"}</td>
           <td>${statusBadgeHtml(b)}</td>
           <td>
-            <div class="actions-cell">
-              ${
-                canConfirm
-                  ? `<button class="btn btn-sm btn-verify" type="button" onclick="adminMarkPaid(${b.date}, ${b.hour})">${confirmBtnLabel}</button>`
-                  : ""
-              }
-              <button class="btn btn-sm btn-danger-outline" type="button" onclick="askAdminCancel(${b.date}, ${b.hour})">
-                تحرير الساعة
-              </button>
-            </div>
+            <div class="actions-cell">${actionButtons}</div>
           </td>
         </tr>`;
     })
@@ -2333,6 +2276,33 @@ function renderAdminBookingsTable() {
     </table>
   `;
 }
+
+window.adminApproveCancel = function (dateInt, hour) {
+  const idx = findBooking(dateInt, hour);
+  if (idx === -1) return;
+  const b = state.bookings[idx];
+  const u = state.users[b.userIdx];
+
+  state.bookings.splice(idx, 1);
+  if (u) {
+    u.cancelCount = (u.cancelCount || 0) + 1;
+    if (state.settings.autoBlockOnCancels && u.cancelCount >= AUTO_BLOCK_THRESHOLD) {
+      u.blocked = true;
+    }
+  }
+  saveState();
+  showToast(`تمت الموافقة على الإلغاء وتحرير الساعة (${formatHour(hour)}).`);
+  renderAdminDashboard();
+};
+
+window.adminRejectCancel = function (dateInt, hour) {
+  const idx = findBooking(dateInt, hour);
+  if (idx === -1) return;
+  state.bookings[idx].cancelRequested = false;
+  saveState();
+  showToast("تم رفض طلب الإلغاء والإبقاء على الحجز.");
+  renderAdminDashboard();
+};
 
 window.adminMarkPaid = function (dateInt, hour) {
   const idx = findBooking(dateInt, hour);
@@ -2445,7 +2415,6 @@ function renderAdminUsersTable() {
   `;
 }
 
-// إنشاء عميل من الأدمن
 function handleAdminCreateUser(e) {
   e.preventDefault();
   hideInlineAlert("createUserAlert");
@@ -2568,7 +2537,6 @@ function handleAdminChangePassword(e) {
   showToast("تم تحديث كلمة مرور الإدارة بنجاح.");
 }
 
-// ---------- تبديل الواجهات ----------
 function switchUserTab(tab) {
   document.querySelectorAll("[data-user-tab]").forEach((b) => {
     b.classList.toggle("active", b.dataset.userTab === tab);
@@ -2630,7 +2598,6 @@ function renderApp() {
   }
 }
 
-// ---------- ربط الأحداث ----------
 function init() {
   loadState();
 
@@ -2673,7 +2640,6 @@ function init() {
     });
   });
 
-  // الدفع
   document.querySelectorAll('input[name="payPlan"]').forEach((r) => {
     r.addEventListener("change", updateCheckoutButton);
   });
@@ -2693,7 +2659,6 @@ function init() {
     e.target.value = digits.length > 2 ? `${digits.slice(0, 2)}/${digits.slice(2)}` : digits;
   });
 
-  // فلاتر الإدارة
   document.querySelectorAll("[data-filter]").forEach((btn) => {
     btn.addEventListener("click", () => {
       document.querySelectorAll("[data-filter]").forEach((b) => b.classList.remove("active"));
@@ -2707,7 +2672,6 @@ function init() {
   el("adminDateInput").addEventListener("change", renderAdminDayReport);
   el("changePassForm").addEventListener("submit", handleChangePassword);
 
-  // إدارة الحسابات للأدمن
   el("btnOpenCreateUser").addEventListener("click", () => {
     hideInlineAlert("createUserAlert");
     el("createUserForm").reset();
@@ -2733,7 +2697,6 @@ function init() {
   });
   el("adminChangePassForm").addEventListener("submit", handleAdminChangePassword);
 
-  // نافذة التأكيد
   el("btnCancelConfirm").addEventListener("click", () => {
     el("confirmModal").classList.add("hidden");
     confirmCallback = null;
@@ -2749,7 +2712,6 @@ function init() {
 }
 
 init();
-
-</script>
+  </script>
 </body>
 </html>
